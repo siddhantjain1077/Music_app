@@ -1,7 +1,5 @@
 package com.ldt.musicr.ui.maintab.setting;
 
-import android.app.Activity;
-import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.drawable.RippleDrawable;
@@ -14,15 +12,11 @@ import androidx.appcompat.widget.SwitchCompat;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
 
 import com.ldt.musicr.App;
 import com.ldt.musicr.R;
 import com.ldt.musicr.common.AppConfig;
-import com.ldt.musicr.helper.LocaleHelper;
-import com.ldt.musicr.helper.extension.GeneralsKt;
 import com.ldt.musicr.notification.EventKey;
-import com.ldt.musicr.ui.AppActivity;
 import com.ldt.musicr.ui.maintab.MusicServiceNavigationFragment;
 
 import com.ldt.musicr.ui.maintab.subpages.MoreOptionFragment;
@@ -40,17 +34,8 @@ import butterknife.OnCheckedChanged;
 import butterknife.OnClick;
 
 public class SettingTabFragment extends MusicServiceNavigationFragment implements OnRangeChangedListener {
-    private static final String EN = "en";
-    private static final String VI = "vi";
-
     @BindView(R.id.status_bar)
     View mStatusBar;
-
-    @BindView(R.id.switch_to_vi)
-    TextView mSwitchToVi;
-
-    @BindView(R.id.switch_to_en)
-    TextView mSwitchToEn;
 
     @BindView(R.id.in_app_volume_seek_bar)
     RangeSeekBar mAppVolumeSeekBar;
@@ -92,7 +77,6 @@ public class SettingTabFragment extends MusicServiceNavigationFragment implement
 
     }
 
-    private boolean mIsEnglish = true;
     private float mCurrentInAppVolume = 1.0f;
     private float mCurrentBalanceValue = 0.5f;
 
@@ -116,52 +100,11 @@ public class SettingTabFragment extends MusicServiceNavigationFragment implement
         refreshInAppVolume();
         refreshBalanceValue();
         mUseArtistImgAsBg.setChecked(App.getInstance().getPreferencesUtility().isUsingArtistImageAsBackground());
-
-        Context context = getContext();
-        if(context!=null) {
-            String lang = LocaleHelper.getLanguage(context);
-            mIsEnglish = lang.equals(EN);
-
-            if(mIsEnglish) {
-                mSwitchToEn.setBackgroundResource(R.drawable.ripple_16dp_solid_left);
-                mSwitchToVi.setBackgroundResource(R.drawable.ripple_16dp_border_right);
-                mSwitchToEn.setTextColor(getResources().getColor(R.color.flatOrange));
-                mSwitchToVi.setTextColor(getResources().getColor(R.color.FlatWhite));
-            } else {
-                mSwitchToEn.setBackgroundResource(R.drawable.ripple_16dp_border_left);
-                mSwitchToVi.setBackgroundResource(R.drawable.ripple_16dp_solid_right);
-                mSwitchToEn.setTextColor(getResources().getColor(R.color.FlatWhite));
-                mSwitchToVi.setTextColor(getResources().getColor(R.color.flatOrange));
-
-            }
-        }
-    }
-
-    @OnClick(R.id.switch_to_en)
-    void switchToEN() {
-        if(mIsEnglish) return;
-        Activity activity = getActivity();
-        if(activity!=null) {
-            LocaleHelper.setLocale(activity,"en");
-           activity.recreate();
-        }
     }
 
     @Override
     public void onSetStatusBarMargin(int value) {
         mStatusBar.getLayoutParams().height = value;
-    }
-
-    @OnClick(R.id.switch_to_vi)
-    void switchToVI() {
-        if(mIsEnglish) {
-            Activity activity = getActivity();
-            if (activity != null) {
-                LocaleHelper.setLocale(activity, "vi");
-                activity.recreate();
-            }
-        }
-
     }
 
     @Override
@@ -203,17 +146,10 @@ public class SettingTabFragment extends MusicServiceNavigationFragment implement
 
 
 
-                ((RippleDrawable) mSwitchToEn.getBackground()).setColor(ColorStateList.valueOf(color));
-            ((RippleDrawable) mSwitchToVi.getBackground()).setColor(ColorStateList.valueOf(color));
             ((RippleDrawable) mCreateNowView.getBackground()).setColor(ColorStateList.valueOf(color));
             ((RippleDrawable) mMoreSettingView.getBackground()).setColor(ColorStateList.valueOf(color));
 
         }
-
-        if(mIsEnglish) {
-            mSwitchToEn.setTextColor(color);
-        }
-        else mSwitchToVi.setTextColor(color);
 
     }
     public void setCurrentInAppVolume(float volume) {

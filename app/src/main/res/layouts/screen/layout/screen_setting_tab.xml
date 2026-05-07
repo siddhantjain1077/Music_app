@@ -196,8 +196,8 @@
                 android:layout_height="45dp"
                 android:background="@drawable/black_rounded_big_light_alpha"
                 app:layout_constraintBottom_toBottomOf="@id/hide_switch"
-                app:layout_constraintEnd_toEndOf="@id/change_language"
-                app:layout_constraintStart_toStartOf="@id/change_language"
+                app:layout_constraintEnd_toEndOf="@id/in_app_volume"
+                app:layout_constraintStart_toStartOf="@id/in_app_volume"
                 app:layout_constraintTop_toTopOf="@id/hide_switch" />
 
             <androidx.appcompat.widget.SwitchCompat
@@ -215,67 +215,6 @@
                 app:layout_constraintEnd_toEndOf="@id/in_app_volume"
                 app:layout_constraintStart_toStartOf="@id/in_app_volume"
                 app:layout_constraintTop_toBottomOf="@id/customization" />
-
-            <TextView
-                android:id="@+id/change_language"
-                android:layout_width="0dp"
-                android:layout_height="35dp"
-                android:layout_marginStart="24dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginEnd="24dp"
-                android:fontFamily="@font/hevetica_font"
-                android:gravity="center_vertical"
-                android:paddingStart="4dp"
-                android:text="@string/language"
-                android:textColor="@color/FlatWhite"
-                android:textSize="19sp"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/more_setting" />
-
-            <TextView
-                android:id="@+id/change_language_note"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:paddingStart="4dp"
-                android:text="@string/change_languague_note"
-                android:textColor="#AAF5F5F5"
-                android:textSize="12sp"
-                app:layout_constraintEnd_toEndOf="@id/change_language"
-                app:layout_constraintStart_toStartOf="@id/change_language"
-                app:layout_constraintTop_toBottomOf="@id/change_language" />
-
-            <TextView
-                android:id="@+id/switch_to_en"
-                android:layout_width="0dp"
-                android:layout_height="40dp"
-                android:layout_marginTop="16dp"
-                android:gravity="center"
-                android:text="@string/english"
-                android:textColor="@color/FlatWhite"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toStartOf="@id/switch_to_vi"
-                app:layout_constraintStart_toStartOf="@id/change_language"
-                app:layout_constraintTop_toBottomOf="@id/change_language_note"
-                tools:background="@drawable/ripple_16dp_solid_left" />
-
-            <TextView
-                android:id="@+id/switch_to_vi"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:gravity="center"
-                android:text="@string/viet_nam"
-                android:textColor="@color/FlatWhite"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="@id/switch_to_en"
-                app:layout_constraintEnd_toEndOf="@id/change_language"
-                app:layout_constraintStart_toEndOf="@id/switch_to_en"
-                app:layout_constraintTop_toTopOf="@id/switch_to_en"
-                tools:background="@drawable/ripple_16dp_solid_right" />
 
             <TextView
                 android:id="@+id/more_setting"
@@ -314,9 +253,9 @@
                 android:layout_width="0dp"
                 android:layout_height="1dp"
                 android:background="#0CFFFFFF"
-                app:layout_constraintBottom_toTopOf="@id/change_language"
-                app:layout_constraintEnd_toEndOf="@id/change_language"
-                app:layout_constraintStart_toStartOf="@id/change_language"
+                app:layout_constraintBottom_toTopOf="@id/logout_button"
+                app:layout_constraintEnd_toEndOf="@id/more_setting"
+                app:layout_constraintStart_toStartOf="@id/more_setting"
                 app:layout_constraintTop_toBottomOf="@id/more_setting" />
 
             <TextView
@@ -336,7 +275,7 @@
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/switch_to_en" />
+                app:layout_constraintTop_toBottomOf="@id/divider" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
 </com.ldt.springback.view.SpringBackLayout>

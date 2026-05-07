@@ -13,29 +13,30 @@ import java.util.Locale;
 public class LocaleHelper {
 
     private static final String SELECTED_LANGUAGE = "Locale.Helper.Selected.Language";
+    private static final String DEFAULT_LANGUAGE = "en";
 
     public static Context onAttach(Context context) {
-        String lang = getPersistedData(context, Locale.getDefault().getLanguage());
+        String lang = getLanguage(context);
         return setLocale(context, lang);
     }
 
     public static Context onAttach(Context context, String defaultLanguage) {
-        String lang = getPersistedData(context, defaultLanguage);
+        String lang = getLanguage(context);
         return setLocale(context, lang);
     }
 
     public static String getLanguage(Context context) {
-        return getPersistedData(context, Locale.getDefault().getLanguage());
+        return DEFAULT_LANGUAGE;
     }
 
     public static Context setLocale(Context context, String language) {
-        persist(context, language);
+        persist(context, DEFAULT_LANGUAGE);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            return updateResources(context, language);
+            return updateResources(context, DEFAULT_LANGUAGE);
         }
 
-        return updateResourcesLegacy(context, language);
+        return updateResourcesLegacy(context, DEFAULT_LANGUAGE);
     }
 
     private static String getPersistedData(Context context, String defaultLanguage) {
