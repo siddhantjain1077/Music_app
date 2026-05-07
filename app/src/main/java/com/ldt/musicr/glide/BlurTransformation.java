@@ -21,9 +21,9 @@ import com.ldt.musicr.util.ImageUtil;
 import java.nio.charset.Charset;
 import java.security.MessageDigest;
 
-/**
- * @author Karim Abou Zeid (kabouzeid)
- */
+
+
+
 public class BlurTransformation extends BitmapTransformation {
     public static final float DEFAULT_BLUR_RADIUS = 5f;
 
@@ -64,28 +64,28 @@ public class BlurTransformation extends BitmapTransformation {
             this.context = context;
         }
 
-        /**
-         * @param blurRadius The radius to use. Must be between 0 and 25. Default is 5.
-         * @return the same Builder
-         */
+
+
+
+
         public Builder blurRadius(@FloatRange(from = 0.0f, to = 25.0f) float blurRadius) {
             this.blurRadius = blurRadius;
             return this;
         }
 
-        /**
-         * @param sampling The inSampleSize to use. Must be a power of 2, or 1 for no down sampling or 0 for auto detect sampling. Default is 0.
-         * @return the same Builder
-         */
+
+
+
+
         public Builder sampling(int sampling) {
             this.sampling = sampling;
             return this;
         }
 
-        /**
-         * @param bitmapPool The BitmapPool to use.
-         * @return the same Builder
-         */
+
+
+
+
         public Builder bitmapPool(BitmapPool bitmapPool) {
             this.bitmapPool = bitmapPool;
             return this;
@@ -142,7 +142,7 @@ public class BlurTransformation extends BitmapTransformation {
                 return out;
 
             } catch (Exception e) {
-                // on some devices RenderScript.create() throws: android.support.v8.renderscript.RSRuntimeException: Error loading libRSSupport library
+
                 if (BuildConfig.DEBUG) {
                     e.printStackTrace();
                 }

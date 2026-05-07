@@ -48,7 +48,7 @@ public class AudioFileCoverFetcher implements DataFetcher<InputStream> {
     private static final String[] FALLBACKS = {"cover.jpg", "album.jpg", "folder.jpg", "cover.png", "album.png", "folder.png"};
 
     private InputStream fallback(String path) throws FileNotFoundException {
-        // Method 1: use embedded high resolution album art if there is any
+
         try {
             MP3File mp3File = new MP3File(path);
             if (mp3File.hasID3v2Tag()) {
@@ -58,12 +58,12 @@ public class AudioFileCoverFetcher implements DataFetcher<InputStream> {
                     return new ByteArrayInputStream(imageData);
                 }
             }
-        // If there are any exceptions, we ignore them and continue to the other fallback method
+
         } catch (Exception e) {
             e.printStackTrace();
         }
 
-        // Method 2: look for album art in external files
+
         File parent = new File(path).getParentFile();
         for (String fallback : FALLBACKS) {
             File cover = new File(parent, fallback);
@@ -76,19 +76,19 @@ public class AudioFileCoverFetcher implements DataFetcher<InputStream> {
 
     @Override
     public void cleanup() {
-        // already cleaned up in loadData and ByteArrayInputStream will be GC'd
+
         if (stream != null) {
             try {
                 stream.close();
             } catch (Exception ignore) {
-                // can't do much about it
+
             }
         }
     }
 
     @Override
     public void cancel() {
-        // cannot cancel
+
     }
 
     @NonNull

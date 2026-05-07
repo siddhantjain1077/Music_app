@@ -8,10 +8,10 @@ sealed class EventKey {
     @Parcelize
     object Other : EventKeyParcelable()
 
-    // Navigation
+
     sealed class NavigationKey(): EventKey()
 
-    // Music Service Event
+
     sealed class MusicServiceEvent: EventKey()
     object OnServiceConnected : MusicServiceEvent()
     object OnServiceDisconnected : MusicServiceEvent()

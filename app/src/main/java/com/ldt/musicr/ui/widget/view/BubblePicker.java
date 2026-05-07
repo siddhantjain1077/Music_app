@@ -40,14 +40,14 @@ public class BubblePicker extends TextureView implements TextureView.SurfaceText
 
     private RenderingThread mThread;
 
-    /*
-     * TextureView.SurfaceTextureListener overrides below, that start up the drawing thread.
-     */
+
+
+
     @Override
     public void onSurfaceTextureAvailable(SurfaceTexture surface, int width, int height) {
         Log.v(TAG, "onSurfaceTextureAvailable");
-        //We can't override the draw(canvas) function, so we need to access the surface
-        //via here and pass it to the thread to draw on it.
+
+
         mThread = new RenderingThread(this);
         mThread.start();
 
@@ -55,7 +55,7 @@ public class BubblePicker extends TextureView implements TextureView.SurfaceText
 
     @Override
     public void onSurfaceTextureSizeChanged(SurfaceTexture surface, int width, int height) {
-        // Ignored
+
         Log.v(TAG, "onSurfaceTextureSizeChanged");
     }
 
@@ -69,13 +69,13 @@ public class BubblePicker extends TextureView implements TextureView.SurfaceText
 
     @Override
     public void onSurfaceTextureUpdated(SurfaceTexture surface) {
-        //Log.v(TAG,  "onSurfaceTextureUpdated");  //this is called a lot!
-        // Ignored
+
+
     }
 
-    /*
-     * Thread to draw a green square moving around the textureView.
-     */
+
+
+
     static class RenderingThread extends Thread {
         private final TextureView mSurface;
         private volatile boolean mRunning = true;
@@ -98,7 +98,7 @@ public class BubblePicker extends TextureView implements TextureView.SurfaceText
                 final Canvas canvas = mSurface.lockCanvas(null);
                 try {
                     canvas.drawColor(Color.WHITE, PorterDuff.Mode.CLEAR);
-                    //canvas.drawColor(Color.BLACK, PorterDuff.Mode.CLEAR);
+
                     canvas.drawRect(x, y, x + 20.0f, y + 20.0f, paint);
                 } finally {
                     mSurface.unlockCanvasAndPost(canvas);
@@ -117,7 +117,7 @@ public class BubblePicker extends TextureView implements TextureView.SurfaceText
                 try {
                     Thread.sleep(DRAW_INTERVAL);
                 } catch (InterruptedException e) {
-                    // Interrupted
+
                 }
             }
         }

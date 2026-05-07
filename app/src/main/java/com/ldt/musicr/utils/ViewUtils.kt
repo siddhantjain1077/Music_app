@@ -34,9 +34,9 @@ object ViewUtils {
         setSpanToHighlightPositions(stringBuilder, start, end, ColorProvider.baseColor, typefaceValue)
     }
 
-    /**
-     * @param typefaceValue a typeface value that is defined in [RobotoTypefaceManager] or -1 to not apply custom typeface
-     */
+
+
+
     fun setSpanToHighlightPositions(stringBuilder: Spannable, start: Int, end: Int, foregroundColor: Int, typefaceValue: Int, flag: Int = Spannable.SPAN_EXCLUSIVE_EXCLUSIVE) {
         if (foregroundColor != 0) {
             val colorSpan = ForegroundColorSpan(foregroundColor)

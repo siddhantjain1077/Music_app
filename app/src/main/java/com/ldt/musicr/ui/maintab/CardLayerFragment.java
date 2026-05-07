@@ -57,10 +57,10 @@ public abstract class CardLayerFragment extends Fragment implements CardLayerCon
 
     }
 
-    /**
-     * Call on CardLayer position changed
-     * @param attr the CardLayerAttribute associates with this Cardlayer
-     */
+
+
+
+
     @Override
     public void onLayerHeightChanged(CardLayerController.CardLayerAttribute attr) {
 

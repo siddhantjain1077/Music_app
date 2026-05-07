@@ -42,7 +42,7 @@ public class InterpolatorUtil {
         colorList.add(Color.parseColor("#8E24AA"));
         colorList.add(Color.parseColor("#607d8b"));
         colorList.add(Color.parseColor("#827717"));
-        //   Collections.shuffle(colorList);
+
         return colorList;
     }
 
@@ -92,9 +92,9 @@ public class InterpolatorUtil {
         }
     }
 
-    /**
-     * Interpolator defining the animation curve for mScroller
-     */
+
+
+
     public static final Interpolator sInterpolator = new Interpolator() {
         public float getInterpolation(float t) {
             t -= 1.0f;
@@ -109,7 +109,7 @@ public class InterpolatorUtil {
         List<Interpolator> interpolatorList = new ArrayList<>();
         for (float factor : FACTORS) {
             try {
-                //noinspection unchecked
+
                 interpolatorList.add((Interpolator) aClass.getConstructor(float.class).newInstance(factor));
             } catch (Exception ignored) {
             }

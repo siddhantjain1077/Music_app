@@ -17,35 +17,35 @@ import static com.ldt.musicr.ui.widget.rangeseekbar.SeekBar.INDICATOR_MODE_ALWAY
 
 public class RangeSeekBar extends View {
 
-    //normal seekBar mode
+
     public final static int SEEKBAR_MODE_SINGLE = 1;
-    //RangeSeekBar
+
     public final static int SEEKBAR_MODE_RANGE = 2;
-    //number according to the actual proportion of the number of arranged;
+
     public final static int TRICK_MARK_MODE_NUMBER = 0;
-    //other equally arranged
+
     public final static int TRICK_MARK_MODE_OTHER = 1;
-    //tick mark text gravity
+
     public final static int TRICK_MARK_GRAVITY_LEFT = 0;
     public final static int TRICK_MARK_GRAVITY_CENTER = 1;
     public final static int TRICK_MARK_GRAVITY_RIGHT = 2;
 
     private int seekBarMode;
 
-    //刻度模式：number根据数字实际比例排列；other 均分排列
+
     private int tickMarkMode;
 
-    //默认为1，当大于1时自动切回刻度模式
-    //The default is 1, and when it is greater than 1,
-    // it will automatically switch back to the scale mode
+
+
+
     private int tickMarkNumber = 1;
 
-    //刻度与进度条间的间距
-    //The spacing between the tick mark and the progress bar
+
+
     private int tickMarkTextMargin;
 
-    //刻度文字与提示文字的大小
-    //tick mark text and prompt text size
+
+
     private int tickMarkTextSize;
 
     private int tickMarkGravity;
@@ -54,46 +54,46 @@ public class RangeSeekBar extends View {
 
     private int tickMarkInRangeTextColor;
 
-    //刻度上显示的文字
-    //The texts displayed on the scale
+
+
     private CharSequence[] tickMarkTextArray;
 
-    //进度条圆角
-    //radius of progress bar
+
+
     private float progressRadius;
 
-    //进度中进度条的颜色
-    //the color of seekBar in progress
+
+
     private int progressColor;
 
-    //默认进度条颜色
-    //the default color of the progress bar
+
+
     private int progressDefaultColor;
 
-    //the progress height
+
     private int progressHeight;
 
-    //the range interval of RangeSeekBar
+
     private float rangeInterval;
 
     private int minRangeCells;
 
-    //用户设置的真实的最大值和最小值
-    //True values set by the user
+
+
     private float minProgress, maxProgress;
 
-    //****************** the above is attr value  ******************//
 
-    // the progress width
+
+
     private int lineWidth;
     protected int lineTop, lineBottom, lineLeft, lineRight;
     private int linePaddingRight;
     private float touchDownX;
     private float cellsPercent;
     private float reservePercent;
-    // if min < 0
-//    private float offsetValue;
-//    private float maxPositiveValue, minPositiveValue;
+
+
+
     private boolean isEnable = true;
     private boolean isScaleThumb = false;
     private Paint paint = new Paint();
@@ -128,16 +128,16 @@ public class RangeSeekBar extends View {
     }
 
     private void initProgressLine() {
-        //Android 7.0以后，优化了View的绘制，onMeasure和onSizeChanged调用顺序有所变化
-        //Android7.0以下：onMeasure--->onSizeChanged--->onMeasure
-        //Android7.0以上：onMeasure--->onSizeChanged
+
+
+
         if (rightSB == null){
             lineTop = (int) (leftSB.getIndicatorHeight() + leftSB.getIndicatorArrowSize() + leftSB.getThumbSize() * leftSB.getThumbScaleRatio() / 2 - progressHeight / 2);
         }else {
             lineTop = (int) (Math.max(leftSB.getIndicatorHeight() + leftSB.getIndicatorArrowSize() + leftSB.getThumbSize() * leftSB.getThumbScaleRatio() / 2, rightSB.getIndicatorHeight() + rightSB.getIndicatorArrowSize() + rightSB.getThumbSize() / 2) - progressHeight / 2);
         }
         lineBottom = lineTop + progressHeight;
-        //default value
+
         if (progressRadius < 0){
             progressRadius = (int) ((getLineBottom() - getLineTop()) * 0.45f);
         }
@@ -170,12 +170,12 @@ public class RangeSeekBar extends View {
         int heightMode = MeasureSpec.getMode(heightMeasureSpec);
         int heightNeeded = 2 * getLineTop() + progressHeight;
 
-        /*
-         * onMeasure传入的widthMeasureSpec和heightMeasureSpec不是一般的尺寸数值，而是将模式和尺寸组合在一起的数值
-         * MeasureSpec.EXACTLY 是精确尺寸
-         * MeasureSpec.AT_MOST 是最大尺寸
-         * MeasureSpec.UNSPECIFIED 是未指定尺寸
-         */
+
+
+
+
+
+
         if (heightMode == MeasureSpec.EXACTLY) {
             heightSize = MeasureSpec.makeMeasureSpec(heightSize, MeasureSpec.EXACTLY);
         } else if (heightMode == MeasureSpec.AT_MOST) {
@@ -190,9 +190,9 @@ public class RangeSeekBar extends View {
     @Override
     protected void onSizeChanged(int w, int h, int oldw, int oldh) {
         super.onSizeChanged(w, h, oldw, oldh);
-        //计算进度条的位置，并根据它初始化两个按钮的位置
-        // Calculates the position of the progress bar and initializes the positions of
-        // the two buttons based on it
+
+
+
         lineLeft = leftSB.getThumbSize() / 2 + getPaddingLeft() ;
         lineRight = w - lineLeft - getPaddingRight();
         lineWidth = lineRight - lineLeft;
@@ -208,16 +208,16 @@ public class RangeSeekBar extends View {
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        //绘制刻度，并且根据当前位置是否在刻度范围内设置不同的颜色显示
-        // Draw the scales, and according to the current position is set within
-        // the scale range of different color display
+
+
+
         if (tickMarkTextArray != null) {
             int trickPartWidth = lineWidth / (tickMarkTextArray.length - 1);
             for (int i = 0; i < tickMarkTextArray.length; i++) {
                 final String text2Draw = tickMarkTextArray[i].toString();
                 float x;
                 paint.setColor(tickMarkTextColor);
-                //平分显示
+
                 if (tickMarkMode == TRICK_MARK_MODE_OTHER) {
                     if (tickMarkGravity == TRICK_MARK_GRAVITY_RIGHT){
                         x = getLineLeft() + i * trickPartWidth - paint.measureText(text2Draw);
@@ -232,7 +232,7 @@ public class RangeSeekBar extends View {
                     if (Utils.compareFloat(num, states[0].value) != -1 && Utils.compareFloat(num, states[1].value) != 1 && seekBarMode == SEEKBAR_MODE_RANGE) {
                         paint.setColor(tickMarkInRangeTextColor);
                     }
-                    //按实际比例显示
+
                     x = getLineLeft() + lineWidth * (num - minProgress) / (maxProgress - minProgress)
                             - paint.measureText(text2Draw) / 2;
                 }
@@ -241,8 +241,8 @@ public class RangeSeekBar extends View {
             }
         }
 
-        //绘制进度条
-        // draw the progress bar
+
+
         paint.setColor(progressDefaultColor);
         canvas.drawRoundRect(backgroundLineRect, progressRadius, progressRadius, paint);
         paint.setColor(progressColor);
@@ -260,13 +260,13 @@ public class RangeSeekBar extends View {
             canvas.drawRoundRect(foregroundLineRect, progressRadius, progressRadius, paint);
         }
 
-        //draw left SeekBar
+
         if (leftSB.getIndicatorShowMode() == INDICATOR_MODE_ALWAYS_SHOW){
             leftSB.setShowIndicatorEnable(true);
         }
         leftSB.draw(canvas);
 
-        //draw right SeekBar
+
         if (rightSB != null) {
             if (rightSB.getIndicatorShowMode() == INDICATOR_MODE_ALWAYS_SHOW) {
                 rightSB.setShowIndicatorEnable(true);
@@ -323,34 +323,34 @@ public class RangeSeekBar extends View {
     }
 
 
-    /**
-     * 设置范围
-     * @param min 最小值
-     * @param max 最大值
-     */
+
+
+
+
+
     public void setRange(float min, float max) {
         setRange(min, max, rangeInterval, tickMarkNumber);
     }
 
-    /**
-     * 设置范围
-     * @param min 最小值
-     * @param max 最大值
-     * @param interval 最小间隔 minimum interval
-     */
+
+
+
+
+
+
     public void setRange(float min, float max, float interval) {
         setRange(min, max, interval, tickMarkNumber);
     }
 
-    /**
-     * 设置范围
-     * @param min 最小值
-     * @param max 最大值
-     * @param interval 最小间隔
-     * @param tickMarkNumber  默认为1，当大于1时自动切回刻度模式
-     * The default is 1, and when it is greater than 1
-     * it will automatically switch back to the scale mode
-     */
+
+
+
+
+
+
+
+
+
     public void setRange(float min, float max, float interval, int tickMarkNumber) {
         if (max <= min) {
             throw new IllegalArgumentException("setRange() max must be greater than min ! #max:" + max + " #min:" + min);
@@ -400,9 +400,9 @@ public class RangeSeekBar extends View {
         invalidate();
     }
 
-    /**
-     * @return the two seekBar state , see {@link SeekBarState}
-     */
+
+
+
     public SeekBarState[] getRangeSeekBarState() {
         float range = maxProgress - minProgress;
         SeekBarState leftSeekBarState = new SeekBarState();
@@ -469,10 +469,10 @@ public class RangeSeekBar extends View {
         }
     }
 
-    /**
-     * format number indicator text
-     * @param formatPattern format rules
-     */
+
+
+
+
     public void setIndicatorTextDecimalFormat(String formatPattern){
         if (leftSB != null){
             leftSB.setIndicatorTextDecimalFormat(formatPattern);
@@ -482,10 +482,10 @@ public class RangeSeekBar extends View {
         }
     }
 
-    /**
-     * format string indicator text
-     * @param formatPattern format rules
-     */
+
+
+
+
     public void setIndicatorTextStringFormat(String formatPattern){
         if (leftSB != null){
             leftSB.setIndicatorTextStringFormat(formatPattern);
@@ -514,9 +514,9 @@ public class RangeSeekBar extends View {
         return event.getY();
     }
 
-    /**
-     * scale the touch seekBar thumb
-     */
+
+
+
     private void scaleCurrentSeekBarThumb(){
         if (currTouchSB != null && currTouchSB.getThumbScaleRatio() > 1f && !isScaleThumb) {
             isScaleThumb = true;
@@ -525,9 +525,9 @@ public class RangeSeekBar extends View {
         }
     }
 
-    /**
-     * reset the touch seekBar thumb
-     */
+
+
+
     private void resetCurrentSeekBarThumb(){
         if (currTouchSB != null && currTouchSB.getThumbScaleRatio() > 1f && isScaleThumb) {
             isScaleThumb = false;
@@ -557,7 +557,7 @@ public class RangeSeekBar extends View {
                     touchResult = true;
                     scaleCurrentSeekBarThumb();
                 }
-                //Intercept parent TouchEvent
+
                 if (getParent() != null) {
                     getParent().requestDisallowInterceptTouchEvent(true);
                 }
@@ -575,7 +575,7 @@ public class RangeSeekBar extends View {
                         callback.onStopTrackingTouch(this, currTouchSB == leftSB);
                     }
                     if (x - touchDownX > 0) {
-                        //method to move right
+
                         if (currTouchSB != rightSB) {
                             resetCurrentSeekBarThumb();
                             currTouchSB = rightSB;
@@ -584,7 +584,7 @@ public class RangeSeekBar extends View {
                             currTouchSB = rightSB;
                         }
                     } else {
-                        //method to move left
+
                         if (currTouchSB != leftSB) {
                             resetCurrentSeekBarThumb();
                             currTouchSB = leftSB;
@@ -637,7 +637,7 @@ public class RangeSeekBar extends View {
                     }
                     leftSB.slide(percent);
                     leftSB.setShowIndicatorEnable(true);
-                    //Intercept parent TouchEvent
+
                     if (getParent() != null) {
                         getParent().requestDisallowInterceptTouchEvent(true);
                     }
@@ -675,7 +675,7 @@ public class RangeSeekBar extends View {
                     callback.onRangeChanged(this, states[0].value, states[1].value, true);
                 }
                 invalidate();
-                //Intercept parent TouchEvent
+
                 if (getParent() != null) {
                     getParent().requestDisallowInterceptTouchEvent(true);
                 }
@@ -695,7 +695,7 @@ public class RangeSeekBar extends View {
                     SeekBarState[] states = getRangeSeekBarState();
                     callback.onRangeChanged(this, states[0].value, states[1].value, false);
                 }
-                //Intercept parent TouchEvent
+
                 if (getParent() != null) {
                     getParent().requestDisallowInterceptTouchEvent(true);
                 }
@@ -712,7 +712,7 @@ public class RangeSeekBar extends View {
                     SeekBarState[] states = getRangeSeekBarState();
                     callback.onRangeChanged(this, states[0].value, states[1].value, false);
                 }
-                //Intercept parent TouchEvent
+
                 if (getParent() != null) {
                     getParent().requestDisallowInterceptTouchEvent(true);
                 }
@@ -757,10 +757,10 @@ public class RangeSeekBar extends View {
         callback = listener;
     }
 
-    /**
-     * if is single mode, please use it to get the SeekBar
-     * @return left seek bar
-     */
+
+
+
+
     public SeekBar getLeftSeekBar(){
         return leftSB;
     }

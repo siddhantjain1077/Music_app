@@ -36,12 +36,12 @@ public class GenreLoader {
                     if (genre.songCount > 0) {
                         genres.add(genre);
                     } else {
-                        // try to remove the empty genre from the media store
+
                         try {
                             context.getContentResolver().delete(Genres.EXTERNAL_CONTENT_URI, Genres._ID + " == " + genre.id, null);
                         } catch (Exception e) {
                             e.printStackTrace();
-                            // nothing we can do then
+
                         }
                     }
                 } while (cursor.moveToNext());
@@ -89,7 +89,7 @@ public class GenreLoader {
     }
 
     public  static ArrayList<Genre> getGenreForArtist(Context context, @NonNull long artistID) {
-        // a list of song that belong to an artist
+
         Cursor cursor = GenreLoader.getGenreCursorForArtist(context, artistID);
         return GenreLoader.getGenresFromCursor(context,cursor);
     }
@@ -102,7 +102,7 @@ public class GenreLoader {
         try {
             return context.getContentResolver().query(
                     Genres.EXTERNAL_CONTENT_URI,
-                    projection, query, null, SortOrder.GenreSortOrder.GENRE_A_Z/*PreferenceUtil.getInstance(context).getGenreSortOrder()*/);
+                    projection, query, null, SortOrder.GenreSortOrder.GENRE_A_Z );
         } catch (Exception e) {
             e.printStackTrace();
             return null;

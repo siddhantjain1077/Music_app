@@ -50,8 +50,8 @@ public class BackPressableFragment extends Fragment implements BackPressable {
     }
     public void presentFragment(NavigationFragment fragment) {
         if(isNavigationControllerInit()) {
-//            Random r = new Random();
-//            mNavigationController.setPresentStyle(r.nextInt(39)+1); //exclude NONE present style
+
+
             mNavigationController.setPresentStyle(fragment.getPresentTransition());
             mNavigationController.presentFragment(fragment, true);
         }
@@ -71,16 +71,16 @@ public class BackPressableFragment extends Fragment implements BackPressable {
         mNavigationController.setPresentStyle(PRESENT_STYLE_DEFAULT);
         mNavigationController.setDuration(250);
         mNavigationController.setInterpolator(new AccelerateDecelerateInterpolator());
-        //if(savedInstanceState==null) {
+
 
         mNavigationController.presentFragment(mRootFragment);
 
-        // } else {
 
-//          mNavigationController = (FragmentNavigationController) fm.getFragment(savedInstanceState,"navigation-controller");
-//          if(mNavigationController==null) Log.d(TAG, "initBackStack: found Navigation Controller");
-//          else Log.d(TAG, "initBackStack: unable to get Navigation Controller");
-        // }
+
+
+
+
+
     }
     public void dismiss() {
         if(isNavigationControllerInit()) {

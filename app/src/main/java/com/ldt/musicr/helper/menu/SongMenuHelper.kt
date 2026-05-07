@@ -19,36 +19,36 @@ import com.ldt.musicr.util.RingtoneManager
 object SongMenuHelper {
     @JvmField
     @StringRes
-    val SONG_OPTION = intArrayOf( /*   R.string.play,*/
+    val SONG_OPTION = intArrayOf(
         R.string.play_next,
         R.string.play_preview,
         R.string.play_preview_all,
         R.string.add_to_queue,
-        R.string.add_to_playlist,  /*    R.string.go_to_source_playlist,*/ /*        R.string.go_to_album,*/
+        R.string.add_to_playlist,
         R.string.go_to_artist,
         R.string.show_lyric,
         R.string.edit_tag,
         R.string.detail,
         R.string.divider,
         R.string.share,
-        R.string.set_as_ringtone,  /*  R.string.delete_from_playlist,*/
+        R.string.set_as_ringtone,
         R.string.delete_from_device
     )
 
     @StringRes
-    val SONG_OPTION_STOP_PREVIEW = intArrayOf( /*   R.string.play,*/
+    val SONG_OPTION_STOP_PREVIEW = intArrayOf(
         R.string.play_next,
         R.string.play_preview,
         R.string.str_stop_play_preview,
         R.string.add_to_queue,
-        R.string.add_to_playlist,  /*    R.string.go_to_source_playlist,*/ /*        R.string.go_to_album,*/
+        R.string.add_to_playlist,
         R.string.go_to_artist,
         R.string.show_lyric,
         R.string.edit_tag,
         R.string.detail,
         R.string.divider,
         R.string.share,
-        R.string.set_as_ringtone,  /*  R.string.delete_from_playlist,*/
+        R.string.set_as_ringtone,
         R.string.delete_from_device
     )
 
@@ -58,14 +58,14 @@ object SongMenuHelper {
         R.string.play_next,
         R.string.play_preview,
         R.string.remove_from_queue,
-        R.string.add_to_playlist,  /* R.string.go_to_source_playlist,*/ /*        R.string.go_to_album,*/
+        R.string.add_to_playlist,
         R.string.go_to_artist,
         R.string.show_lyric,
         R.string.edit_tag,
         R.string.detail,
         R.string.divider,
         R.string.share,
-        R.string.set_as_ringtone,  /*  R.string.delete_from_playlist,*/
+        R.string.set_as_ringtone,
         R.string.delete_from_device
     )
 
@@ -73,31 +73,31 @@ object SongMenuHelper {
     @StringRes
     val NOW_PLAYING_OPTION = intArrayOf(
         R.string.repeat_it_again,
-        R.string.play_preview,  /* R.string.remove_from_queue,*/ /*  R.string.go_to_source_playlist,*/
-        R.string.add_to_playlist,  /*        R.string.go_to_album,*/
+        R.string.play_preview,
+        R.string.add_to_playlist,
         R.string.go_to_artist,
         R.string.show_lyric,
         R.string.edit_tag,
         R.string.detail,
         R.string.divider,
         R.string.share,
-        R.string.set_as_ringtone,  /*  R.string.delete_from_playlist,*/
+        R.string.set_as_ringtone,
         R.string.delete_from_device
     )
 
     @JvmField
     @StringRes
-    val SONG_ARTIST_OPTION = intArrayOf( /*   R.string.play,*/
+    val SONG_ARTIST_OPTION = intArrayOf(
         R.string.play_next,
         R.string.play_preview,
         R.string.add_to_queue,
-        R.string.add_to_playlist,  /*    R.string.go_to_source_playlist,*/ /*        R.string.go_to_album,*/ /*R.string.go_to_artist,*/
+        R.string.add_to_playlist,
         R.string.show_lyric,
         R.string.edit_tag,
         R.string.detail,
         R.string.divider,
         R.string.share,
-        R.string.set_as_ringtone,  /*  R.string.delete_from_playlist,*/
+        R.string.set_as_ringtone,
         R.string.delete_from_device
     )
 
@@ -160,9 +160,9 @@ object SongMenuHelper {
             }
             R.string.show_lyric -> LyricFragment.newInstance(song).show(activity.supportFragmentManager, LyricFragment.TAG)
             R.string.edit_tag -> return true
-            R.string.detail ->                 //  SongDetailDialog.create(song).show(activity.getSupportFragmentManager(), "SONG_DETAILS");
+            R.string.detail ->
                 return true
-            R.string.go_to_album ->                 // NavigationUtil.goToAlbum(activity, song.albumId);
+            R.string.go_to_album ->
                 return true
             R.string.go_to_artist -> {
                 NavigationUtil.navigateToArtist(activity, song.artistId)

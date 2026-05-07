@@ -12,7 +12,7 @@ import java.io.FileNotFoundException;
 class VisualSeekBarParser implements ProgressListener {
     private final AudioVisualSeekBar mSeekBar;
 
-    /* Parser response message: use to check the result */
+
     private String mMessage = "";
 
     protected com.ldt.musicr.ui.widget.soundfile.SoundFile mSoundFile;
@@ -62,21 +62,21 @@ class VisualSeekBarParser implements ProgressListener {
         mSeekBar = seekBar;
     }
 
-    /**
-     * Step 1: Parse the sound file
-     * Step 2: When the view size available, or change, use the parsed data to update the visual data
-     * Variable changed: if sound file changed -> restart from step 1. if view size changed -> restart from step 2.
-     *
-     * @param song
-     */
+
+
+
+
+
+
+
     void parse(Song song) {
         AppExecutors.io().execute(() -> {
                     mMessage = "";
-                    /* notify the seek bar that parser is starting to parse a file */
+
                     MainThreadUtils.postOnUiThread(mSeekBar::startParsingFile);
                     try {
                         mSoundFile = com.ldt.musicr.ui.widget.soundfile.SoundFile.create(song, this);
-                        //Thread.sleep(2500);
+
                     } catch (FileNotFoundException e) {
                         mMessage = "File is not found";
                     } catch (Exception e) {
@@ -86,7 +86,7 @@ class VisualSeekBarParser implements ProgressListener {
                     if (mMessage.isEmpty())
                         parse();
 
-                    /* notify the seek bar that parsing process had finish */
+
                     MainThreadUtils.postOnUiThread(mSeekBar::finishParsingFile);
                 }
         );
@@ -94,7 +94,7 @@ class VisualSeekBarParser implements ProgressListener {
 
     @WorkerThread
     private void parse() {
-        // run in the background
+
         parseSoundFileData();
         parseVisualData();
 
@@ -103,7 +103,7 @@ class VisualSeekBarParser implements ProgressListener {
     @WorkerThread
     private void parseSoundFileData() {
         mNumFrames = mSoundFile.getNumFrames();
-        //Log.d(TAG, "calculateSound: "+mNumFrames);
+
         mSampleRate = mSoundFile.getSampleRate();
         mSamplesPerFrame = mSoundFile.getSamplesPerFrame();
         mParseDuration = mNumFrames * mSamplesPerFrame / mSampleRate + 0.0f;
@@ -123,16 +123,16 @@ class VisualSeekBarParser implements ProgressListener {
         if (!isViewSizeAvailable()) return;
 
 
-        //30 s for a screen width
-        // how many frames appeared in a screen width ?
-        // how many pens appeared in a screen width ?
-        // >> how many frame for one pen ?
-        // duration = 1.5*Width
+
+
+
+
+
 
         mNumberPensAppearInScreen = (int) (((mSeekBar.mWidth + mSeekBar.mPenDistance) / (0.0f + mSeekBar.mOneDp) + 1.0f) / 4.0f);
 
         double secondsInScreen = (getDeclaredDuration() / 1000f) / 4f;
-        //Log.d(TAG, "calculateSound: duration  = "+duration+", sis = "+ secondsInScreen);
+
         mNumberFrameAppearInScreen = (int) (mNumFrames * secondsInScreen / mParseDuration);
         mNumberFrameInAPen = mNumberFrameAppearInScreen / mNumberPensAppearInScreen;
         double re = (mNumFrames + 0.0f) / mNumberFrameInAPen;
@@ -143,12 +143,12 @@ class VisualSeekBarParser implements ProgressListener {
         if (originalPenGain.length > 0)
             originalPenGain[0] = 0;
 
-        //  reduce the frame gains array (large data) into the pen gains with smaller data.
+
         int iPen = 0;
         int pos = 0;
         for (int iFrame = 0; iFrame < mNumFrames; iFrame++) {
-           /* if(iPen>=226)
-                Log.d(TAG, "calculateSound");*/
+
+
             originalPenGain[iPen] += mFrameGain[iFrame];
             pos++;
             if (iFrame == mNumFrames - 1) {
@@ -159,7 +159,7 @@ class VisualSeekBarParser implements ProgressListener {
                 iPen++;
             }
         }
-        // make pen gains smoothly
+
         computeDoublesForAllZoomLevels(mTotalPens, originalPenGain);
         mSmoothedPenGain = new double[mTotalPens];
         for (int i_pen = 0; i_pen < mTotalPens; i_pen++)
@@ -178,11 +178,11 @@ class VisualSeekBarParser implements ProgressListener {
         return value;
     }
 
-    /**
-     * Called once when a new sound file is added
-     */
+
+
+
     protected void computeDoublesForAllZoomLevels(int totalPenGains, double[] originPenGain) {
-        // Make sure the range is no more than 0 - 255
+
         float maxGain = 1.0f;
         for (int i = 0; i < totalPenGains; i++) {
             float gain = (float) getGain(i, totalPenGains, originPenGain);
@@ -195,7 +195,7 @@ class VisualSeekBarParser implements ProgressListener {
             scaleFactor = 255 / maxGain;
         }
 
-        // Build histogram of 256 bins and figure out the new scaled max
+
         maxGain = 0;
         int[] gainHist = new int[256];
         for (int i = 0; i < totalPenGains; i++) {
@@ -211,7 +211,7 @@ class VisualSeekBarParser implements ProgressListener {
             gainHist[smoothedGain]++;
         }
 
-        // Re-calibrate the min to be 5%
+
         minGain = 0;
         int sum = 0;
         while (minGain < 255 && sum < totalPenGains / 20) {
@@ -219,7 +219,7 @@ class VisualSeekBarParser implements ProgressListener {
             minGain++;
         }
 
-        // Re-calibrate the max to be 99%
+
         sum = 0;
         while (maxGain > 2 && sum < totalPenGains / 100) {
             sum += gainHist[(int) maxGain];
@@ -232,25 +232,25 @@ class VisualSeekBarParser implements ProgressListener {
     }
 
     protected static double getGain(int i, int totalPens, double[] penGain) {
-        // if x > size - 1, x = size -1
+
         int x = Math.min(i, totalPens - 1);
 
-        // if size < 2, do nothing
+
         if (totalPens < 2) {
             return penGain[x];
-        } else {// else  (size > 2)
-            //  if x is the first element
-            // x = 1/2 itself + 1/2 next element
+        } else {
+
+
             if (x == 0) {
                 return penGain[0] * 0.7f + penGain[1] * 0.3f;
             }
-            // else if x is the last one,
-            // x = 1/2 itself + 1/2 previous element
+
+
             else if (x == totalPens - 1) {
                 return penGain[totalPens - 2] * 0.3f + penGain[totalPens - 1] * 0.7f;
             } else {
-                // else
-                // x = 1/3 prev + 1/3 itself + 1/3 next
+
+
                 return penGain[x - 1] * 3 / 13f + penGain[x] * 7 / 13f + penGain[x + 1] * 3 / 13f;
             }
         }

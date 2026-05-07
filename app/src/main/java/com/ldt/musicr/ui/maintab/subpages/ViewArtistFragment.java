@@ -70,13 +70,13 @@ public class ViewArtistFragment extends MusicServiceNavigationFragment {
 
     private boolean mBlockPhotoView = true;
 
-/*   @OnTouch(R.id.big_image)
-    boolean onTouchPhotoView(View view, MotionEvent event) {
-        if(!mBlockPhotoView) {
-            return view.onTouchEvent(event);
-        }
-        return mRoot.onTouchEvent(event);
-    }*/
+
+
+
+
+
+
+
 
     @OnTouch(R.id.big_behind)
     boolean onTouchBigBehind(View view, MotionEvent event) {
@@ -185,13 +185,13 @@ public class ViewArtistFragment extends MusicServiceNavigationFragment {
                     .requestHighResolutionArt(true)
                     .generateBuilder(getContext())
                     .build()
-                    /*    .error(
-                                ArtistGlideRequest
-                                        .Builder
-                                        .from(GlideApp.with(getContext()),mArtist)
-                                        .tryToLoadOriginal(false)
-                                        .generateBuilder(getContext())
-                                        .build())*/
+
+
+
+
+
+
+
                     .thumbnail(
                             ArtistGlideRequest
                                     .Builder

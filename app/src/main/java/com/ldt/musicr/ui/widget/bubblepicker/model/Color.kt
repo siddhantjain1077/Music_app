@@ -3,9 +3,9 @@ package com.ldt.musicr.ui.widget.bubblepicker.model
 import android.graphics.Color
 import androidx.annotation.ColorInt
 
-/**
- * Created by irinagalata on 1/19/17.
- */
+
+
+
 data class Color(@ColorInt var color: Int) {
 
     val red: Float

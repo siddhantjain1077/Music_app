@@ -1,8 +1,8 @@
 package com.ldt.musicr.ui.widget.bubblepicker.rendering
 
-/**
- * Created by irinagalata on 1/19/17.
- */
+
+
+
 object BubbleShader {
 
     const val U_MATRIX = "u_Matrix"
@@ -13,7 +13,7 @@ object BubbleShader {
     const val A_POSITION = "a_Position"
     const val A_UV = "a_UV"
 
-    // language=GLSL
+
     const val vertexShader = """
         uniform mat4 u_Matrix;
 
@@ -29,7 +29,7 @@ object BubbleShader {
         }
     """
 
-    // language=GLSL
+
     const val fragmentShader = """
         precision mediump float;
 

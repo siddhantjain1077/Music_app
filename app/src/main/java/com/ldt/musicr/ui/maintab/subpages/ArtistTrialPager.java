@@ -36,7 +36,7 @@ import retrofit2.Response;
 
 public class ArtistTrialPager extends NavigationFragment implements ResultCallback {
     private static final String TAG ="ArtistTrialPager";
-    // we need these very low values to make sure our artist image loading calls doesn't block the image loading queue
+
     private static final int TIMEOUT = 750;
 
     private static final String ARTIST = "artist";
@@ -150,8 +150,8 @@ public class ArtistTrialPager extends NavigationFragment implements ResultCallba
     private void tryToLoadArtistImage(Artist artist, ResultCallback callback) {
         long start = System.currentTimeMillis();
 
-        if (!MusicUtil.isArtistNameUnknown(artist.getName())/* && PreferenceUtil.isAllowedToDownloadMetadata(context)*/) {
-            // Try to get the group image
+        if (!MusicUtil.isArtistNameUnknown(artist.getName()) ) {
+
             String artistNames = artist.getName();
             artistNames = artistNames
                     .replace(" ft "," & ")
@@ -162,7 +162,7 @@ public class ArtistTrialPager extends NavigationFragment implements ResultCallba
             if(null==loadThisArtist(artistNames,callback)) return;
             if(null == loadThisArtist(artistNames.replace("&",", ").replaceAll("( +)"," ").trim().replaceAll("\\s+(?=[),])", ""),callback)) return;
 
-            // if not, try to get one of artist image
+
             Exception e = null;
             String[] artists = artistNames.split("&");
 
@@ -216,15 +216,15 @@ public class ArtistTrialPager extends NavigationFragment implements ResultCallba
             String largestArtistImageUrl = LastFMUtil.getLargestArtistImageUrl(lastFmArtist.getArtist().getImage());
             if(largestArtistImageUrl!=null&&!largestArtistImageUrl.isEmpty()) {
 
-         /*     Response<String> photoPage = null;
-                try {
-                    photoPage = mLastFmClient.getApiService().getPhotoPage(lastFmArtist.getArtist().getUrl()+"/+images",null,mSkipOkHttpCache ? "no-cache" : null).onRunning();
-                } catch (IOException e) {
-                    e.printStackTrace();
-                    return e;
-                }
-                Log.d(TAG, "loadThisArtist: "+photoPage.body());*/
-              //  if(photoPage.body()!=null) {
+
+
+
+
+
+
+
+
+
                 Document document = null;
                 try {
                     document = Jsoup.connect(lastFmArtist.getArtist().getUrl()+"/+images").get();
@@ -251,12 +251,11 @@ public class ArtistTrialPager extends NavigationFragment implements ResultCallba
                     }
                 }
                 return new NullPointerException("Photo page body is null");
-/*
-                if(mLoadOriginal) largestArtistImageUrl = ArtistImageFetcher.findAndReplaceToGetOriginal(largestArtistImageUrl);
-                Log.d(TAG, "loadThisArtist: url = ["+largestArtistImageUrl+"]");
-                callback.onSuccess(largestArtistImageUrl);*/
+
+
+
+
             } else return new Exception("No Artist Image is available : \n"+lastFmArtist.toString());
         }
     }
 }
-

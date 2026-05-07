@@ -22,24 +22,24 @@ import java.util.concurrent.atomic.AtomicBoolean
 object MediaManager {
     private val allSongs = Collections.synchronizedList(mutableListOf<Song>())
 
-    /**
-     * Song Id to Song
-     */
+
+
+
     private val mapIdToSong = Collections.synchronizedMap(hashMapOf<Int, Song>())
 
-    /**
-     * Playlist Id to Playlist
-     */
+
+
+
     private val mapIdToPlaylist = Collections.synchronizedMap(hashMapOf<Int, MPPlaylist>())
 
-    /**
-     * Song Id to Top Hit Score
-     */
+
+
+
     private val mapSongIdToTopHit = Collections.synchronizedMap(hashMapOf<Int, Float>())
 
-    /**
-     * Artist Id to Artist
-     */
+
+
+
     private val mapArtistIdToArtist = Collections.synchronizedMap(hashMapOf<Int, Artist>())
     private val allArtists = Collections.synchronizedList(mutableListOf<Artist>())
 
@@ -72,7 +72,7 @@ object MediaManager {
         if(isLoadedMediaInternal.get() || isLoadingMediaInternal.get()) return
         isLoadingMediaInternal.set(true)
 
-        // Load Media
+
         loadAllSongs()
         loadAllPlaylists()
         loadAllArtists()
@@ -97,16 +97,16 @@ object MediaManager {
     private fun loadAllPlaylists() {
         mapIdToPlaylist.clear()
 
-        // Add All Songs Playlist
+
         val allSongPlaylist = MPPlaylist(MediaKey.PLAYLIST_ID_ALL_SONGS, "All Songs")
         allSongs.forEach {
             allSongPlaylist.songs.add(it.id)
         }
         mapIdToPlaylist[allSongPlaylist.id] = allSongPlaylist
 
-        // Add Queue Playlist
 
-        // Add All System Playlists
+
+
         val systemPlaylists = PlaylistLoader.getAllPlaylists(App.getInstance())
         systemPlaylists.forEach {
             val songIds = PlaylistSongLoader.getPlaylistSongIds(App.getInstance(), it.id)
@@ -115,9 +115,9 @@ object MediaManager {
             mapIdToPlaylist[mpPlaylist.id] = mpPlaylist
         }
 
-        // Add Auto-generated Playlist
 
-        // Add User Playlist
+
+
 
         isLoadedPlaylistsInternal.set(true)
         EventKey.OnLoadedPlaylists.post()

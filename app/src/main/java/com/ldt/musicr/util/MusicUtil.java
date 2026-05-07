@@ -42,9 +42,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
-/**
- * @author Karim Abou Zeid (kabouzeid)
- */
+
+
+
 public class MusicUtil {
     private static final String TAG = "MusicUtil";
 
@@ -69,7 +69,7 @@ public class MusicUtil {
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     .setType("audio/*");
         } catch (IllegalArgumentException e) {
-            // TODO the data is most likely not like /storage/emulated/0/... but something like /storage/28C7-75B0/...
+
             e.printStackTrace();
             Toast.makeText(context, "Could not share this file, I'm aware of the issue.", Toast.LENGTH_SHORT).show();
             return new Intent();
@@ -200,15 +200,15 @@ public class MusicUtil {
         }
     }
 
-    /** 
-     * Build a concatenated string from the provided arguments
-     * The intended purpose is to show extra annotations
-     * to a music library item.
-     * Ex: for a given album --> buildInfoString(album.artist, album.songCount)
-     */
+
+
+
+
+
+
     public static String buildInfoString(@NonNull final String string1, @NonNull final String string2)
     {
-        // Skip empty strings
+
         if (string1.isEmpty()) {return string2;}
         if (string2.isEmpty()) {return string1;}
 
@@ -222,8 +222,8 @@ public class MusicUtil {
         return builder.toString();
     }
 
-    //iTunes uses for example 1002 for track 2 CD1 or 3011 for track 11 CD3.
-    //this method converts those values to normal tracknumbers
+
+
     public static int getFixedTrackNumber(int trackNumberToFix) {
         return trackNumberToFix % 1000;
     }
@@ -286,8 +286,8 @@ public class MusicUtil {
                     MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, projection, selection.toString(),
                     null, null);
             if (cursor != null) {
-                // Step 1: Remove selected tracks from the current playlist, as well
-                // as from the album art cache
+
+
                 cursor.moveToFirst();
                 while (!cursor.isAfterLast()) {
                     final int id = cursor.getInt(0);
@@ -296,19 +296,19 @@ public class MusicUtil {
                     cursor.moveToNext();
                 }
 
-                // Step 2: Remove selected tracks from the database
+
                 context.getContentResolver().delete(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
                         selection.toString(), null);
 
-                // Step 3: Remove files from card
+
                 cursor.moveToFirst();
                 while (!cursor.isAfterLast()) {
                     final String name = cursor.getString(1);
-                    try { // File.delete can throw a security exception
+                    try {
                         final File f = new File(name);
                         if (!f.delete()) {
-                            // I'm not sure if we'd ever get here (deletion would
-                            // have to fail, but no exception thrown)
+
+
                             Log.e("MusicUtils", "Failed to delete file " + name);
                         }
                         cursor.moveToNext();
@@ -339,22 +339,22 @@ public class MusicUtil {
         return PlaylistLoader.getPlaylist(context, context.getString(R.string.favorites));
     }
 
-    /*private static Playlist getOrCreateFavoritesPlaylist(@NonNull final Context context) {
-        return PlaylistLoader.getPlaylist(context, PlaylistsUtil.createPlaylist(context, context.getString(R.string.favorites)));
-    }
-
-    public static boolean isFavorite(@NonNull final Context context, @NonNull final Song song) {
-        return PlaylistsUtil.doPlaylistContains(context, getFavoritesPlaylist(context).id, song.id);
-    }
 
 
-    public static void toggleFavorite(@NonNull final Context context, @NonNull final Song song) {
-        if (isFavorite(context, song)) {
-            PlaylistsUtil.removeFromPlaylist(context, song, getFavoritesPlaylist(context).id);
-        } else {
-            PlaylistsUtil.addToPlaylist(context, song, getOrCreateFavoritesPlaylist(context).id, false);
-        }
-    }*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     public static boolean isArtistNameUnknown(@Nullable String artistString) {
         String artistName = artistString;

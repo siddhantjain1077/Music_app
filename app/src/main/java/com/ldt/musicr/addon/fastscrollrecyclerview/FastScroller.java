@@ -44,11 +44,11 @@ public class FastScroller {
     private Rect mInvalidateRect = new Rect();
     private Rect mInvalidateTmpRect = new Rect();
 
-    // The inset is the buffer around which a point will still register as a click on the scrollbar
+
     private int mTouchInset;
 
-    // This is the offset from the top of the scrollbar when the user first starts touching.  To
-    // prevent jumping, this offset is applied as the user scrolls.
+
+
     private int mTouchOffset;
 
     public Point mThumbPosition = new Point(-1, -1);
@@ -153,10 +153,10 @@ public class FastScroller {
         return mIsDragging;
     }
 
-    /**
-     * Handles the touch event and determines whether to show the fast scroller (or updates it if
-     * it is already showing).
-     */
+
+
+
+
     public void handleTouchEvent(MotionEvent ev, int downX, int downY, int lastY,
                                  OnFastScrollStateChangeListener stateChangeListener) {
         ViewConfiguration config = ViewConfiguration.get(mRecyclerView.getContext());
@@ -170,7 +170,7 @@ public class FastScroller {
                 }
                 break;
             case MotionEvent.ACTION_MOVE:
-                // Check if we should start scrolling
+
                 if (!mIsDragging && isNearPoint(downX, downY) &&
                         Math.abs(y - downY) > config.getScaledTouchSlop()) {
                     mRecyclerView.getParent().requestDisallowInterceptTouchEvent(true);
@@ -182,7 +182,7 @@ public class FastScroller {
                     }
                 }
                 if (mIsDragging) {
-                    // Update the fastscroller section name at this touch position
+
                     int top = 0;
                     int bottom = mRecyclerView.getHeight() - mThumbHeight;
                     float boundedY = (float) Math.max(top, Math.min(bottom, y - mTouchOffset));
@@ -212,19 +212,19 @@ public class FastScroller {
             return;
         }
 
-        //Background
+
         canvas.drawRect(mThumbPosition.x + mOffset.x, mOffset.y, mThumbPosition.x + mOffset.x + mWidth, mRecyclerView.getHeight() + mOffset.y, mTrackPaint);
 
-        //Handle
+
         canvas.drawRect(mThumbPosition.x + mOffset.x, mThumbPosition.y + mOffset.y, mThumbPosition.x + mOffset.x + mWidth, mThumbPosition.y + mOffset.y + mThumbHeight, mThumbPaint);
 
-        //Popup
+
         mPopup.draw(canvas);
     }
 
-    /**
-     * Returns whether the specified points are near the scroll bar bounds.
-     */
+
+
+
     private boolean isNearPoint(int x, int y) {
         mTmpRect.set(mThumbPosition.x, mThumbPosition.y, mThumbPosition.x + mWidth,
                 mThumbPosition.y + mThumbHeight);
@@ -236,7 +236,7 @@ public class FastScroller {
         if (mThumbPosition.x == x && mThumbPosition.y == y) {
             return;
         }
-        // do not create new objects here, this is called quite often
+
         mInvalidateRect.set(mThumbPosition.x + mOffset.x, mOffset.y, mThumbPosition.x + mOffset.x + mWidth, mRecyclerView.getHeight() + mOffset.y);
         mThumbPosition.set(x, y);
         mInvalidateTmpRect.set(mThumbPosition.x + mOffset.x, mOffset.y, mThumbPosition.x + mOffset.x + mWidth, mRecyclerView.getHeight() + mOffset.y);
@@ -249,7 +249,7 @@ public class FastScroller {
         if (mOffset.x == x && mOffset.y == y) {
             return;
         }
-        // do not create new objects here, this is called quite often
+
         mInvalidateRect.set(mThumbPosition.x + mOffset.x, mOffset.y, mThumbPosition.x + mOffset.x + mWidth, mRecyclerView.getHeight() + mOffset.y);
         mOffset.set(x, y);
         mInvalidateTmpRect.set(mThumbPosition.x + mOffset.x, mOffset.y, mThumbPosition.x + mOffset.x + mWidth, mRecyclerView.getHeight() + mOffset.y);
@@ -257,7 +257,7 @@ public class FastScroller {
         mRecyclerView.invalidate(mInvalidateRect);
     }
 
-    // Setter/getter for the popup alpha for animations
+
     @Keep
     public void setOffsetX(int x) {
         setOffset(x, mOffset.y);

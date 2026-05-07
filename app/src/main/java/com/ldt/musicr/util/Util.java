@@ -1,16 +1,16 @@
-/*
- * Copyright (C) 2015 Naman Dwivedi
- *
- * Licensed under the GNU General Public License v3
- *
- * This is free software: you can redistribute it and/or modify it
- * under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
- *
- * This software is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
- * without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 package com.ldt.musicr.util;
 
@@ -143,17 +143,17 @@ public class Util {
         return 0;
     }
 
-/*    public static boolean hasEffectsPanel(final Activity activity) {
-        final PackageManager packageManager = activity.getPackageManager();
-        return packageManager.resolveActivity(createEffectsIntent(),
-                PackageManager.MATCH_DEFAULT_ONLY) != null;
-    }*/
 
- /*   public static Intent createEffectsIntent() {
-        final Intent effects = new Intent(AudioEffect.ACTION_DISPLAY_AUDIO_EFFECT_CONTROL_PANEL);
-        effects.putExtra(AudioEffect.EXTRA_AUDIO_SESSION, MusicPlayer.getAudioSessionId());
-        return effects;
-    }*/
+
+
+
+
+
+
+
+
+
+
 
     public static int getBlackWhiteColor(int color) {
         double darkness = 1 - (0.299 * Color.red(color) + 0.587 * Color.green(color) + 0.114 * Color.blue(color)) / 255;
@@ -217,105 +217,105 @@ public class Util {
                 Long.toString(id)
         });
     }
-/*
-    public static void clearTopTracks(Context context) {
-        SongPlayCount.getInstance(context).deleteAll();
-    }
 
-    public static void clearRecent(Context context) {
-        RecentStore.getInstance(context).deleteAll();
-    }
 
-    public static void clearLastAdded(Context context) {
-        PreferencesUtility.getInstance(context)
-                .setLastAddedCutoff(System.currentTimeMillis());
-    }*/
+
+
+
+
+
+
+
+
+
+
+
 
     public static void showDeleteDialog(final Context context, final String name, final long[] list, final RecyclerView.Adapter adapter, final int pos) {
-/*
-        new MaterialDialog.Builder(context)
-                .title("Delete song?")
-                .content("Are you sure you want to delete " + name + " ?")
-                .positiveText("Delete")
-                .negativeText("Cancel")
-                .onPositive(new MaterialDialog.SingleButtonCallback() {
-                    @Override
-                    public void onClick(@NonNull MaterialDialog dialog, @NonNull DialogAction which) {
-                        Util.deleteTracks(context, list);
-                        adapter.notifyItemRemoved(pos);
-                    }
-                })
-                .onNegative(new MaterialDialog.SingleButtonCallback() {
-                    @Override
-                    public void onClick(@NonNull MaterialDialog dialog, @NonNull DialogAction which) {
-                        dialog.dismiss();
-                    }
-                })
-                .show();
 
 
-*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
-    /*public static void deleteTracks(final Context context, final long[] list) {
-        final String[] projection = new String[]{
-                BaseColumns._ID, MediaStore.MediaColumns.DATA, MediaStore.Audio.AudioColumns.ALBUM_ID
-        };
-        final StringBuilder selection = new StringBuilder();
-        selection.append(BaseColumns._ID + " IN (");
-        for (int i = 0; i < list.length; i++) {
-            selection.append(list[i]);
-            if (i < list.length - 1) {
-                selection.append(",");
-            }
-        }
-        selection.append(")");
-        final Cursor c = context.getContentResolver().query(
-                MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, projection, selection.toString(),
-                null, null);
-        if (c != null) {
-            // Step 1: Remove selected tracks from the current playlist, as well
-            // as from the album art cache
-            c.moveToFirst();
-            while (!c.isAfterLast()) {
-                // Remove from current playlist
-                final long id = c.getLong(0);
-                MusicPlayer.removeTrack(id);
-                // Remove the track from the shuffle count
-                SongPlayCount.getInstance(context).removeItem(id);
-                // Remove any items in the recents database
-                RecentStore.getInstance(context).removeItem(id);
-                c.moveToNext();
-            }
 
-            // Step 2: Remove selected tracks from the database
-            context.getContentResolver().delete(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
-                    selection.toString(), null);
 
-            // Step 3: Remove files from card
-            c.moveToFirst();
-            while (!c.isAfterLast()) {
-                final String name = c.getString(1);
-                final File f = new File(name);
-                try { // File.delete can throw a security exception
-                    if (!f.delete()) {
-                        // I'm not sure if we'd ever get here (deletion would
-                        // have to fail, but no exception thrown)
-                        Log.e("MusicUtils", "Failed to delete file " + name);
-                    }
-                    c.moveToNext();
-                } catch (final SecurityException ex) {
-                    c.moveToNext();
-                }
-            }
-            c.close();
-        }
 
-        final String message = makeLabel(context, R.plurals.NNNtracksdeleted, list.length);
 
-        Toast.makeText(context, message, Toast.LENGTH_SHORT).show();
-        context.getContentResolver().notifyChange(Uri.parse("content://media"), null);
-        MusicPlayer.refresh();
-    }*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     public static void shareTrack(final Context context, long id) {
 

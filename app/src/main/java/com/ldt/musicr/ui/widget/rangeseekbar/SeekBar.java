@@ -24,17 +24,17 @@ import com.ldt.musicr.R;
 import java.text.DecimalFormat;
 
 
-/**
- * ================================================
- * 作    者：JayGoo
- * 版    本：
- * 创建日期：2018/5/8
- * 描    述:
- * ================================================
- */
+
+
+
+
+
+
+
+
 
 public class SeekBar {
-    //the indicator mode
+
     public static final int INDICATOR_MODE_SHOW_WHEN_TOUCH = 0;
     public static final int INDICATOR_MODE_ALWAYS_HIDE = 1;
     public static final int INDICATOR_MODE_ALWAYS_SHOW_AFTER_TOUCH = 2;
@@ -42,14 +42,14 @@ public class SeekBar {
 
     private int indicatorShowMode;
 
-    //进度提示背景的高度，宽度如果是0的话会自适应调整
-    //Progress prompted the background height, width,
-    //if width is 0, then adaptively adjust
-    // indicatorHeight must > 0 if you want use indicator
+
+
+
+
     private int indicatorHeight;
     private int indicatorWidth;
-    //进度提示背景与按钮之间的距离
-    //The progress indicates the distance between the background and the button
+
+
     private int indicatorMargin;
     private int indicatorDrawableId;
     private int indicatorArrowSize;
@@ -61,10 +61,10 @@ public class SeekBar {
     private int thumbDrawableId;
     private int thumbInactivatedDrawableId;
     private int thumbSize;
-    //when you touch or move, the thumb will scale, default not scale
+
     private float thumbScaleRatio;
 
-    //****************** the above is attr value  ******************//
+
 
     private int lineWidth;
     protected int left, right, top, bottom;
@@ -137,23 +137,23 @@ public class SeekBar {
         return null;
     }
 
-    /**
-     * 初始化进度提示的背景
-     */
+
+
+
     private void initBitmap() {
         setIndicatorDrawableId(indicatorDrawableId);
         setThumbDrawableId(thumbDrawableId);
         setThumbInactivatedDrawableId(thumbInactivatedDrawableId);
     }
 
-    /**
-     * 计算每个按钮的位置和尺寸
-     * Calculates the position and size of each button
-     *
-     * @param x position x
-     * @param y position y
-     * @param parentLineWidth the RangSeerBar progress line width
-     */
+
+
+
+
+
+
+
+
     protected void onSizeChanged(int x, int y, int parentLineWidth) {
         initVariables();
         initBitmap();
@@ -166,12 +166,12 @@ public class SeekBar {
 
     }
 
-    /**
-     * This method will draw the indicator background dynamically according to the text.
-     * you can use to set padding
-     * @param canvas Canvas
-     * @param text2Draw Indicator text
-     */
+
+
+
+
+
+
     private void drawIndicator(Canvas canvas, String text2Draw){
         paint.setStyle(Paint.Style.FILL);
         paint.setColor(indicatorBackgroundColor);
@@ -189,11 +189,11 @@ public class SeekBar {
         indicatorRect.top = bottom - indicatorHeight - thumbSize - indicatorMargin;
         indicatorRect.right = indicatorRect.left + realIndicatorWidth;
         indicatorRect.bottom = indicatorRect.top + indicatorHeight;
-        //draw default indicator arrow
+
         if (indicatorBitmap == null){
-            //arrow three point
-            //  b   c
-            //    a
+
+
+
             int ax = thumbSize / 2;
             int ay = bottom - thumbSize - indicatorMargin;
             int bx = ax - indicatorArrowSize;
@@ -209,7 +209,7 @@ public class SeekBar {
             indicatorRect.top -= indicatorArrowSize;
         }
 
-        //indicator background edge processing
+
         int defaultPaddingOffset = Utils.dp2px(getContext(), 1);
         int leftOffset = indicatorRect.width() / 2 - (int) (lineWidth * currPercent) - rangeSeekBar.getLineLeft() + defaultPaddingOffset;
         int rightOffset = indicatorRect.width() / 2 - (int) (lineWidth * (1 - currPercent)) - rangeSeekBar.getLinePaddingRight() + defaultPaddingOffset;
@@ -221,7 +221,7 @@ public class SeekBar {
             indicatorRect.right -= rightOffset;
         }
 
-        //draw indicator background
+
         if (indicatorBitmap != null){
             Utils.drawNinePath(canvas, indicatorBitmap, indicatorRect);
         }else if (indicatorRadius > 0f){
@@ -230,7 +230,7 @@ public class SeekBar {
             canvas.drawRect(indicatorRect, paint);
         }
 
-        //draw indicator content text
+
         int tx, ty;
         if (indicatorPaddingLeft > 0){
             tx = indicatorRect.left + indicatorPaddingLeft;
@@ -248,17 +248,17 @@ public class SeekBar {
             ty = indicatorRect.bottom - (indicatorHeight - indicatorTextRect.height()) / 2 + 1;
         }
 
-        //draw indicator text
+
         paint.setColor(indicatorTextColor);
         canvas.drawText(text2Draw, tx, ty, paint);
     }
 
-    /**
-     * 绘制按钮和提示背景和文字
-     * Draw buttons and tips for background and text
-     *
-     * @param canvas Canvas
-     */
+
+
+
+
+
+
     protected void draw(Canvas canvas) {
         int offset = (int) (lineWidth * currPercent);
         canvas.save();
@@ -287,7 +287,7 @@ public class SeekBar {
         }
         paint.setTextSize(indicatorTextSize);
         paint.getTextBounds(text2Draw, 0, text2Draw.length(), indicatorTextRect);
-        // translate canvas, then don't care left
+
         canvas.translate(left, 0);
         if (indicatorShowMode == INDICATOR_MODE_ALWAYS_SHOW) {
             setShowIndicatorEnable(true);
@@ -299,15 +299,15 @@ public class SeekBar {
         canvas.restore();
     }
 
-    /**
-     * 绘制按钮
-     * 如果没有图片资源，则绘制默认按钮
-     * <p>
-     * draw the thumb button
-     * If there is no image resource, draw the default button
-     *
-     * @param canvas canvas
-     */
+
+
+
+
+
+
+
+
+
     private void drawThumb(Canvas canvas) {
         if (thumbInactivatedBitmap != null && !isActivate){
                 canvas.drawBitmap(thumbInactivatedBitmap, 0, rangeSeekBar.getLineTop() + (rangeSeekBar.getProgressHeight() - thumbSize) / 2, null);
@@ -317,11 +317,11 @@ public class SeekBar {
     }
 
 
-    /**
-     * 拖动检测
-     *
-     * @return is collide
-     */
+
+
+
+
+
     protected boolean collide(float x, float y) {
         int offset = (int) (lineWidth * currPercent);
         return x > left + offset && x < right + offset && y > top && y < bottom;
@@ -534,10 +534,10 @@ public class SeekBar {
     }
 
 
-    /**
-     * when you touch or move, the thumb will scale, default not scale
-     * @return default 1.0f
-     */
+
+
+
+
     public float getThumbScaleRatio() {
         return thumbScaleRatio;
     }

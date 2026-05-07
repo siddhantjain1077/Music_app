@@ -1,16 +1,16 @@
-/*
- * Copyright (C) 2015 Naman Dwivedi
- *
- * Licensed under the GNU General Public License v3
- *
- * This is free software: you can redistribute it and/or modify it
- * under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
- *
- * This software is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
- * without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 package com.ldt.musicr.util;
 
@@ -41,14 +41,14 @@ public class NavigationUtil {
         final CardLayerController.CardLayerAttribute nowPlayingAttr = activity.getCardLayerController().getMyAttr(activity.getNowPlayingController());
 
         if(playingQueueAttr.getState()!= CardLayerController.CardLayerAttribute.MINIMIZED&&nowPlayingAttr.getState()!= CardLayerController.CardLayerAttribute.MINIMIZED) {
-            // 2 layer is maximized
+
             playingQueueAttr.animateToMin();
             playingQueueAttr.getParent().postDelayed(nowPlayingAttr::animateToMin,550);
         } else if(playingQueueAttr.getState()!= CardLayerController.CardLayerAttribute.MINIMIZED) {
-            // only playing queue
+
             playingQueueAttr.animateToMin();
         } else if(nowPlayingAttr.getState()!= CardLayerController.CardLayerAttribute.MINIMIZED) {
-            // only now playing
+
             nowPlayingAttr.animateToMin();
         }
     }
@@ -58,14 +58,14 @@ public class NavigationUtil {
         final CardLayerController.CardLayerAttribute nowPlayingAttr = activity.getCardLayerController().getMyAttr(activity.getNowPlayingController());
 
         if(playingQueueAttr.getState()!= CardLayerController.CardLayerAttribute.MINIMIZED && nowPlayingAttr.getState() != CardLayerController.CardLayerAttribute.MINIMIZED) {
-            // 2 layer is maximized
+
             playingQueueAttr.animateToMin();
         } else if(playingQueueAttr.getState()!= CardLayerController.CardLayerAttribute.MINIMIZED) {
-            // playing queue is maximize, while now playing is minimize
+
             playingQueueAttr.animateToMin();
             playingQueueAttr.getParent().postDelayed(nowPlayingAttr::animateToMax,550);
         } else if(nowPlayingAttr.getState()== CardLayerController.CardLayerAttribute.MINIMIZED) {
-            // both are minimized
+
             nowPlayingAttr.animateToMax();
         }
     }
@@ -75,7 +75,7 @@ public class NavigationUtil {
         final CardLayerController.CardLayerAttribute nowPlayingAttr = activity.getCardLayerController().getMyAttr(activity.getNowPlayingController());
 
         if (playingQueueAttr.getState() == CardLayerController.CardLayerAttribute.MINIMIZED) {
-            // playing queue is minimize, while now playing is maximize
+
             playingQueueAttr.animateToMax();
         }
     }

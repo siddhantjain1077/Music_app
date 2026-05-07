@@ -137,13 +137,13 @@ public class PlayingQueueLayerFragment extends CardLayerFragment implements Musi
         mMaxRadius = getResources().getDimension(R.dimen.max_radius_layer);
         mPlaylistTitle.setSelected(true);
 
-        // apply window insets to recyclerview
+
         ViewCompat.setOnApplyWindowInsetsListener(mRecyclerView, (v, insets) -> {
             mRecyclerView.setPadding(insets.getSystemWindowInsetLeft(), 0, insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
             return ViewCompat.onApplyWindowInsets(v, insets);
         });
 
-        // attach adapter to recyclerview
+
         mRecyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
         mRecyclerView.setAdapter(mAdapter);
 
@@ -196,7 +196,7 @@ public class PlayingQueueLayerFragment extends CardLayerFragment implements Musi
         switch (event.getAction()) {
             case MotionEvent.ACTION_DOWN:
                 Log.d(TAG, "onTouchRecyclerView: down");
-                //    Toast.makeText(getContext(),"Down",Toast.LENGTH_SHORT).show();
+
                 mFirstTouchEvent = true;
                 view.onTouchEvent(event);
                 if (isRecyclerViewOnTop) mCardLayerController.dispatchOnTouchEvent(mRoot, event);
@@ -342,15 +342,15 @@ public class PlayingQueueLayerFragment extends CardLayerFragment implements Musi
             mDimView.setAlpha(0.3f * (attrs.get(actives.get(0)).getRuntimePercent()));
             setRadius(attrs.get(actives.get(0)).getRuntimePercent());
         } else {
-            //  other, active_i >1
-            // min = 0.3
-            // max = 0.45
+
+
+
             float min = 0.3f, max = 0.9f;
             float hieu = max - min;
-            float heSo_sau = (me - 1.0f) / (me - 0.75f); // 1/2, 2/3,3/4, 4/5, 5/6 ...
-            float heSo_truoc = (me - 2.0f) / (me - 0.75f); // 0/1, 1/2, 2/3, ...
+            float heSo_sau = (me - 1.0f) / (me - 0.75f);
+            float heSo_truoc = (me - 2.0f) / (me - 0.75f);
             float darken = min + hieu * heSo_truoc + hieu * (heSo_sau - heSo_truoc) * attrs.get(actives.get(0)).getRuntimePercent();
-            // Log.d(TAG, "darken = " + darken);
+
             mDimView.setAlpha(darken);
             setRadius(1);
         }

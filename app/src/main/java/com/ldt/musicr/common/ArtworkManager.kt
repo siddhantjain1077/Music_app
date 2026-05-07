@@ -6,9 +6,9 @@ import com.ldt.musicr.model.Song
 import com.ldt.musicr.model.mp.ArtworkInfo
 import java.util.*
 
-/**
- * Manage every image cover showing on screen, such as playlist cover, song cover etc
- */
+
+
+
 object ArtworkManager {
     val mapMediaIdToArtworkInfo = Collections.synchronizedMap(hashMapOf<String, ArtworkInfo>())
     @JvmStatic
@@ -27,11 +27,11 @@ object ArtworkManager {
     }
 
     private fun createArtworkInfo(media: Media, mediaId: String = getMediaId(media)): ArtworkInfo? {
-        // TODO:
-        // 1. Generate the artwork if needed
-        // 2. Save into disk and get path
-        // 3. Save artwork info to database
-        // 4. return the Artwork info
+
+
+
+
+
         return null
     }
 }

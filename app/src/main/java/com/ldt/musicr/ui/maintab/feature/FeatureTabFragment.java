@@ -52,10 +52,10 @@ public class FeatureTabFragment extends MusicServiceNavigationFragment implement
     @OnClick(R.id.search)
     void showSearchScreen() {
         new SearchFragment().show(getParentFragmentManager(), "search");
-        /*if (getActivity() instanceof AppActivity) {
-            CardLayerController.CardLayerAttribute attribute = ((AppActivity) getActivity()).getCardLayerController().addCardLayerFragment(ViewPlaylistCardLayerFragment.newInstance(PlaylistLoader.getAllPlaylistsWithAuto(requireContext()).get(0), null), 0);
-            attribute.animateToMax();
-        }*/
+
+
+
+
     }
 
     FeatureLinearHolder mFeatureLinearHolder;
@@ -73,9 +73,9 @@ public class FeatureTabFragment extends MusicServiceNavigationFragment implement
 
         if(AppConfig.hideIncompleteFeature) {
             view.findViewById(R.id.list_type).setVisibility(View.GONE);
-            //view.findViewById(R.id.search).setVisibility(View.GONE);
+
         }
-        
+
         mSwipeRefreshLayout.setColorSchemeResources(R.color.flatOrange);
         mSwipeRefreshLayout.setOnRefreshListener(this::refreshData);
         mSwipeRefreshLayout.setEnabled(false);

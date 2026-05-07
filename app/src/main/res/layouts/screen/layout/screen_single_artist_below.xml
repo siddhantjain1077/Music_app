@@ -7,8 +7,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:ignore="MotionLayoutInvalidSceneFileReference">
-    <!--app:layoutDescription="@xml/artist_pager_animation"
-    app:progress="1"-->
+
+
 
     <com.github.chrisbanes.photoview.PhotoView
         android:id="@+id/big_image"

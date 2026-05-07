@@ -85,11 +85,11 @@ public class NowPlayingAdapter extends RecyclerView.Adapter<NowPlayingAdapter.It
             ButterKnife.bind(this,itemView);
         }
         private void bind(Song song) {
- /*           Picasso.get().load(Util.getAlbumArtUri(song.albumId))
-                    .error(R.drawable.speaker2)
-                    .placeholder(R.drawable.music_style)
-                    .stableKey("album_id="+song.albumId+"_"+song.dateModified)
-                    .into(mImage,NowPlayingAdapter.this);*/
+
+
+
+
+
 
             Artist artist = MediaManager.INSTANCE.getArtist(song.artistId);
             int[] screen = Tool.getScreenSize(mContext);
@@ -102,27 +102,27 @@ public class NowPlayingAdapter extends RecyclerView.Adapter<NowPlayingAdapter.It
                                     .error(ArtistGlideRequest.Builder.from(GlideApp.with(mContext),artist).requestHighResolutionArt(false).whichImage(1).generateBuilder(mContext).build().error(R.drawable.speaker2)
                     ))
                     .into(mImage);
-     /*       ArtistGlideRequest.Builder.from(GlideApp.with(getContext()), mArtist)
-                    .tryToLoadOriginal(true)
-                    .generateBuilder(getContext())
-                    .build()
-                    .error(
-                                ArtistGlideRequest
-                                        .Builder
-                                        .from(GlideApp.with(getContext()),mArtist)
-                                        .tryToLoadOriginal(false)
-                                        .generateBuilder(getContext())
-                                        .build())
-                    .thumbnail(
-                            ArtistGlideRequest
-                                    .Builder
-                                    .from(GlideApp.with(getContext()), mArtist)
-                                    .tryToLoadOriginal(false)
-                                    .generateBuilder(getContext())
-                                    .build())
-                    .into(mBigImage);
 
-            Glide.with(mContext).load(Util.getAlbumArtUri(song.albumId)).apply(options).error(R.drawable.speaker2).placeholder(R.drawable.speaker2).into(mImage);*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
         }

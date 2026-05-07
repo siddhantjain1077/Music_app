@@ -13,9 +13,9 @@ import com.ldt.musicr.util.PreferenceUtil;
 import java.util.ArrayList;
 import java.util.Collections;
 
-/**
- * @author Karim Abou Zeid (kabouzeid)
- */
+
+
+
 public class AlbumLoader {
 
     public static String getSongLoaderSortOrder(Context context) {

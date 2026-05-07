@@ -58,8 +58,8 @@ public class SliderContainer extends FrameLayout implements ViewPager.OnPageChan
 
     @Override
     public boolean onTouchEvent(MotionEvent ev) {
-        // Capture any touches not already handled by the ViewPager
-        // to implement scrolling from a touch outside the pager bounds.
+
+
         switch (ev.getAction()) {
             case MotionEvent.ACTION_DOWN:
                 initialTouch.x = (int) ev.getX();

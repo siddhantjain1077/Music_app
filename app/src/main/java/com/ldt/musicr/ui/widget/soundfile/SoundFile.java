@@ -1,20 +1,20 @@
 package com.ldt.musicr.ui.widget.soundfile;
 
-/*
- * Copyright (C) 2008 Google Inc.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         import android.net.Uri;
         import android.provider.MediaStore;
@@ -27,23 +27,23 @@ package com.ldt.musicr.ui.widget.soundfile;
         import java.util.ArrayList;
         import java.util.HashMap;
 
-/**
- * CheapSoundFile is the parent class of several subclasses that each
- * do a "cheap" scan of various sound file formats, parsing as little
- * as possible in order to understand the high-level frame structure
- * and get a rough estimate of the volume level of each frame.  Each
- * subclass is able to:
- *  - open a sound file
- *  - return the sample rate and number of frames
- *  - return an approximation of the volume level of each frame
- *
- * A frame should represent no less than 1 ms and no more than 100 ms of
- * audio.  This is compatible with the native frame sizes of most audio
- * file formats already, but if not, this class should expose virtual
- * frames in that size range.
- *
- * Modified by Anna Stępień <anna.stepien@semantive.com>
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public class SoundFile {
     public interface Factory {
         SoundFile create();
@@ -70,20 +70,20 @@ public class SoundFile {
         }
     }
 
-    /**
-     * Static method to create the appropriate CheapSoundFile subclass
-     * given a filename.
-     *
-     * TODO: make this more modular rather than hardcoding the logic
-     */
+
+
+
+
+
+
     public static SoundFile create(Song song,
                                    ProgressListener progressListener)
             throws
             java.io.IOException {
 
         Uri uri = Uri.withAppendedPath(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, String.valueOf(song.id));
-        //AssetFileDescriptor file;
-        //file = App.getInstance().getContentResolver().openAssetFileDescriptor(uri, "r");
+
+
 
         String name = song.data.toLowerCase();
         Log.d("audioSeekBar", "create: opening file uri = "+name);
@@ -109,10 +109,10 @@ public class SoundFile {
         return sExtensionMap.containsKey(components[components.length - 1]);
     }
 
-    /**
-     * Return the filename extensions that are recognized by one of
-     * our subclasses.
-     */
+
+
+
+
     public static String[] getSupportedExtensions() {
         return sSupportedExtensions.toArray(
                 new String[0]);
@@ -165,12 +165,12 @@ public class SoundFile {
         return "Unknown";
     }
 
-    /**
-     * If and only if this particular file format supports seeking
-     * directly into the middle of the file without reading the rest of
-     * the header, this returns the byte offset of the given frame,
-     * otherwise returns -1.
-     */
+
+
+
+
+
+
     public int getSeekableFrameOffset(int frame) {
         return -1;
     }

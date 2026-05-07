@@ -2,17 +2,17 @@ package com.ldt.musicr.util;
 
 import java.util.Random;
 
-/**
- * Created by trung on 10/6/2017.
- */
+
+
+
 
 public class GradientResourses {
 
 public final static GradientColor[] gradientColors = new GradientColor[] {
-       // new GradientColor( // this might be used for shader.
-            //    new int[] {0xfffa709a,0xfffee140}
-              //  ),
-        new GradientColor( // this may be background shader.
+
+
+
+        new GradientColor(
                 new int[] {
                         0xffeea2a2,
                         0xffbbc1bf,
@@ -43,7 +43,7 @@ public final static GradientColor[] gradientColors = new GradientColor[] {
                         0xff4cc3ff,
                 },
         new float[] {0f, 0.48f, 1f})
-        //Add more GradientColor here.
+
     };
 private static final int gradientNumbers=2;
 private static Random rnd= new Random();
@@ -62,11 +62,11 @@ public static class GradientColor {
      }
     }
 
-    /**
-     *
-     * @param id
-     * @return
-     */
+
+
+
+
+
     public static GradientColor getGradientColor(int id)
     {
     return gradientColors[id];

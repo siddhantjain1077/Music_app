@@ -25,9 +25,9 @@ import java.util.List;
 
 import static android.provider.MediaStore.Audio.Playlists.EXTERNAL_CONTENT_URI;
 
-/**
- * @author Karim Abou Zeid (kabouzeid)
- */
+
+
+
 public class PlaylistsUtil {
 
     public static boolean doesPlaylistExist(@NonNull final Context context, final int playlistId) {
@@ -57,14 +57,14 @@ public class PlaylistsUtil {
                             EXTERNAL_CONTENT_URI,
                             values);
                     if (uri != null) {
-                        // Necessary because somehow the MediaStoreObserver is not notified when adding a playlist
+
                         context.getContentResolver().notifyChange(Uri.parse("content://media"), null);
                         Toast.makeText(context, context.getResources().getString(
                                 R.string.created_playlist_x, name), Toast.LENGTH_SHORT).show();
                         id = Integer.parseInt(uri.getLastPathSegment());
                     }
                 } else {
-                    // Playlist exists
+
                     if (cursor.moveToFirst()) {
                         id = cursor.getInt(cursor.getColumnIndex(MediaStore.Audio.Playlists._ID));
                     }
@@ -178,7 +178,7 @@ public class PlaylistsUtil {
             selectionArgs[i] = String.valueOf(songs.get(i).idInPlayList);
         }
         StringBuilder selection = new StringBuilder(MediaStore.Audio.Playlists.Members._ID + " in (");
-        //noinspection unused
+
         for (String selectionArg : selectionArgs) selection.append("?, ");
         selection = new StringBuilder(selection.substring(0, selection.length() - 2) + ")");
 

@@ -1,20 +1,20 @@
 package com.ldt.musicr.ui.widget.soundfile;
 
-/*
- * Copyright (C) 2008 Google Inc.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
         import android.content.res.AssetFileDescriptor;
@@ -25,12 +25,12 @@ package com.ldt.musicr.ui.widget.soundfile;
 
         import java.io.InputStream;
 
-/**
- * CheapWAV represents a standard 16-bit WAV file, splitting it into
- * artificial frames to get an approximation of the waveform contour.
- *
- * Modified by Anna Stępień <anna.stepien@semantive.com>
- */
+
+
+
+
+
+
 public class CheapWAV extends SoundFile {
     public static final String TAG = "CheapWAV";
 
@@ -45,7 +45,7 @@ public class CheapWAV extends SoundFile {
         };
     }
 
-    // Member variables containing frame info
+
     private int mNumFrames;
     private int[] mFrameGains;
     private int mFileSize;
@@ -101,7 +101,7 @@ public class CheapWAV extends SoundFile {
 
         else Log.d("audioSeekbar", "ReadFile: input stream is not null");
 
-        // No need to handle filesizes larger than can fit in a 32-bit int
+
         mFileSize = (int) file.getLength();
 
         if (mFileSize < 128) {

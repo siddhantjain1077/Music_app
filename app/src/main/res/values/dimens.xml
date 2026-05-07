@@ -13,7 +13,7 @@
     <dimen name="padding_button_option_center">15dp</dimen>
     <dimen name="action_bar_size">?android:attr/actionBarSize</dimen>
 
-    <!-- Bottom Sheet Fragment -->
+
     <dimen name="_8dp">8dp</dimen>
     <dimen name="_16dp">16dp</dimen>
     <dimen name="_24dp">24dp</dimen>
@@ -49,7 +49,7 @@
     <dimen name="bottom_line_height_card_view">50dp</dimen>
     <dimen name="item_feature_playlist_size">135dp</dimen>
 
-    <!--App Widgets-->
+
     <dimen name="app_widget_classic_image_size">96dp</dimen>
     <dimen name="app_widget_classic_min_width">250dp</dimen>
     <dimen name="app_widget_classic_min_height">40dp</dimen>

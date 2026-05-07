@@ -1,8 +1,8 @@
 package com.ldt.musicr.util;
 
-/**
- * Created by trung on 7/19/2017.
- */
+
+
+
 
 public class AnimatorFunction {
     public static float easeInOutQuad(float current,float start_value,float change_in_value,float duration) {

@@ -99,7 +99,7 @@ class PickerRenderer(val glView: View) : GLTextureView.Renderer {
     var height: Float = 1f
 
     override fun onSurfaceChanged(gl: GL10?, width: Int, height: Int) {
-        // set Viewport
+
         glViewport(0,0, width, height)
 
        this.width = width.toFloat()
@@ -137,7 +137,7 @@ class PickerRenderer(val glView: View) : GLTextureView.Renderer {
 
     @Synchronized
      private fun recreateTextures() {
-        // delete all textures
+
         if(textureIds!=null && (textureIds as IntArray).size == renderCircles.size *2) {
             (textureIds as IntArray).forEachIndexed { index, i ->
                 try {
@@ -147,7 +147,7 @@ class PickerRenderer(val glView: View) : GLTextureView.Renderer {
         }
         textureIds = null
 
-        // create new textures if any
+
 
         if(renderCircles.isNotEmpty()) {
             textureIds = IntArray(renderCircles.size * 2)
@@ -233,7 +233,7 @@ class PickerRenderer(val glView: View) : GLTextureView.Renderer {
         val x = it.x.convertPoint(glView.width, scaleX)
         val y = it.y.convertPoint(glView.height, scaleY)
         renderCircles.indexOfFirst { sqrt(((x - it.x).sqr() + (y - it.y).sqr()).toDouble()) <= it.radius }
-       // circles.find { Math.sqrt(((x - it.x).sqr() + (y - it.y).sqr()).toDouble()) <= it.radius }
+
     }
 
     private fun getItem(position: Vec2) = position.let {

@@ -15,7 +15,7 @@ public class AudioFileCoverUtils {
   };
 
   public static InputStream fallback(String path) throws FileNotFoundException {
-    // Method 1: use embedded high resolution album art if there is any
+
     try {
       MP3File mp3File = new MP3File(path);
       if (mp3File.hasID3v2Tag()) {
@@ -25,11 +25,11 @@ public class AudioFileCoverUtils {
           return new ByteArrayInputStream(imageData);
         }
       }
-      // If there are any exceptions, we ignore them and continue to the other fallback method
+
     } catch (ReadOnlyFileException | InvalidAudioFrameException | TagException | IOException ignored) {
     }
 
-    // Method 2: look for album art in external files
+
     final File parent = new File(path).getParentFile();
     for (String fallback : FALLBACKS) {
       File cover = new File(parent, fallback);

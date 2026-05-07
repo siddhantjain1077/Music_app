@@ -21,11 +21,11 @@ open class PlaylistViewHolder(parent: ViewGroup, private val actionResponder: Ac
     fun bind(item: DataItem.PlaylistItem) {
         this.data = item
 
-        //TODO: Bind playlist image
-        // 1. Request worker to generate the playlist image
-        // 2. Worker creates and saves into somewhere (disk) and store path info to database
-        // 3. Worker alarms view item to fetch image again
-        // 4. Show the image
+
+
+
+
+
     }
 
     override fun bindTheme() {

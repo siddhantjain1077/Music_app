@@ -13,9 +13,9 @@ import com.ldt.musicr.provider.SongPlayCountStore;
 
 import java.util.ArrayList;
 
-/**
- * @author Karim Abou Zeid (kabouzeid)
- */
+
+
+
 public class MyTopTracksPlaylist extends AbsSmartPlaylist {
 
     public MyTopTracksPlaylist(@NonNull Context context) {

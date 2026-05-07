@@ -19,12 +19,12 @@ import java.util.concurrent.TimeUnit;
 
 import okhttp3.OkHttpClient;
 
-/**
- * @author Karim Abou Zeid (kabouzeid)
- */
+
+
+
 
 public class ArtistImageLoader implements ModelLoader<ArtistImage, InputStream> {
-    // we need these very low values to make sure our artist image loading calls doesn't block the image loading queue
+
     private static final int TIMEOUT = 750;
 
     private LastFMRestClient lastFMClient;
@@ -39,8 +39,8 @@ public class ArtistImageLoader implements ModelLoader<ArtistImage, InputStream> 
     @Override
     public LoadData<InputStream> buildLoadData(@NonNull ArtistImage artistImage, int width, int height, @NonNull Options options) {
         return new LoadData<>( ArtistSignatureUtil.getInstance(App.getInstance()).getArtistSignature(artistImage.mArtistName, artistImage.mLoadOriginal,artistImage.mImageNumber),new ArtistImageFetcher(lastFMClient,artistImage,urlLoader,width,height,options));
-//        return new LoadData<>(new ObjectKey(String.valueOf(artistImage.getArtistName())),new ArtistImageFetcher(lastFMClient,artistImage,urlLoader,width,height,options));
-     //   return new LoadData<>( ArtistSignatureUtil.getInstance(App.getInstance()).getArtistSignature(artistImage.getArtistName()), new ArtistImageFetcher(lastFMClient,artistImage,urlLoader,width,height, options));
+
+
     }
 
     @Override
@@ -73,8 +73,7 @@ public class ArtistImageLoader implements ModelLoader<ArtistImage, InputStream> 
 
         @Override
         public void teardown() {
-          //  okHttpFactory.teardown();
+
         }
     }
 }
-

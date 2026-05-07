@@ -50,14 +50,14 @@ class LibrarySongTab : Fragment(R.layout.screen_songs_tab), SortOrderChangedList
     }
 
     fun shuffle() {
-        //adapter.shuffle()
+
     }
 
     private val adapter: MediaAdapter = MediaAdapter()
 
     private fun refresh() {
         refreshView.animate().rotationBy(360f).setInterpolator(InterpolatorUtil.getInterpolator(6)).duration = 650
-        refreshView.postDelayed({ /*adapter.randomize()*/ }, 300)
+        refreshView.postDelayed({  }, 300)
     }
 
     private fun initView(view: View) {
@@ -118,7 +118,7 @@ class LibrarySongTab : Fragment(R.layout.screen_songs_tab), SortOrderChangedList
         AppExecutors.io().execute {
 
             if(!MediaManager.isLoadedPlaylists) {
-                // fetch later
+
                 return@execute
             }
 
@@ -141,12 +141,12 @@ class LibrarySongTab : Fragment(R.layout.screen_songs_tab), SortOrderChangedList
 
             result.addAll(songs)
 
-            // Add Sorting Tile
+
             if(AppConfig.isShowSortingTileInLibrarySongTab && songs.isNotEmpty()) {
                 result.add(0, DataItem.SortingTile)
             }
 
-            // Submit result
+
             submitList(result)
         }
     }
@@ -204,14 +204,14 @@ class LibrarySongTab : Fragment(R.layout.screen_songs_tab), SortOrderChangedList
                     recyclerView.setThumbColor(Tool.getHeavyColor())
                 }
                 adapter.onThemeChanged()
-                //adapter.notifyOnMediaStateChanged(AbsMediaAdapter.PALETTE_CHANGED)
+
             }
             EventKey.OnPlayStateChanged -> {
-                //adapter.notifyOnMediaStateChanged(AbsMediaAdapter.PLAY_STATE_CHANGED)
+
                 adapter.onPlayingStateChanged()
             }
             EventKey.OnPlayingMetaChanged -> {
-                //adapter.notifyOnMediaStateChanged(AbsMediaAdapter.PLAY_STATE_CHANGED)
+
             }
             EventKey.OnQueueChanged -> { }
             EventKey.OnRepeatModeChanged -> { }

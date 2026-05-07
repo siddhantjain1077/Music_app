@@ -252,280 +252,280 @@ object SearchPreProcessingUtils {
 
     private val viAccentedVowels by lazy {
         hashSetOf(
-                // ư ơ ê ô â ă ù ừ è ề ò ờ ồ à ầ ằ ì ỳ ú ứ é ế ó ớ ố á ấ ắ í ý ủ ử ẻ ể ỏ ở ổ ả ẩ ẳ ỉ ỷ ũ ữ ẽ ễ õ ỡ ỗ ã ẫ ẵ ĩ ỹ ụ ự ẹ ệ ọ ợ ộ ạ ậ ặ ị ỵ đ
-                '\u01B0', // ư
 
-                '\u01A1', // ơ
+                '\u01B0',
 
-                '\u00EA', // ê
+                '\u01A1',
 
-                '\u00F4', // ô
+                '\u00EA',
 
-                '\u00E2', // â
+                '\u00F4',
 
-                '\u0103', // ă
+                '\u00E2',
 
-                '\u00F9', // ù
+                '\u0103',
 
-                '\u1EEB', // ừ
+                '\u00F9',
 
-                '\u00E8', // è
+                '\u1EEB',
 
-                '\u1EC1', // ề
+                '\u00E8',
 
-                '\u00F2', // ò
+                '\u1EC1',
 
-                '\u1EDD', // ờ
+                '\u00F2',
 
-                '\u1ED3', // ồ
+                '\u1EDD',
 
-                '\u00E0', // à
+                '\u1ED3',
 
-                '\u1EA7', // ầ
+                '\u00E0',
 
-                '\u1EB1', // ằ
+                '\u1EA7',
 
-                '\u00EC', // ì
+                '\u1EB1',
 
-                '\u1EF3', // ỳ
+                '\u00EC',
 
-                '\u00FA', // ú
+                '\u1EF3',
 
-                '\u1EE9', // ứ
+                '\u00FA',
 
-                '\u00E9', // é
+                '\u1EE9',
 
-                '\u1EBF', // ế
+                '\u00E9',
 
-                '\u00F3', // ó
+                '\u1EBF',
 
-                '\u1EDB', // ớ
+                '\u00F3',
 
-                '\u1ED1', // ố
+                '\u1EDB',
 
-                '\u00E1', // á
+                '\u1ED1',
 
-                '\u1EA5', // ấ
+                '\u00E1',
 
-                '\u1EAF', // ắ
+                '\u1EA5',
 
-                '\u00ED', // í
+                '\u1EAF',
 
-                '\u00FD', // ý
+                '\u00ED',
 
-                '\u1EE7', // ủ
+                '\u00FD',
 
-                '\u1EED', // ử
+                '\u1EE7',
 
-                '\u1EBB', // ẻ
+                '\u1EED',
 
-                '\u1EC3', // ể
+                '\u1EBB',
 
-                '\u1ECF', // ỏ
+                '\u1EC3',
 
-                '\u1EDF', // ở
+                '\u1ECF',
 
-                '\u1ED5', // ổ
+                '\u1EDF',
 
-                '\u1EA3', // ả
+                '\u1ED5',
 
-                '\u1EA9', // ẩ
+                '\u1EA3',
 
-                '\u1EB3', // ẳ
+                '\u1EA9',
 
-                '\u1EC9', // ỉ
+                '\u1EB3',
 
-                '\u1EF7', // ỷ
+                '\u1EC9',
 
-                '\u0169', // ũ
+                '\u1EF7',
 
-                '\u1EEF', // ữ
+                '\u0169',
 
-                '\u1EBD', // ẽ
+                '\u1EEF',
 
-                '\u1EC5', // ễ
+                '\u1EBD',
 
-                '\u00F5', // õ
+                '\u1EC5',
 
-                '\u1EE1', // ỡ
+                '\u00F5',
 
-                '\u1ED7', // ỗ
+                '\u1EE1',
 
-                '\u00E3', // ã
+                '\u1ED7',
 
-                '\u1EAB', // ẫ
+                '\u00E3',
 
-                '\u1EB5', // ẵ
+                '\u1EAB',
 
-                '\u0129', // ĩ
+                '\u1EB5',
 
-                '\u1EF9', // ỹ
+                '\u0129',
 
-                '\u1EE5', // ụ
+                '\u1EF9',
 
-                '\u1EF1', // ự
+                '\u1EE5',
 
-                '\u1EB9', // ẹ
+                '\u1EF1',
 
-                '\u1EC7', // ệ
+                '\u1EB9',
 
-                '\u1ECD', // ọ
+                '\u1EC7',
 
-                '\u1EE3', // ợ
+                '\u1ECD',
 
-                '\u1ED9', // ộ
+                '\u1EE3',
 
-                '\u1EA1', // ạ
+                '\u1ED9',
 
-                '\u1EAD', // ậ
+                '\u1EA1',
 
-                '\u1EB7', // ặ
+                '\u1EAD',
 
-                '\u1ECB', // ị
+                '\u1EB7',
 
-                '\u1EF5', // ỵ
+                '\u1ECB',
 
-                // Ư Ơ Ê Ô Â Ă Ù Ừ È Ề Ò Ờ Ồ À Ầ Ằ Ì Ỳ Ú Ứ É Ế Ó Ớ Ố Á Ấ Ắ Í Ý Ủ Ử Ẻ Ể Ỏ Ở Ổ Ả Ẩ Ẳ Ỉ Ỷ Ũ Ữ Ẽ Ễ Õ Ỡ Ỗ Ã Ẫ Ẵ Ĩ Ỹ Ụ Ự Ẹ Ệ Ọ Ợ Ộ Ạ Ậ Ặ Ị Ỵ Đ
-                '\u01AF', // Ư
+                '\u1EF5',
 
-                '\u01A0', // Ơ
 
-                '\u00CA', // Ê
+                '\u01AF',
 
-                '\u00D4', // Ô
+                '\u01A0',
 
-                '\u00C2', // Â
+                '\u00CA',
 
-                '\u0102', // Ă
+                '\u00D4',
 
-                '\u00D9', // Ù
+                '\u00C2',
 
-                '\u1EEA', // Ừ
+                '\u0102',
 
-                '\u00C8', // È
+                '\u00D9',
 
-                '\u1EC0', // Ề
+                '\u1EEA',
 
-                '\u00D2', // Ò
+                '\u00C8',
 
-                '\u1EDC', // Ờ
+                '\u1EC0',
 
-                '\u1ED2', // Ồ
+                '\u00D2',
 
-                '\u00C0', // À
+                '\u1EDC',
 
-                '\u1EA6', // Ầ
+                '\u1ED2',
 
-                '\u1EB0', // Ằ
+                '\u00C0',
 
-                '\u00CC', // Ì
+                '\u1EA6',
 
-                '\u1EF2', // Ỳ
+                '\u1EB0',
 
-                '\u00DA', // Ú
+                '\u00CC',
 
-                '\u1EE8', // Ứ
+                '\u1EF2',
 
-                '\u00C9', // É
+                '\u00DA',
 
-                '\u1EBE', // Ế
+                '\u1EE8',
 
-                '\u00D3', // Ó
+                '\u00C9',
 
-                '\u1EDA', // Ớ
+                '\u1EBE',
 
-                '\u1ED0', // Ố
+                '\u00D3',
 
-                '\u00C1', // Á
+                '\u1EDA',
 
-                '\u1EA4', // Ấ
+                '\u1ED0',
 
-                '\u1EAE', // Ắ
+                '\u00C1',
 
-                '\u00CD', // Í
+                '\u1EA4',
 
-                '\u00DD', // Ý
+                '\u1EAE',
 
-                '\u1EE6', // Ủ
+                '\u00CD',
 
-                '\u1EEC', // Ử
+                '\u00DD',
 
-                '\u1EBA', // Ẻ
+                '\u1EE6',
 
-                '\u1EC2', // Ể
+                '\u1EEC',
 
-                '\u1ECE', // Ỏ
+                '\u1EBA',
 
-                '\u1EDE', // Ở
+                '\u1EC2',
 
-                '\u1ED4', // Ổ
+                '\u1ECE',
 
-                '\u1EA2', // Ả
+                '\u1EDE',
 
-                '\u1EA8', // Ẩ
+                '\u1ED4',
 
-                '\u1EB2', // Ẳ
+                '\u1EA2',
 
-                '\u1EC8', // Ỉ
+                '\u1EA8',
 
-                '\u1EF6', // Ỷ
+                '\u1EB2',
 
-                '\u0168', // Ũ
+                '\u1EC8',
 
-                '\u1EEE', // Ữ
+                '\u1EF6',
 
-                '\u1EBC', // Ẽ
+                '\u0168',
 
-                '\u1EC4', // Ễ
+                '\u1EEE',
 
-                '\u00D5', // Õ
+                '\u1EBC',
 
-                '\u1EE0', // Ỡ
+                '\u1EC4',
 
-                '\u1ED6', // Ỗ
+                '\u00D5',
 
-                '\u00C3', // Ã
+                '\u1EE0',
 
-                '\u1EAA', // Ẫ
+                '\u1ED6',
 
-                '\u1EB4', // Ẵ
+                '\u00C3',
 
-                '\u0128', // Ĩ
+                '\u1EAA',
 
-                '\u1EF8', // Ỹ
+                '\u1EB4',
 
-                '\u1EE4', // Ụ
+                '\u0128',
 
-                '\u1EF0', // Ự
+                '\u1EF8',
 
-                '\u1EB8', // Ẹ
+                '\u1EE4',
 
-                '\u1EC6', // Ệ
+                '\u1EF0',
 
-                '\u1ECC', // Ọ
+                '\u1EB8',
 
-                '\u1EE2', // Ợ
+                '\u1EC6',
 
-                '\u1ED8', // Ộ
+                '\u1ECC',
 
-                '\u1EA0', // Ạ
+                '\u1EE2',
 
-                '\u1EAC', // Ậ
+                '\u1ED8',
 
-                '\u1EB6', // Ặ
+                '\u1EA0',
 
-                '\u1ECA', // Ị
+                '\u1EAC',
 
-                '\u1EF4', // Ỵ
+                '\u1EB6',
+
+                '\u1ECA',
+
+                '\u1EF4',
 
         )
     }
 
     private val viLetters: Set<Char> by lazy {
-        // cod41fun -> should be code_49_fun
-        // d4 -> splitable : d_4
-        // 1f -> splitable: 1_f
-        // 41 -> will not split
+
+
+
+
 
         val set = hashSetOf(
                 'A',
@@ -582,17 +582,17 @@ object SearchPreProcessingUtils {
                 'y',
                 'z')
 
-        set.add('\u0111') // đ
-        set.add('\u0110') // Đ
+        set.add('\u0111')
+        set.add('\u0110')
         set.addAll(viAccentedVowels)
 
         set
     }
 
-    /**
-     * Note: output.size >= input.size
-     * Return: the output length
-     */
+
+
+
+
     @JvmStatic
     fun replaceSpecialCharWithSpace(input: CharArray, inputLength: Int, output: CharArray): Int {
         var outputLength = 0
@@ -615,10 +615,10 @@ object SearchPreProcessingUtils {
         return outputLength
     }
 
-    /**
-     * Note: output.size >= input.size * 2
-     * Return: the output length
-     */
+
+
+
+
     @JvmStatic
     fun replaceSpecialCharAndAccentWithSpace(input: CharArray, inputLength: Int, output: CharArray): Int {
         var outputLength = 0
@@ -677,7 +677,7 @@ object SearchPreProcessingUtils {
             result.add(substring(currentOffset, nextIndex))
             splitOffsets.add(currentOffset)
             currentOffset = nextIndex + delimiter.length
-            // Do not search for next occurrence if we're reaching limit
+
             if (isLimited && result.size == limit - 1) break
             nextIndex = indexOf(delimiter, currentOffset, ignoreCase)
         } while (nextIndex != -1)
@@ -699,13 +699,13 @@ object SearchPreProcessingUtils {
 
     @JvmStatic
     fun appendSpacesRuleSplitWordEnhanced(keepAccents: Boolean, input: CharArray, inputLength: Int, output: CharArray, offsetLog: IntArray?): Int {
-        // SPLIT RULE (here we 'split' 2 characters by appending a space between them):
-        // Any 2-character string from input string, will be split into two, only when:
-        // 1. both are not u, e, o, a, i, y or space
-        // 2. both are not ư, ê, ơ, â, ...
-        // 2. they do not make up "nh", "ng", "th" etc
-        // 3. at least 1 character is not a digit ````\
-        // 4. at least 1 character is a vietnamese letter  `------> condition 4 includes condition 3
+
+
+
+
+
+
+
 
         var outputLength = 0
 
@@ -716,59 +716,59 @@ object SearchPreProcessingUtils {
             charAfterIndex = input[i + 1]
 
             if (viVowels.contains(charAtIndex) || viVowels.contains(charAfterIndex)) {
-                // ueoaiy and space
+
                 output[outputLength] = charAtIndex
                 outputLength++
 
-                // log for append offsets
+
                 offsetLog?.set(outputLength, outputLength - 1 -i)
 
                 continue
             }
             if (keepAccents && (viAccentedVowels.contains(charAtIndex) || viAccentedVowels.contains(charAfterIndex))) {
-                // ueoaiy accents
+
                 output[outputLength] = charAtIndex
                 outputLength++
 
-                // log for append offsets
+
                 offsetLog?.set(outputLength, outputLength - 1 -i)
 
                 continue
             }
 
             if (viCompConsonants.contains(String(input, i, 2))) {
-                // // "nh", "th", "ng" ...
+
                 output[outputLength] = charAtIndex
                 outputLength++
 
-                // log for append offsets
+
                 offsetLog?.set(outputLength, outputLength - 1 -i)
 
                 continue
             }
 
             if (!viLetters.contains(charAtIndex) && !viLetters.contains(charAfterIndex)) {
-                // "45", "ကတ", "တ4" ...
+
                 output[outputLength] = charAtIndex
                 outputLength++
 
-                // log for append offsets
+
                 offsetLog?.set(outputLength, outputLength - 1 -i)
 
                 continue
             }
 
-            // here we add a space between two characters
-            // andrew
-            // >> "nd" -> "n d"
-            // >> an, d, rew
+
+
+
+
             output[outputLength] = charAtIndex
             output[outputLength + 1] = ' '
 
-            // increase output length by 2
+
             outputLength += 2
 
-            // log for append offsets
+
             offsetLog?.set(outputLength - 1, outputLength - 1 - i)
             offsetLog?.set(outputLength, outputLength - 1 - i)
 
@@ -777,7 +777,7 @@ object SearchPreProcessingUtils {
         output[outputLength] = input[inputLength - 1]
         offsetLog?.set(outputLength, outputLength - (inputLength - 1))
 
-        // outputIndex -> outputLength
+
         outputLength++
 
         return outputLength
@@ -803,7 +803,7 @@ object SearchPreProcessingUtils {
         val arrayWordOffsets: IntArray?
         when {
             !flags.hasFlags(SearchConstant.SEARCH_FLAG_PREPROCESS_NO_ARRAY_WORD_OFFSETS) && flags.hasFlags(SearchConstant.SEARCH_FLAG_PREPROCESS_SPLIT_WORD_ENHANCED) && resultLength > 0 -> {
-                /* Split word enhanced */
+
                 val appendOffsets = IntArray(resultLength * 2)
                 val enhancedResult = CharArray(resultLength * 2)
                 val enhancedResultLength = appendSpacesRuleSplitWordEnhanced(keepAccents, result, resultLength, enhancedResult, appendOffsets)
@@ -816,7 +816,7 @@ object SearchPreProcessingUtils {
             }
 
             !flags.hasFlags(SearchConstant.SEARCH_FLAG_PREPROCESS_NO_ARRAY_WORD_OFFSETS) && flags.hasFlags(SearchConstant.SEARCH_FLAG_PREPROCESS_SPLIT_WORD_EXTEND) && resultLength > 0 -> {
-                /* Split word extend */
+
                 val appendOffsets = IntArray(resultLength * 2)
                 val enhancedResult = CharArray(resultLength * 2)
                 val enhancedResultLength = appendSpacesRuleSplitWordEnhanced(keepAccents, result, resultLength, enhancedResult, appendOffsets)
@@ -825,7 +825,7 @@ object SearchPreProcessingUtils {
                 val enhancedResultOutput = splitKeepOffsetBySpace(enhancedResult, enhancedResultLength)
                 syncOffsetsWithAppendOffsets(enhancedResultOutput.second, appendOffsets)
 
-                // -> Combine legacy and enhanced output into one: TADA!! "EXTEND"
+
                 val extendResultOutput = arrayListOf<String>().apply { addAll(legacyResultOutput.first) }
                 val extendResultOffsets = arrayListOf<Int>().apply { addAll(legacyResultOutput.second) }
 
@@ -840,14 +840,14 @@ object SearchPreProcessingUtils {
             }
 
             !flags.hasFlags(SearchConstant.SEARCH_FLAG_PREPROCESS_NO_ARRAY_WORD_OFFSETS) -> {
-                /* Split word legacy */
+
                 val legacyResultOutput = splitKeepOffsetBySpace(result, resultLength)
                 arrayWords = legacyResultOutput.first.toTypedArray()
                 arrayWordOffsets = legacyResultOutput.second.toIntArray()
             }
 
             flags.hasFlags(SearchConstant.SEARCH_FLAG_PREPROCESS_SPLIT_WORD_ENHANCED) && resultLength > 0 -> {
-                /* Split word enhanced */
+
                 val enhancedResult = CharArray(resultLength * 2)
                 val enhancedResultLength = appendSpacesRuleSplitWordEnhanced(keepAccents, result, resultLength, enhancedResult, null)
 
@@ -857,14 +857,14 @@ object SearchPreProcessingUtils {
             }
 
             flags.hasFlags(SearchConstant.SEARCH_FLAG_PREPROCESS_SPLIT_WORD_EXTEND) && resultLength > 0 -> {
-                /* Split word extend */
+
                 val enhancedResult = CharArray(resultLength * 2)
                 val enhancedResultLength = appendSpacesRuleSplitWordEnhanced(keepAccents, result, resultLength, enhancedResult, null)
 
                 val legacyResultOutput = splitBySpace(result, resultLength)
                 val enhancedResultOutput = splitBySpace(enhancedResult, enhancedResultLength)
 
-                // -> Combine legacy and enhanced output into one: TADA!! "EXTEND"
+
                 val extendResultOutput = arrayListOf<String>().apply { addAll(legacyResultOutput) }
 
                 enhancedResultOutput.forEachIndexed { _, s ->
@@ -877,7 +877,7 @@ object SearchPreProcessingUtils {
             }
 
             else -> {
-                /* Split word legacy */
+
                 val legacyResultOutput = splitBySpace(result, resultLength)
                 arrayWords = legacyResultOutput.toTypedArray()
                 arrayWordOffsets = null

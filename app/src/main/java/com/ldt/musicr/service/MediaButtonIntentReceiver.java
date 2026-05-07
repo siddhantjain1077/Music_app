@@ -1,15 +1,15 @@
-/*
- * Copyright (C) 2007 The Android Open Source Project Licensed under the Apache
- * License, Version 2.0 (the "License"); you may not use this file except in
- * compliance with the License. You may obtain a copy of the License at
- * http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law
- * or agreed to in writing, software distributed under the License is
- * distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
- * KIND, either express or implied. See the License for the specific language
- * governing permissions and limitations under the License.
- */
 
-// Modified for Phonograph by Karim Abou Zeid (kabouzeid).
+
+
+
+
+
+
+
+
+
+
+
 
 package com.ldt.musicr.service;
 
@@ -26,12 +26,12 @@ import android.util.Log;
 import android.view.KeyEvent;
 
 
-/**
- * Used to control headset playback.
- * Single press: pause/resume
- * Double press: next track
- * Triple press: previous track
- */
+
+
+
+
+
+
 public class MediaButtonIntentReceiver extends BroadcastReceiver {
     private static final boolean DEBUG = false;
     public static final String TAG = MediaButtonIntentReceiver.class.getSimpleName();
@@ -44,7 +44,7 @@ public class MediaButtonIntentReceiver extends BroadcastReceiver {
     private static int mClickCounter = 0;
     private static long mLastClickTime = 0;
 
-    @SuppressLint("HandlerLeak") // false alarm, handler is already static
+    @SuppressLint("HandlerLeak")
     private static Handler mHandler = new Handler() {
 
         @Override
@@ -100,7 +100,7 @@ public class MediaButtonIntentReceiver extends BroadcastReceiver {
             final int action = event.getAction();
             final long eventTime = event.getEventTime() != 0 ?
                     event.getEventTime() : System.currentTimeMillis();
-            // Fallback to system time if event time was not available.
+
 
             String command = null;
             switch (keycode) {
@@ -127,13 +127,13 @@ public class MediaButtonIntentReceiver extends BroadcastReceiver {
             if (command != null) {
                 if (action == KeyEvent.ACTION_DOWN) {
                     if (event.getRepeatCount() == 0) {
-                        // Only consider the first event in a sequence, not the repeat events,
-                        // so that we don't trigger in cases where the first event went to
-                        // a different app (e.g. when the user ends a phone call by
-                        // long pressing the headset button)
 
-                        // The service may or may not be running, but we need to send it
-                        // a command.
+
+
+
+
+
+
                         if (keycode == KeyEvent.KEYCODE_HEADSETHOOK || keycode == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) {
                             if (eventTime - mLastClickTime >= DOUBLE_CLICK) {
                                 mClickCounter = 0;
@@ -181,7 +181,7 @@ public class MediaButtonIntentReceiver extends BroadcastReceiver {
             mWakeLock.setReferenceCounted(false);
         }
         if (DEBUG) Log.v(TAG, "Acquiring wake lock and sending " + msg.what);
-        // Make sure we don't indefinitely hold the wake lock under any circumstances
+
         mWakeLock.acquire(10000);
 
         mHandler.sendMessageDelayed(msg, delay);

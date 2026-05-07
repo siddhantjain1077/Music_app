@@ -92,9 +92,9 @@ public class DarkenAndRoundedBackgroundContraintLayout extends ConstraintLayout 
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        //   canvas.drawColor(Color.WHITE);
-        //   if(backColor1!=0) canvas.drawColor(backColor1);
-        //   if(backColor2!=0) canvas.drawColor(backColor2);
+
+
+
 
         mSolidPaint.setColor(color_background);
         mSolidPaint.setAlpha((int) (alpha*255f));
@@ -115,10 +115,10 @@ public class DarkenAndRoundedBackgroundContraintLayout extends ConstraintLayout 
         if(eachDP==0) eachDP = Tool.getOneDps(getContext());
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP&&false) {
 
-            //    drawDarkenPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_OVER));
+
             canvas.drawRoundRect(0,0,canvas.getWidth(),canvas.getHeight()+50*eachDP,maxRx*eachDP*number,maxRy*eachDP*number,paint);
-            //   drawDarkenPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST));
-            // canvas.drawRect(0,25*eachDP,canvas.getWidth(),canvas.getHeight(),paint);
+
+
         }
         else
         {
@@ -131,8 +131,8 @@ public class DarkenAndRoundedBackgroundContraintLayout extends ConstraintLayout 
     public void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
 
-        // int color4White = (int)( darken * 255.0f);
-        //  if(color4White>255) color4White = 255; else if(color4White<0) color4White =0;
+
+
 
         int color4Black = (int) (255.0f*darken);
 

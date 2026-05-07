@@ -5,9 +5,9 @@ import android.graphics.drawable.Drawable
 import androidx.annotation.ColorInt
 import com.ldt.musicr.ui.widget.bubblepicker.rendering.CircleRenderItem
 
-/**
- * Created by irinagalata on 1/19/17.
- */
+
+
+
 data class PickerItem @JvmOverloads constructor(var title: String? = null,
                                                 var icon: Drawable? = null,
                                                 var radiusUnit: Float = 1f,

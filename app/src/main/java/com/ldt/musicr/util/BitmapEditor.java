@@ -22,39 +22,39 @@ import android.view.View;
 import android.widget.ImageView;
 import androidx.renderscript.*;
 
-/**
- * Created by trung on 7/11/2017.
- */
+
+
+
 
 public final class BitmapEditor {
-    /**
-     * Stack Blur v1.0 from
-     * http://www.quasimondo.com/StackBlurForCanvas/StackBlurDemo.html
-     * Java Author: Mario Klingemann <mario at quasimondo.com>
-     * http://incubator.quasimondo.com
-     * <p/>
-     * created Feburary 29, 2004
-     * Android port : Yahel Bouaziz <yahel at kayenko.com>
-     * http://www.kayenko.com
-     * ported april 5th, 2012
-     * <p/>
-     * This is A compromise between Gaussian Blur and Box blur
-     * It creates much better looking blurs than Box Blur, but is
-     * 7x faster than my Gaussian Blur implementation.
-     * <p/>
-     * I called it Stack Blur because this describes best how this
-     * filter works internally: it creates A kind of moving stack
-     * of colors whilst scanning through the image. Thereby it
-     * just has to add one new block of color to the right side
-     * of the stack and removeFromParent the leftmost color. The remaining
-     * colors on the topmost layer of the stack are either added on
-     * or reduced by one, depending on if they are on the right or
-     * on the x side of the stack.
-     * <p/>
-     * If you are using this algorithm in your code please add
-     * the following line:
-     * Stack Blur Algorithm by Mario Klingemann <mario@quasimondo.com>
-     */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     public static Bitmap FastBlurSupportAlpha(Bitmap sentBitmap, float scale, int radius) {
 
@@ -72,7 +72,7 @@ public final class BitmapEditor {
         int h = bitmap.getHeight();
 
         int[] pix = new int[w * h];
-      //  Log.e("pix", w + " " + h + " " + pix.length);
+
         bitmap.getPixels(pix, 0, w, 0, 0, w, h);
 
         int wm = w - 1;
@@ -283,7 +283,7 @@ public final class BitmapEditor {
             }
         }
 
-     //   Log.e("pix", w + " " + h + " " + pix.length);
+
         bitmap.setPixels(pix, 0, w, 0, 0, w, h);
 
         return (bitmap);
@@ -291,7 +291,7 @@ public final class BitmapEditor {
     public static boolean PerceivedBrightness( int will_White, int[] c)
     {
         double TBT= Math.sqrt(c[0] * c[0] * .241 +c[1] * c[1] * .691 +c[2] * c[2] * .068);
-       //    Log.d("themee",TBT+"");
+
         return !(TBT > will_White);
     }
 
@@ -339,48 +339,48 @@ public final class BitmapEditor {
         canvasResult = null;
         return bitmapResult;
     }
-    /**
-     * Stack Blur v1.0 from
-     * http://www.quasimondo.com/StackBlurForCanvas/StackBlurDemo.html
-     * Java Author: Mario Klingemann <mario at quasimondo.com>
-     * http://incubator.quasimondo.com
-     *
-     * created Feburary 29, 2004
-     * Android port : Yahel Bouaziz <yahel at kayenko.com>
-     * http://www.kayenko.com
-     * ported april 5th, 2012
-     *
-     * This is A compromise between Gaussian Blur and Box blur
-     * It creates much better looking blurs than Box Blur, but is
-     * 7x faster than my Gaussian Blur implementation.
-     *
-     * I called it Stack Blur because this describes best how this
-     * filter works internally: it creates A kind of moving stack
-     * of colors whilst scanning through the image. Thereby it
-     * just has to add one new block of color to the right side
-     * of the stack and removeFromParent the leftmost color. The remaining
-     * colors on the topmost layer of the stack are either added on
-     * or reduced by one, depending on if they are on the right or
-     * on the x side of the stack.
-     *
-     * If you are using this algorithm in your code please add
-     * the following line:
-     * Stack Blur Algorithm by Mario Klingemann <mario@quasimondo.com>
-     */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     public static Bitmap fastblur(Bitmap sentBitmap, float scale, int radius) {
 
         Bitmap afterscaleSentBitmap;
         Bitmap bitmap;
         if(scale!=1) {
-            int width = Math.round(sentBitmap.getWidth() * scale); //lấy chiều rộng làm tròn
-            int height = Math.round(sentBitmap.getHeight() * scale); // lấy chiều cao làm tròn
-            afterscaleSentBitmap = Bitmap.createScaledBitmap(sentBitmap, width, height, false); // tạo bitmap scaled
+            int width = Math.round(sentBitmap.getWidth() * scale);
+            int height = Math.round(sentBitmap.getHeight() * scale);
+            afterscaleSentBitmap = Bitmap.createScaledBitmap(sentBitmap, width, height, false);
             bitmap = afterscaleSentBitmap.copy(afterscaleSentBitmap.getConfig(), true);
             afterscaleSentBitmap.recycle();
         }
         else {
-            bitmap = sentBitmap.copy(sentBitmap.getConfig(),true); // đơn giản chỉ copy
+            bitmap = sentBitmap.copy(sentBitmap.getConfig(),true);
         }
 
 
@@ -389,10 +389,10 @@ public final class BitmapEditor {
             return (sentBitmap.copy(sentBitmap.getConfig(),true));
         }
 
-        int w = bitmap.getWidth(); //  w is the width of sample bitmap
-        int h = bitmap.getHeight(); // h is the height of sample bitmap
+        int w = bitmap.getWidth();
+        int h = bitmap.getHeight();
 
-        int[] pix = new int[w * h];  // pix is the arrary of all bitmap pixel
+        int[] pix = new int[w * h];
 
         bitmap.getPixels(pix, 0, w, 0, 0, w, h);
 
@@ -533,7 +533,7 @@ public final class BitmapEditor {
             yi = x;
             stackpointer = radius;
             for (y = 0; y < h; y++) {
-                // Preserve alpha channel: ( 0xff000000 & pix[yi] )
+
                 pix[yi] = ( 0xff000000 & pix[yi] ) | ( dv[rsum] << 16 ) | ( dv[gsum] << 8 ) | dv[bsum];
 
                 rsum -= routsum;
@@ -593,35 +593,35 @@ public final class BitmapEditor {
         final int color = 0xff424242;
         final Paint paint = new Paint();
         final Rect rect = new Rect(0, 0, bitmap.getWidth(), bitmap.getHeight());
-    //    final ScreenSize rectF = new ScreenSize(rect);
+
         final float roundPx = pixels;
 
         paint.setAntiAlias(true);
         canvas.drawARGB(0, 0, 0, 0);
         paint.setColor(color);
-     //   canvas.drawRoundRect(rectF, roundPx, roundPx, paint);
+
         canvas.drawPath(BitmapEditor.RoundedRect(0,0,bitmap.getWidth(),bitmap.getHeight(),roundPx,roundPx,false),paint);
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
         canvas.drawBitmap(bitmap, rect, rect, paint);
 
         return output;
     }
-    /** getResizedBitmap method is used to Resized the Image according to custom width and height
-     * @param image
-     * @param newHeight (new desired height)
-     * @param newWidth (new desired Width)
-     * @return image (new resized image)
-     * */
+
+
+
+
+
+
     public static Bitmap getResizedBitmap(Bitmap image, int newHeight, int newWidth) {
         int width = image.getWidth();
         int height = image.getHeight();
         float scaleWidth = ((float) newWidth) / width;
         float scaleHeight = ((float) newHeight) / height;
-        // create A matrix for the manipulation
+
         Matrix matrix = new Matrix();
-        // onTap the bit map
+
         matrix.postScale(scaleWidth, scaleHeight);
-        // recreate the new Bitmap
+
         Bitmap resizedBitmap = Bitmap.createBitmap(image, 0, 0, width, height,
                 matrix, false);
         return resizedBitmap;
@@ -640,8 +640,8 @@ public final class BitmapEditor {
         Canvas canvas = new Canvas(bitmap);
         Paint paint = new Paint();
         paint.setStyle(Paint.Style.FILL);
-        //paint.setAlpha(60);
-     //   canvas.drawRect(0,0,bitmap_width,bitmap_height,paint);
+
+
         paint.setAntiAlias(true);
         canvas.drawBitmap(original,paddingLeft,paddingTop,paint);
         Bitmap blurred_bitmap= getBlurredWithGoodPerformance(bitmap,1,6,4);
@@ -650,16 +650,16 @@ public final class BitmapEditor {
         return blurred_bitmap;
     }
 
-                //                                                                            Activity.
-             //                                                                                |            Original bitmap.
-          //                                                                                 |                      |              To make the blur background, the original must to padding.
-       //                                                                                  |                      |                          |                |                            |                       |
-    //                                                                                   V                     V                         V              V                           V                      V
+
+
+
+
+
     public static Bitmap GetRoundedBitmapWithBlurShadow(Context context, Bitmap original, int paddingTop, int paddingBottom, int paddingLeft, int paddingRight,
-                                                        int TopBack     // this value makes the overview bitmap is higher or  belower the background.
-                                              , int alphaBlurBackground // this is the alpha of the background Bitmap, you need A number between 0 -> 255, the value recommend is 180.
-                                              , int valueBlurBackground // this is the value used to blur the background Bitmap, the recommended one is 12.
-                                              , int  valueSaturationBlurBackground // this is the value used to background Bitmap more colorful, if valueBlur is 12, the valudeSaturation should be 2.
+                                                        int TopBack
+                                              , int alphaBlurBackground
+                                              , int valueBlurBackground
+                                              , int  valueSaturationBlurBackground
     ) {
         int original_width= original.getWidth();
         int orginal_height= original.getHeight();
@@ -672,7 +672,7 @@ public final class BitmapEditor {
         paint.setAntiAlias(true);
         canvas.drawBitmap(original,paddingLeft,paddingTop,paint);
         Bitmap blurred_bitmap= getBlurredWithGoodPerformance(context, bitmap,1,valueBlurBackground,valueSaturationBlurBackground);
-     //   Bitmap blurred_bitmap= getBlurredWithGoodPerformance(context, bitmap,1,15,3);
+
         Bitmap end_bitmap = Bitmap.createBitmap(bitmap_width,bitmap_height, Bitmap.Config.ARGB_8888);
         canvas.setBitmap(end_bitmap);
         paint.setAlpha(alphaBlurBackground);
@@ -680,7 +680,7 @@ public final class BitmapEditor {
         canvas.drawBitmap(blurred_bitmap,new Rect(0,0,blurred_bitmap.getWidth(),blurred_bitmap.getHeight()),new Rect(0,0,bitmap_width,bitmap_height),paint);
         paint.setAlpha(255);
 
-      canvas.drawBitmap(bitmap,0,TopBack,paint); // drawVisualWave cái lớn
+      canvas.drawBitmap(bitmap,0,TopBack,paint);
       canvas.setBitmap(null);
         blurred_bitmap.recycle();
           bitmap.recycle();
@@ -712,13 +712,13 @@ public final class BitmapEditor {
         float height = bottom - top;
         if (rx > width/2) rx = width/2;
         if (ry > height/2) ry = height/2;
-        float widthMinusCorners = (width - (2 * rx)); // do dai phan "thang" cua chieu rong
-        float heightMinusCorners = (height - (2 * ry)); // do dai phan "thang" cua chieu dai
+        float widthMinusCorners = (width - (2 * rx));
+        float heightMinusCorners = (height - (2 * ry));
 
-        path.moveTo(right, top + ry);  // bat dau tu  day
-        path.rQuadTo(0, -ry, -rx, -ry);//y-right corner
+        path.moveTo(right, top + ry);
+        path.rQuadTo(0, -ry, -rx, -ry);
         path.rLineTo(-widthMinusCorners, 0);
-        path.rQuadTo(-rx, 0, -rx, ry); //y-x corner
+        path.rQuadTo(-rx, 0, -rx, ry);
         path.rLineTo(0, heightMinusCorners);
 
         if (conformToOriginalPost) {
@@ -728,14 +728,14 @@ public final class BitmapEditor {
         }
         else {
 
-            path.rQuadTo(0, ry, rx, ry);//bottom-x corner
+            path.rQuadTo(0, ry, rx, ry);
             path.rLineTo(widthMinusCorners, 0);
-            path.rQuadTo(rx, 0, rx, -ry); //bottom-right corner
+            path.rQuadTo(rx, 0, rx, -ry);
         }
 
         path.rLineTo(0, -heightMinusCorners);
 
-        path.close();//Given close, last lineto can be removed.
+        path.close();
 
         return path;
     }
@@ -771,11 +771,11 @@ public final class BitmapEditor {
 
     public static Bitmap getBlurredBimapWithRenderScript(Context context, Bitmap bitmapOriginal,float radius)
     {
-        //define this only once if blurring multiple times
+
         RenderScript rs = RenderScript.create(context);
 
-//this will blur the bitmapOriginal with A radius of 8 and save it in bitmapOriginal
-        final Allocation input = Allocation.createFromBitmap(rs, bitmapOriginal); //use this constructor for best performance, because it uses USAGE_SHARED mode which reuses memory
+
+        final Allocation input = Allocation.createFromBitmap(rs, bitmapOriginal);
         final Allocation output = Allocation.createTyped(rs, input.getType());
         final ScriptIntrinsicBlur script = ScriptIntrinsicBlur.create(rs, Element.U8_4(rs));
         script.setRadius(radius);
@@ -785,31 +785,31 @@ public final class BitmapEditor {
         return bitmapOriginal;
     }
     public static Bitmap BlurBitmapWithRenderScript(Context context, Bitmap bitmap, float radius){
-        //Let's create an empty bitmap with the same size of the bitmap we want to blur
+
         Bitmap outBitmap = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
 
-        //Instantiate A new Renderscript
+
         RenderScript rs = RenderScript.create(context);
 
-        //Create an Intrinsic Blur Script using the Renderscript
+
         ScriptIntrinsicBlur blurScript = ScriptIntrinsicBlur.create(rs, Element.U8_4(rs));
 
-        //Create the Allocations (in/out) with the Renderscript and the in/out bitmaps
+
         Allocation allIn = Allocation.createFromBitmap(rs, bitmap);
         Allocation allOut = Allocation.createFromBitmap(rs, outBitmap);
-        //Set the radius of the blur
+
         blurScript.setRadius(radius);
 
-        //Perform the Renderscript
+
         blurScript.setInput(allIn);
         blurScript.forEach(allOut);
 
-        //Copy the final bitmap created by the out Allocation to the outBitmap
+
         allOut.copyTo(outBitmap);
 
-        //recycle the original bitmap
 
-        //After finishing everything, we destroy the Renderscript.
+
+
         rs.destroy();
 
         return outBitmap;
@@ -845,29 +845,29 @@ public final class BitmapEditor {
         return resultBitmap;
     }
 
-    /**
-     *
-     * @param mode
-     * @return
-     *  0 : CLEAR
-     *  <br> 1 : SRC
-     *  <br> 2 : DST
-     *  <br> 3 : SRC_OVER
-     *  <br> 4 : DST_OVER
-     *  <br> 5 : SRC_IN
-     *  <br> 6 : DST_IN
-     *  <br> 7 : SRC_OUT
-     *  <br> 8 : DST_OUT
-     *  <br> 9 : SRC_ATOP
-     *  <br>10 : DST_ATOP
-     *  <br>11 : XOR
-     *  <br>12 : ADD
-     *  <br>13 : MULTIPLY
-     *  <br>14 : SCREEN
-     *  <br>15 : OVERLAY
-     *  <br>16 : DARKEN
-     *  <br>17 : LIGHTEN
-     */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     public static PorterDuff.Mode getPorterMode(int mode)
     {
         switch (mode) {

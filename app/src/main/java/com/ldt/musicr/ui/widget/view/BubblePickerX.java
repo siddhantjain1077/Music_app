@@ -207,22 +207,22 @@ public class BubblePickerX extends TextureView implements TextureView.SurfaceTex
         }
 
         public static void crossX(Ball a, Ball b) {
-         /*   a.vX = -((a.size - b.size)*a.vX + 2* b.size*b.vX) /
-                                              (a.size + b.size);
-
-            a.vY = -((a.size - b.size)*a.vY + 2* b.size*b.vY)/
-                                              (a.size + b.size);
 
 
-            b.vX = -((b.size - a.size)*b.vX + 2* a.size*a.vX)/(a.size + b.size);
-            b.vY = -((b.size - a.size)*b.vY + 2* a.size*a.vY)/(a.size + b.size);*/
+
+
+
+
+
+
+
          float vX = a.vX;
-         //float vY = a.vY;
+
          float fms = 0.95f;
          a.vX =  fms*b.vX;
-       //  a.vY =  fms*b.vY;
+
          b.vX =  fms*vX;
-       //  b.vY = fms*vY;
+
         }
 
         public static void crossY(Ball a, Ball b) {
@@ -283,7 +283,7 @@ public class BubblePickerX extends TextureView implements TextureView.SurfaceTex
                     Ball.crossY(ball, mBalls.get(j));
                     crossed.add(j);
                     j=0;
-                 //   break;
+
                 }
             }
 
@@ -294,7 +294,7 @@ public class BubblePickerX extends TextureView implements TextureView.SurfaceTex
                         Ball.crossX(ball, mBalls.get(j));
                         crossed.add(j);
                         j=0;
-                      //  break;
+
                     }
                 }
 
@@ -302,10 +302,10 @@ public class BubblePickerX extends TextureView implements TextureView.SurfaceTex
             float disX = mGravityPoint.x - ball.x;
             float disY = mGravityPoint.y - ball.y;
 
-          /*  if(Math.abs(disX)< (ball.vX - mMaxVPerSecond) * mDelta/1000) {
-                ball.x = mGravityPoint.x;
-                ball.vX = 0;
-            } else*/
+
+
+
+
                 if(disX<0) {
                     ball.aX = -mMaxAPerSecond;
             }
@@ -318,11 +318,11 @@ public class BubblePickerX extends TextureView implements TextureView.SurfaceTex
             ball.x += ball.vX* delta + 0.5f * ball.aX * delta * delta;
             ball.vX +=ball.aX* (delta);
 
-           /* if(Math.abs(disY) < (ball.vY - mMaxVPerSecond) * mDelta/1000) {
-                ball.y = mGravityPoint.y;
-                ball.vY = 0;
-            }
-            else*/ if(disY <0) {
+
+
+
+
+ if(disY <0) {
                 ball.aY = -mMaxAPerSecond;
             }
             else {

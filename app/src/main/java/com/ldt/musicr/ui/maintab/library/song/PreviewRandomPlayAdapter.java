@@ -30,7 +30,7 @@ public class PreviewRandomPlayAdapter extends RecyclerView.Adapter<PreviewRandom
         final Handler handler = new Handler();
         handler.postDelayed(() -> {
             MusicPlayerRemote.openQueue(mData,0,true);
-            //MusicPlayer.playAll(mContext, getRealSongIds(), 0, -1, Util.IdType.NA, false);
+
             randomize();
         },100);
     }
@@ -124,7 +124,7 @@ public class PreviewRandomPlayAdapter extends RecyclerView.Adapter<PreviewRandom
             final Handler handler = new Handler();
             handler.postDelayed(() -> {
                 MusicPlayerRemote.openQueue(mData,getBindingAdapterPosition(),true);
-                //MusicPlayer.playAll(mContext, getRealSongIds(), getAdapterPosition(), -1, Util.IdType.NA, false);
+
                 randomize();
             },100);
         }

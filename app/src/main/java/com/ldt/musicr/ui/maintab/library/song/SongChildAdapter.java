@@ -154,7 +154,7 @@ public class SongChildAdapter extends AbsSongAdapter
         final Handler handler = new Handler();
         handler.postDelayed(() -> {
             MusicPlayerRemote.openQueue(getData(), mRandomItem,true);
-            //MusicPlayer.playAll(mContext, mSongIDs, mRandomItem, -1, Util.IdType.NA, false);
+
             Handler handler1 = new Handler() ;
             handler1.postDelayed(() -> {
                 notifyItemChanged(getMediaHolderPosition(mMediaPlayDataItem));

@@ -11,14 +11,14 @@ import com.ldt.musicr.util.Tool;
 
 import java.util.ArrayList;
 
-/**
- * Created by trung on 0023 23 Dec  2017.
- */
+
+
+
 
 public class ModifiedStickyScrollView extends ScrollView {
-    /**
-     * Tag for views that should stick and have constant drawing. e.g. TextViews, ImageViews etc
-     */
+
+
+
     public static final String STICKY_TAG = "sticky";
     public ModifiedStickyScrollView(Context context) {
         super(context);
@@ -37,8 +37,8 @@ public class ModifiedStickyScrollView extends ScrollView {
         public StickyStruct(View v) {
             view = v;
 
-         //   posTop = pos;
-          //  posBot = bot;
+
+
         }
     }
 
@@ -55,8 +55,8 @@ public class ModifiedStickyScrollView extends ScrollView {
     protected void onScrollChanged(int l, int t, int oldl, int oldt)
     {
         super.onScrollChanged(l, t, oldl, oldt);
-     //   doTheStickyThing(); //  tìm vị trí các sticky, sticky hiện hành ...
-      //  customTitleBar.connectOnScrollChanged(l,t,oldl,oldt); //  kết nối với title bar ?
+
+
     }
     @Override
     public void addView(View child) {
@@ -65,8 +65,8 @@ public class ModifiedStickyScrollView extends ScrollView {
         super.addView(child);
         findStickyViews(child);
     }
-        //////////////////////////////////////////////////////////////////////////////////////////
-      //  Mỗi khi có bất cứ View nào được thêm vào, đều xem xem nó có sticky hay ko
+
+
 
     @Override
     public void addView(View child, int index) {
@@ -98,8 +98,8 @@ public class ModifiedStickyScrollView extends ScrollView {
         findStickyViews(child);
     }
 
-      ///  Hết phần kiểm tra thêm view.
-    /////////////////////////////////////////////////////////////////////////////////////////
+
+
 
 
     private void findStickyViews(View v) {

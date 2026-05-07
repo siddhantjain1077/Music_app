@@ -118,7 +118,7 @@ public class PreviewSong {
         if (start < 0) start = 0;
         if (finish > song.duration) finish = (int) song.duration;
 
-        //  if(finish-start>10000) finish = start+10000;
+
 
         this.mSong = song;
         this.mStart = start;
@@ -241,11 +241,11 @@ public class PreviewSong {
 
     private static final int FADE_INTERVAL = 20;
 
-    //Calculate the number of fade steps
+
     private static final int NUMBER_OF_STEPS_IN = FADE_IN_DURATION / FADE_INTERVAL;
     private static final int NUMBER_OF_STEPS_OUT = FADE_OUT_DURATION / FADE_INTERVAL;
 
-    //Calculate by how much the mCurrentOutVolume changes each step
+
     private static final float DELTA_IN_VOLUME = (DEFAULT_PLAY_VOLUME - DEFAULT_IN_VOLUME) / (float) NUMBER_OF_STEPS_IN;
     private static final float DELTA_OUT_VOLUME = (DEFAULT_PLAY_VOLUME - DEFAULT_OUT_VOLUME) / (float) NUMBER_OF_STEPS_OUT;
 
@@ -343,14 +343,14 @@ public class PreviewSong {
             s = mRefPreviewSong.get();
             if (s == null) return;
 
-            // if no need to update anymore
+
             if (!s.onIntervalUpdate()) {
                 if (s.mFadeState == ACTION_FADE_OUT)
                     s.onAudioFinishFadeOut();
 
                 s.mFadeState = NOT_FADE;
             } else {
-                // need to update
+
                 s.updateWithHandler();
             }
 

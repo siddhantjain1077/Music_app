@@ -6,9 +6,9 @@ import android.util.AttributeSet
 import android.view.MotionEvent
 import androidx.viewpager.widget.ViewPager
 
-/**
- * Created by TrungLD2
- */
+
+
+
 open class GestureControlViewPager : ViewPager {
     constructor(context: Context) : super(context)
     constructor(context: Context, attrs: AttributeSet?) : super(context, attrs)
@@ -16,7 +16,7 @@ open class GestureControlViewPager : ViewPager {
     var isSwipeGestureEnabled = true
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(ev: MotionEvent): Boolean {
-        // returning false will not propagate the swipe event
+
         return if (isSwipeGestureEnabled) {
             super.onTouchEvent(ev)
         } else false

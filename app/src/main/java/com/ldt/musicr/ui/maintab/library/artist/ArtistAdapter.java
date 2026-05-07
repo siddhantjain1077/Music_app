@@ -215,20 +215,20 @@ public class ArtistAdapter extends AbsMediaAdapter<AbsBindAbleHolder, Artist> im
                 }
 
             } else bindGenre(genres);
-            //try {
+
             loadArtistImage(artist);
-            // } catch (Exception ignored) {}
+
         }
 
         private void loadArtistImage(Artist artist) {
-          /* String[] artists = artist.getName().replace(" ft ",",").replace(';',',').split("\\s*,\\s*");
-           Artist artistTemp;
-           if(artists.length>1)
-               artistTemp = new Artist(artist.id,artists[0].replace(",",""),artist.albumCount,artist.songCount);
-           else artistTemp = artist;*/
+
+
+
+
+
 
             ArtistGlideRequest.Builder.from(GlideApp.with(getContext()), artist)
-                    // .tryToLoadOriginal(true)
+
                     .generateBuilder(getContext())
                     .build()
                     .centerCrop()
@@ -250,11 +250,11 @@ public class ArtistAdapter extends AbsMediaAdapter<AbsBindAbleHolder, Artist> im
                                 mPanelColor.getBackground().setTint(fixedColor);
                             else
                                 mPanelColor.getBackground().setColorFilter(fixedColor, PorterDuff.Mode.SRC_ATOP);
-//
-//                            if (usePalette)
-//                                setColors(color, holder);
-//                            else
-//                                setColors(getDefaultFooterColor(), holder);
+
+
+
+
+
                             return false;
                         }
                     })

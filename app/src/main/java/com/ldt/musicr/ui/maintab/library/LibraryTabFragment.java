@@ -81,21 +81,21 @@ public class LibraryTabFragment extends NavigationFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         ButterKnife.bind(this,view);
-      //  mSearchView.onActionViewExpanded();
-       // mSearchView.clearFocus();
+
+
         mStatusView.getLayoutParams().height = AppConfig.getSystemBarsInset()[1];
         mStatusView.requestLayout();
-      //  mTouchSlop = ViewConfiguration.get(getContext()).getScaledTouchSlop();
 
 
-        //if(true) return;
+
+
         mViewPager.setOnTouchListener((v, event) -> getMainActivity().dispatchOnTouchEvent(event));
         mPagerAdapter = new LibraryPagerAdapter(getActivity(),getChildFragmentManager());
         mViewPager.setAdapter(mPagerAdapter);
         mViewPager.setOffscreenPageLimit(5);
         mTabLayout.setupWithViewPager(mViewPager);
         mViewPager.addOnPageChangeListener(new TabLayout.TabLayoutOnPageChangeListener(mTabLayout));
-        // mTabLayout.setTabsFromPagerAdapter(mTabAdapter);//deprecated
+
         mTabLayout.addOnTabSelectedListener(new TabLayout.ViewPagerOnTabSelectedListener(mViewPager));
     }
 

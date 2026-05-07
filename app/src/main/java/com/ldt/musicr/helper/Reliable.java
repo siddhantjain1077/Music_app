@@ -6,13 +6,13 @@ import androidx.annotation.Nullable;
 public class Reliable<T> {
 
     public enum Type {
-        /**
-         * Tra ket qua thanh cong
-         */
+
+
+
         SUCCESS,
-        /**
-         * Tra ket qua that bai cung message, exception (neu co)
-         */
+
+
+
         FAILED
     }
 
@@ -48,16 +48,16 @@ public class Reliable<T> {
         return mData != null;
     }
 
-    /**
-     * Create a message, with or without data
-     * <br> Success if : empty message and nonnull data
-     * <br> Fail if : other
-     *
-     * @param message
-     * @param data
-     */
+
+
+
+
+
+
+
+
     private Reliable(@NonNull Type type,@Nullable T data, int messageCode, String message,@Nullable Throwable e) {
-        /* null message, empty message and null data, all are invalid */
+
 
         mType = type;
         mData = data;
@@ -68,18 +68,18 @@ public class Reliable<T> {
         mMessageCode = messageCode;
     }
 
-    /**
-     * Create a failed message, with or without data
-     *
-     * @param data
-     */
+
+
+
+
+
     public static <T> Reliable<T> success(T data) {
         return new Reliable<>(Type.SUCCESS, data, 0, "", null);
     }
 
-    /**
-     * Create a successful message with data, if null data, the message switch to fail
-     */
+
+
+
     public static <T> Reliable<T> failed(int messageCode, Throwable exception) {
         return failed(messageCode, "", exception, null);
     }

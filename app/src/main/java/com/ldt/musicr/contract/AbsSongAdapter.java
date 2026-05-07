@@ -44,13 +44,13 @@ import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnClick;
 
-/**
- * Handle Event:
- * <br>+. Click on item
- * <br>+. Long Click on item
- * <br>+. Click Preview Button on item
- * <br>+. Click Menu Button on item
- */
+
+
+
+
+
+
+
 
 public abstract class AbsSongAdapter extends AbsMediaAdapter<AbsBindAbleHolder, Song> implements SongPreviewListener {
     private static final String TAG = "AbsSongAdapter";
@@ -315,7 +315,7 @@ public abstract class AbsSongAdapter extends AbsMediaAdapter<AbsBindAbleHolder, 
                 mPreviewButton.resetProgress();
             else if (mPreviewSong != null && mPreviewSong.getSong().equals(song)) {
                 long timePlayed = mPreviewSong.getTimePlayed();
-                //    Log.d(TAG, "bindPreviewButton: timePlayed = " + timePlayed);
+
                 if (timePlayed == -1) mPreviewButton.resetProgress();
                 else {
                     if (timePlayed < 0) timePlayed = 0;

@@ -73,25 +73,25 @@ class BackStackController : CardLayerFragment(), OnPageChangeListener {
             if (pc < 0.01f) pc = 0f else if (pc > 1) pc = 1f
             mRoot!!.radius = dpX1 * 14 * pc
             mDimView.alpha = 0.4f * attrs[actives[0]].runtimePercent
-            //  mRoot.setRoundNumber( attrs.get(actives.get(0)).getRuntimePercent(),false);
+
             mRoot?.alpha = 1f
         } else if (me != 0) {
-            //  other, active_i >1
-            // min = 0.3
-            // max = 0.45
+
+
+
             val min = 0.3f
             val max = 0.65f
             val distance = max - min
-            val postFactor = (me - 1.0f) / (me - 0.75f) // 1/2, 2/3,3/4, 4/5, 5/6 ...
-            val preFactor = (me - 2.0f) / (me - 0.75f) // 0/1, 1/2, 2/3, ...
+            val postFactor = (me - 1.0f) / (me - 0.75f)
+            val preFactor = (me - 2.0f) / (me - 0.75f)
             var darken = min + distance * preFactor + distance * (postFactor - preFactor) * attrs[actives[0]].runtimePercent
-            // Log.d(TAG, "darken = " + darken);
-            //  mRoot.setDarken(darken,false);
+
+
             if (darken < 0) darken = 0f
             if (darken > 1) darken = 1f
             mDimView.alpha = darken
-            //   TabSwitcherFrameLayout.setDarken(0.3f + 0.6f*pcOnTopLayer,false);
-            //  mRoot.setRoundNumber(1,true);
+
+
             mRoot!!.radius = dpX1 * 14
             if (me == actives.size - 1) mRoot!!.alpha = 1 - darken else mRoot!!.alpha = 1f
         }
@@ -188,7 +188,7 @@ class BackStackController : CardLayerFragment(), OnPageChangeListener {
     }
     private var navigationStack = ArrayList<Int>()
     private fun bringToTopThisTab(tabPosition: Int) {
-        //Tool.vibrate(context)
+
         view?.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
         navigationStack.remove(tabPosition)
         navigationStack.add(tabPosition)

@@ -13,9 +13,9 @@ import com.ldt.musicr.util.PreferenceUtil;
 
 import java.util.ArrayList;
 
-/**
- * @author Karim Abou Zeid (kabouzeid)
- */
+
+
+
 public class LastAddedPlaylist extends AbsSmartPlaylist {
 
     public LastAddedPlaylist(@NonNull Context context) {

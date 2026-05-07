@@ -64,7 +64,7 @@ public class CircularPlayPauseProgressBar extends View {
         mPaint.setStyle(Paint.Style.STROKE);
         mPaint.setStrokeWidth(oneDp*2f);
 
-        //setWillNotDraw(false);
+
     }
 
     int mLeftWithPadding = 0;

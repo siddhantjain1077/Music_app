@@ -9,14 +9,14 @@ import android.view.MotionEvent;
 import com.ldt.musicr.R;
 
 
-/**
- * ================================================
- * 作    者：JayGoo
- * 版    本：
- * 创建日期：2018/5/10
- * 描    述:
- * ================================================
- */
+
+
+
+
+
+
+
+
 public class VerticalRangeSeekBar extends RangeSeekBar {
 
     public final static int DICTION_LEFT = -1;

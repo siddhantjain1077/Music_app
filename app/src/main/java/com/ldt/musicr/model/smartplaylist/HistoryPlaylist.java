@@ -15,9 +15,9 @@ import com.ldt.musicr.util.PreferenceUtil;
 
 import java.util.ArrayList;
 
-/**
- * @author Karim Abou Zeid (kabouzeid)
- */
+
+
+
 public class HistoryPlaylist extends AbsSmartPlaylist {
 
     public HistoryPlaylist(@NonNull Context context) {

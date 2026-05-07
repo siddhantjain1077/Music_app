@@ -12,10 +12,10 @@
             app:touchAnchorSide="top"
             />
     </Transition>
- <!--   <Transition
-        app:constraintSetStart="@layout/screen_single_artist_below"
-        app:constraintSetEnd="@layout/artist_pager_middle"
-        app:duration="350">
 
-    </Transition>-->
+
+
+
+
+
 </MotionScene>

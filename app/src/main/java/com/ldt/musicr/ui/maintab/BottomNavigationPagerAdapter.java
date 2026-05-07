@@ -39,13 +39,13 @@ public class BottomNavigationPagerAdapter extends FragmentPagerAdapter {
         mData.add(BackPressableFragment.newInstance(new SettingTabFragment()));
     }
 
-    // Returns total number of pages
+
     @Override
     public int getCount() {
         return mData.size();
     }
 
-    // Returns the fragment to display for that page
+
     @NonNull
     @Override
     public Fragment getItem(int position) {
@@ -53,7 +53,7 @@ public class BottomNavigationPagerAdapter extends FragmentPagerAdapter {
         return mData.get(position);
     }
 
-    // Returns the page title for the top indicator
+
     @Override
     public CharSequence getPageTitle(int position) {
         switch (position) {

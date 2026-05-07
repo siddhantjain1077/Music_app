@@ -17,9 +17,9 @@ import com.ldt.musicr.service.playback.Playback;
 import com.ldt.musicr.util.PreferenceUtil;
 import android.media.audiofx.Equalizer;
 
-/**
- * @author Andrew Neal, Karim Abou Zeid (kabouzeid)
- */
+
+
+
 public class MultiPlayer implements Playback, MediaPlayer.OnErrorListener, MediaPlayer.OnCompletionListener {
     public static final String TAG = MultiPlayer.class.getSimpleName();
 
@@ -32,20 +32,20 @@ public class MultiPlayer implements Playback, MediaPlayer.OnErrorListener, Media
 
     private boolean mIsInitialized = false;
 
-    /**
-     * Constructor of <code>MultiPlayer</code>
-     */
+
+
+
     public MultiPlayer(final Context context) {
         this.context = context;
         mCurrentMediaPlayer.setWakeMode(context, PowerManager.PARTIAL_WAKE_LOCK);
     }
 
-    /**
-     * @param path The path of the file, or the http/rtsp URL of the stream
-     *             you want to play
-     * @return True if the <code>player</code> has been prepared and is
-     * ready to play, false otherwise
-     */
+
+
+
+
+
+
     @Override
     public boolean setDataSource(@NonNull final String path) {
         mIsInitialized = false;
@@ -56,13 +56,13 @@ public class MultiPlayer implements Playback, MediaPlayer.OnErrorListener, Media
         return mIsInitialized;
     }
 
-    /**
-     * @param player The {@link MediaPlayer} to use
-     * @param path   The path of the file, or the http/rtsp URL of the stream
-     *               you want to play
-     * @return True if the <code>player</code> has been prepared and is
-     * ready to play, false otherwise
-     */
+
+
+
+
+
+
+
     private boolean setDataSourceImpl(@NonNull final MediaPlayer player, @NonNull final String path) {
         if (context == null) {
             return false;
@@ -90,12 +90,12 @@ public class MultiPlayer implements Playback, MediaPlayer.OnErrorListener, Media
         return true;
     }
 
-    /**
-     * Set the MediaPlayer to start when this MediaPlayer finishes playback.
-     *
-     * @param path The path of the file, or the http/rtsp URL of the stream
-     *             you want to play
-     */
+
+
+
+
+
+
     @Override
     public void setNextDataSource(@Nullable final String path) {
         if (context == null) {
@@ -144,27 +144,27 @@ public class MultiPlayer implements Playback, MediaPlayer.OnErrorListener, Media
         }
     }
 
-    /**
-     * Sets the callbacks
-     *
-     * @param callbacks The callbacks to use
-     */
+
+
+
+
+
     @Override
     public void setCallbacks(@Nullable Playback.PlaybackCallbacks callbacks) {
         this.callbacks = callbacks;
     }
 
-    /**
-     * @return True if the player is ready to go, false otherwise
-     */
+
+
+
     @Override
     public boolean isInitialized() {
         return mIsInitialized;
     }
 
-    /**
-     * Starts or resumes playback.
-     */
+
+
+
     @Override
     public boolean start() {
         try {
@@ -175,18 +175,18 @@ public class MultiPlayer implements Playback, MediaPlayer.OnErrorListener, Media
         }
     }
 
-    /**
-     * Resets the MediaPlayer to its uninitialized state.
-     */
+
+
+
     @Override
     public void stop() {
         mCurrentMediaPlayer.reset();
         mIsInitialized = false;
     }
 
-    /**
-     * Releases resources associated with this MediaPlayer object.
-     */
+
+
+
     @Override
     public void release() {
         stop();
@@ -196,9 +196,9 @@ public class MultiPlayer implements Playback, MediaPlayer.OnErrorListener, Media
         }
     }
 
-    /**
-     * Pauses playback. Call start() to resume.
-     */
+
+
+
     @Override
     public boolean pause() {
         try {
@@ -209,19 +209,19 @@ public class MultiPlayer implements Playback, MediaPlayer.OnErrorListener, Media
         }
     }
 
-    /**
-     * Checks whether the MultiPlayer is playing.
-     */
+
+
+
     @Override
     public boolean isPlaying() {
         return mIsInitialized && mCurrentMediaPlayer.isPlaying();
     }
 
-    /**
-     * Gets the duration of the file.
-     *
-     * @return The duration in milliseconds
-     */
+
+
+
+
+
     @Override
     public int duration() {
         if (!mIsInitialized) {
@@ -234,11 +234,11 @@ public class MultiPlayer implements Playback, MediaPlayer.OnErrorListener, Media
         }
     }
 
-    /**
-     * Gets the current playback position.
-     *
-     * @return The current position in milliseconds
-     */
+
+
+
+
+
     @Override
     public int position() {
         if (!mIsInitialized) {
@@ -251,12 +251,12 @@ public class MultiPlayer implements Playback, MediaPlayer.OnErrorListener, Media
         }
     }
 
-    /**
-     * Gets the current playback position.
-     *
-     * @param whereto The offset in milliseconds from the start to seek to
-     * @return The offset in milliseconds from the start to seek to
-     */
+
+
+
+
+
+
     @Override
     public int seek(final int whereto) {
         try {
@@ -286,11 +286,11 @@ public class MultiPlayer implements Playback, MediaPlayer.OnErrorListener, Media
         setVolume(mLeftVolume, mRightVolume);
     }
 
-    /**
-     * Sets the audio session ID.
-     *
-     * @param sessionId The audio session ID
-     */
+
+
+
+
+
     @Override
     public boolean setAudioSessionId(final int sessionId) {
         try {
@@ -301,19 +301,19 @@ public class MultiPlayer implements Playback, MediaPlayer.OnErrorListener, Media
         }
     }
 
-    /**
-     * Returns the audio session ID.
-     *
-     * @return The current audio session ID.
-     */
+
+
+
+
+
     @Override
     public int getAudioSessionId() {
         return mCurrentMediaPlayer.getAudioSessionId();
     }
 
-    /**
-     * {@inheritDoc}
-     */
+
+
+
     @Override
     public boolean onError(final MediaPlayer mp, final int what, final int extra) {
         mIsInitialized = false;
@@ -327,9 +327,9 @@ public class MultiPlayer implements Playback, MediaPlayer.OnErrorListener, Media
         return false;
     }
 
-    /**
-     * {@inheritDoc}
-     */
+
+
+
     @Override
     public void onCompletion(final MediaPlayer mp) {
         if (mp == mCurrentMediaPlayer && mNextMediaPlayer != null) {

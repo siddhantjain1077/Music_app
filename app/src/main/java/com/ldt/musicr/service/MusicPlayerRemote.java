@@ -30,9 +30,9 @@ import java.util.List;
 import java.util.Random;
 import java.util.WeakHashMap;
 
-/**
- * @author Karim Abou Zeid (kabouzeid)
- */
+
+
+
 public class MusicPlayerRemote {
 
     public static final String TAG = MusicPlayerRemote.class.getSimpleName();
@@ -109,18 +109,18 @@ public class MusicPlayerRemote {
         }
     }
 
-    /**
-     * Async
-     */
+
+
+
     public static void playSongAt(final int position) {
         if (musicService != null) {
             musicService.playSongAt(position);
         }
     }
 
-    /**
-     * Async
-     */
+
+
+
     public static void setPosition(final int position) {
         if (musicService != null) {
             musicService.setPosition(position);
@@ -147,27 +147,27 @@ public class MusicPlayerRemote {
         return -1;
     }
 
-    /**
-     * Async
-     */
+
+
+
     public static void playNextSong() {
         if (musicService != null) {
             musicService.playNextSong(true);
         }
     }
 
-    /**
-     * Async
-     */
+
+
+
     public static void playPreviousSong() {
         if (musicService != null) {
             musicService.playPreviousSong(true);
         }
     }
 
-    /**
-     * Async
-     */
+
+
+
     public static void back() {
         if (musicService != null) {
             musicService.back(true);
@@ -184,18 +184,18 @@ public class MusicPlayerRemote {
         }
     }
 
-    /**
-     * Async
-     */
+
+
+
     public static void openQueue(final List<Song> queue, final int startPosition, final boolean startPlaying) {
         if (!tryToHandleOpenPlayingQueue(queue, startPosition, startPlaying) && musicService != null) {
             musicService.openQueue(queue, startPosition, startPlaying);
         }
     }
 
-    /**
-     * Async
-     */
+
+
+
     public static void openAndShuffleQueue(final ArrayList<Song> queue, boolean startPlaying) {
         int startPosition = 0;
         if (!queue.isEmpty()) {
@@ -227,10 +227,10 @@ public class MusicPlayerRemote {
         return Song.EMPTY_SONG;
     }
 
-    /**
-     *  Get current position of the playing song in queue
-     * @return position in the queue array
-     */
+
+
+
+
     public static int getPosition() {
         if (musicService != null) {
             return musicService.getPosition();
@@ -452,7 +452,7 @@ public class MusicPlayerRemote {
             if (songs != null && !songs.isEmpty()) {
                 openQueue(songs, 0, true);
             } else {
-                //TODO the file is not listed in the media store
+
             }
         }
     }

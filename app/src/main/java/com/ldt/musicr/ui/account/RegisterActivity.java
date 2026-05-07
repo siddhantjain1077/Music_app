@@ -48,7 +48,7 @@ public class RegisterActivity extends AppCompatActivity {
             public void onComplete(Boolean success) {
                 if (success) {
                     Toast.makeText(RegisterActivity.this, "Registration successful!", Toast.LENGTH_SHORT).show();
-                    // Auto-login after registration
+
                     performLoginAfterRegister(email, password);
                 } else {
                     Toast.makeText(RegisterActivity.this, "User already exists or registration failed", Toast.LENGTH_SHORT).show();

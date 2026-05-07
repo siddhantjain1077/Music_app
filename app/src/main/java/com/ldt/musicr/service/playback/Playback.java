@@ -2,9 +2,9 @@ package com.ldt.musicr.service.playback;
 
 import androidx.annotation.Nullable;
 
-/**
- * @author Karim Abou Zeid (kabouzeid)
- */
+
+
+
 public interface Playback {
 
     boolean setDataSource(String path);
@@ -31,7 +31,7 @@ public interface Playback {
 
     int seek(int whereto);
 
-/*    boolean setVolume(float vol);*/
+
 
     boolean setVolume(float l, float r);
 

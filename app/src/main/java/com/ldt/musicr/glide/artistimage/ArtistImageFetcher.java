@@ -28,9 +28,9 @@ import java.util.Random;
 
 import retrofit2.Response;
 
-/**
- * @author Karim Abou Zeid (kabouzeid)
- */
+
+
+
 public class ArtistImageFetcher implements DataFetcher<InputStream> {
     private static final String TAG = "ArtistImageFetcher";
     private final LastFMRestClient lastFMRestClient;
@@ -83,15 +83,15 @@ public class ArtistImageFetcher implements DataFetcher<InputStream> {
             String largestArtistImageUrl = LastFMUtil.getLargestArtistImageUrl(lastFmArtist.getArtist().getImage());
             if(largestArtistImageUrl!=null&&!largestArtistImageUrl.isEmpty()) {
 
-         /*     Response<String> photoPage = null;
-                try {
-                    photoPage = mLastFmClient.getApiService().getPhotoPage(lastFmArtist.getArtist().getUrl()+"/+images",null,mSkipOkHttpCache ? "no-cache" : null).onRunning();
-                } catch (IOException e) {
-                    e.printStackTrace();
-                    return e;
-                }
-                Log.d(TAG, "loadThisArtist: "+photoPage.body());*/
-                //  if(photoPage.body()!=null) {
+
+
+
+
+
+
+
+
+
                 Document document = null;
                 try {
                     document = Jsoup.connect(lastFmArtist.getArtist().getUrl()+"/+images").get();
@@ -162,10 +162,10 @@ public class ArtistImageFetcher implements DataFetcher<InputStream> {
                     }
                 }
                 return new NullPointerException("Photo page body is null");
-/*
-                if(mLoadOriginal) largestArtistImageUrl = ArtistImageFetcher.findAndReplaceToGetOriginal(largestArtistImageUrl);
-                Log.d(TAG, "loadThisArtist: url = ["+largestArtistImageUrl+"]");
-                callback.onSuccess(largestArtistImageUrl);*/
+
+
+
+
             } else return new Exception("No Artist Image is available : \n"+lastFmArtist.toString());
         }
     }
@@ -178,8 +178,8 @@ public class ArtistImageFetcher implements DataFetcher<InputStream> {
     public void loadData(@NonNull Priority priority, @NonNull DataCallback<? super InputStream> callback) {
         long start = System.currentTimeMillis();
 
-        if (!MusicUtil.isArtistNameUnknown(model.mArtistName)/* && PreferenceUtil.isAllowedToDownloadMetadata(context)*/) {
-           // Try to get the group image
+        if (!MusicUtil.isArtistNameUnknown(model.mArtistName) ) {
+
             String artistNames = model.getArtistName();
             artistNames = artistNames
                     .replace(" ft "," & ")
@@ -190,7 +190,7 @@ public class ArtistImageFetcher implements DataFetcher<InputStream> {
             if(null==loadThisArtistWithJSoup(artistNames,priority,callback)) return;
             if(null == loadThisArtistWithJSoup(artistNames.replace("&",", ").replaceAll("( +)"," ").trim().replaceAll("\\s+(?=[),])", ""),priority,callback)) return;
 
-            // if not, try to get one of artist image
+
             Exception e = null;
             String[] artists = artistNames.split("&");
 

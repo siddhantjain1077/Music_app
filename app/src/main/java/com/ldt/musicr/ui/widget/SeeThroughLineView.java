@@ -14,9 +14,9 @@ import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.view.View;
 
-/**
- * Created by trung on 8/26/2017.
- */
+
+
+
 
 public class SeeThroughLineView extends View {
     private Bitmap mMaskBitmap;
@@ -52,10 +52,10 @@ public class SeeThroughLineView extends View {
 
         mBackground = bg;
 
-        // Will always drawVisualWave drawable using view bounds. This might be a
-        // problem if the drawable should force the view to be bigger, e.g.
-        // the view sets its dimensions to wrap_content and the drawable
-        // is larger than the text.
+
+
+
+
         int w = getWidth();
         int h = getHeight();
         if (mBackground != null && w != 0 && h != 0) {
@@ -114,7 +114,7 @@ public class SeeThroughLineView extends View {
                 || getHeight() == 0;
     }
 
-    // drawVisualWave() calls onDraw() leading to stack overflow
+
     @SuppressLint("WrongCall")
     private void drawMask() {
         clear(mMaskCanvas);
@@ -125,7 +125,7 @@ public class SeeThroughLineView extends View {
     private void drawBackground() {
         clear(mBackgroundCanvas);
         mBackground.draw(mBackgroundCanvas);
-     //   mBackgroundCanvas.drawBitmap(mMaskBitmap, 0.f, 0.f, backgroundCloudEffectPaint);
+
 
         int[] padding = new int[]
                 {
@@ -137,7 +137,7 @@ public class SeeThroughLineView extends View {
 
         mBackgroundCanvas.drawRect(getRectSupportPadding(padding,0,0,-1,padding[3]),mPaint);
     }
-    // -1 meaning match parent
+
 private Rect getRectSupportPadding(int[] padding,int left,int top,int width , int height )
 {
     int canvasW = mBackgroundCanvas.getWidth();

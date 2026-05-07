@@ -11,9 +11,9 @@ import com.ldt.musicr.model.core.Entity;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * @author Karim Abou Zeid (kabouzeid)
- */
+
+
+
 public class Song extends Media implements Parcelable, Entity {
     public static final Song EMPTY_SONG = new Song(-1, "", -1, -1, -1, "", -1, -1, "", -1, "");
 

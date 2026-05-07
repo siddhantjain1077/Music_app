@@ -16,7 +16,7 @@ public class EqualizerManager {
     }
 
     public short[] getBandLevelRange() {
-        return equalizer.getBandLevelRange(); // min, max
+        return equalizer.getBandLevelRange();
     }
 
     public void setBandLevel(short band, short level) {

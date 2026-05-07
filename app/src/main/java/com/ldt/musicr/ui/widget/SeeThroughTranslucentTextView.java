@@ -13,9 +13,9 @@ import android.graphics.drawable.Drawable;
 import androidx.appcompat.widget.AppCompatTextView;
 import android.util.AttributeSet;
 
-/**
- * Created by trung on 8/27/2017.
- */
+
+
+
 
 public class SeeThroughTranslucentTextView extends AppCompatTextView{
     private static final String TAG = "SeeThroughTTextView";
@@ -56,10 +56,10 @@ public class SeeThroughTranslucentTextView extends AppCompatTextView{
 
         mBackground = bg;
 
-        // Will always drawVisualWave drawable using view bounds. This might be a
-        // problem if the drawable should force the view to be bigger, e.g.
-        // the view sets its dimensions to wrap_content and the drawable
-        // is larger than the text.
+
+
+
+
         int w = getWidth();
         int h = getHeight();
         if (mBackground != null && w != 0 && h != 0) {
@@ -118,7 +118,7 @@ public class SeeThroughTranslucentTextView extends AppCompatTextView{
                 || getHeight() == 0;
     }
 
-    // drawVisualWave() calls onDraw() leading to stack overflow
+
     @SuppressLint("WrongCall")
     private void drawMask() {
         clear(mMaskCanvas);
@@ -127,20 +127,20 @@ public class SeeThroughTranslucentTextView extends AppCompatTextView{
 
     private void drawBackground() {
         clear(mBackgroundCanvas);
-   // Cái này thực hiện vẽ Nội dung ( Chữ ) Lên mBackgroundCanvas
-       mBackground.draw(mBackgroundCanvas);   // vẽ nền
-        mBackgroundCanvas.drawBitmap(mMaskBitmap, 0.f, 0.f, mPaint); // vẽ chữ
+
+       mBackground.draw(mBackgroundCanvas);
+        mBackgroundCanvas.drawBitmap(mMaskBitmap, 0.f, 0.f, mPaint);
 
         super.setTextColor(getTextColors());
         drawMask();
-        mBackgroundCanvas.drawBitmap(mMaskBitmap, 0.f, 0.f, mPaint); // vẽ chữ
-        //   backgroundCloudEffectPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.ADD));
-       // mBackgroundCanvas.drawBitmap(mMaskBitmap, 0.f, 0.f, backgroundCloudEffectPaint); // vẽ chữ
+        mBackgroundCanvas.drawBitmap(mMaskBitmap, 0.f, 0.f, mPaint);
 
 
-       // Paint paint = new Paint();
-      //  mBackgroundCanvas.drawBitmap(mMaskBitmap, 0.f, 0.f, paint);
-    //    mBackground.drawVisualWave(mBackgroundCanvas);
+
+
+
+
+
 
     }
 

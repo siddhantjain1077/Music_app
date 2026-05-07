@@ -31,7 +31,7 @@ public class GenrePickerAdapter extends PickerAdapter<Genre> {
         Genre genre = mData.get(i);
         item.setTitle(genre.name);
         item.setRadiusUnit(genre.songCount);
-        // Glide
+
         ArrayList<Song> songs = GenreLoader.getSongs(mContext,genre.id);
         Glide.with(mContext).load(MusicUtil.getMediaStoreAlbumCoverUri(songs.get(0).albumId)).into(new SimpleTarget<Drawable>() {
             @Override

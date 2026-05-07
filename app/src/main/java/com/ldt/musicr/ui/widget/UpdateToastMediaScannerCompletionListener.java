@@ -28,7 +28,7 @@ public class UpdateToastMediaScannerCompletionListener implements MediaScannerCo
         this.toBeScanned = toBeScanned;
         scannedFiles = activity.getString(R.string.scanned_files);
         couldNotScanFiles = activity.getString(R.string.could_not_scan_files);
-       // toast = Toast.makeText(activity.getApplicationContext(), "", Toast.LENGTH_SHORT);
+
         activityWeakReference = new WeakReference<>(activity);
     }
 

@@ -96,11 +96,11 @@ public class FeaturePlaylistAdapter extends RecyclerView.Adapter<FeaturePlaylist
 
     @Override
     public void onBindViewHolder(@NotNull final ItemHolder itemHolder, int i) {
-        // Lấy item Playlist thứ i
-        final Playlist playlist = mPlaylistData.get(i);
-        // tên tương ứng     itemHolder.title.setText(playlist.name);
 
-        // lấy uri của art
+        final Playlist playlist = mPlaylistData.get(i);
+
+
+
         Log.d(TAG, "one");
 
 
@@ -132,13 +132,13 @@ public class FeaturePlaylistAdapter extends RecyclerView.Adapter<FeaturePlaylist
                     case 0:
                         return LastAddedLoader.getLastAddedSongs(mContext, null);
                     case 1:
-                        //TopTracksLoader recentloader = new TopTracksLoader(mContext,TopTracksLoader.QueryType.RecentSongs);
+
                         return TopAndRecentlyPlayedTracksLoader.getRecentlyPlayedTracks(mContext);
                     case 2:
-                        //TopTracksLoader topTracksLoader = new TopTracksLoader(mContext,TopTracksLoader.QueryType.TopTracks);
+
                         return TopAndRecentlyPlayedTracksLoader.getTopTracks(mContext);
                     default:
-                        return new ArrayList<>(PlaylistSongLoader.getPlaylistSongList(mContext, (int) id));// PlaylistSongLoader.getSongsInPlaylist(mContext, id);
+                        return new ArrayList<>(PlaylistSongLoader.getPlaylistSongList(mContext, (int) id));
                 }
             } else new ArrayList<>(PlaylistSongLoader.getPlaylistSongList(mContext, (int) id));
         }
@@ -159,8 +159,8 @@ public class FeaturePlaylistAdapter extends RecyclerView.Adapter<FeaturePlaylist
                             return Util.getAlbumArtUri(firstAlbumID).toString();
                         } else return "nosongs";
                     case 1:
-                        //TopTracksLoader recentloader = new TopTracksLoader(mContext, TopTracksLoader.QueryType.RecentSongs);
-                        List<Song> recentsongs = TopAndRecentlyPlayedTracksLoader.getRecentlyPlayedTracks(mContext);// SongLoader.getSongsForCursor(TopTracksLoader.getCursor());
+
+                        List<Song> recentsongs = TopAndRecentlyPlayedTracksLoader.getRecentlyPlayedTracks(mContext);
                         songCountInt = recentsongs.size();
 
                         if (songCountInt != 0) {
@@ -168,8 +168,8 @@ public class FeaturePlaylistAdapter extends RecyclerView.Adapter<FeaturePlaylist
                             return Util.getAlbumArtUri(firstAlbumID).toString();
                         } else return "nosongs";
                     case 2:
-                        //TopTracksLoader topTracksLoader = new TopTracksLoader(mContext, TopTracksLoader.QueryType.TopTracks);
-                        List<Song> topsongs = TopAndRecentlyPlayedTracksLoader.getTopTracks(mContext);// SongLoader.getSongsForCursor(TopTracksLoader.getCursor());
+
+                        List<Song> topsongs = TopAndRecentlyPlayedTracksLoader.getTopTracks(mContext);
                         songCountInt = topsongs.size();
 
                         if (songCountInt != 0) {
@@ -218,7 +218,7 @@ public class FeaturePlaylistAdapter extends RecyclerView.Adapter<FeaturePlaylist
 
         @Override
         public void onClick(View v) {
-            //Todo: Navigate to playlist detail
+
             final android.view.animation.Animation myAnim = AnimationUtils.loadAnimation(mContext, R.anim.bounce_slow);
             BounceInterpolator interpolator = new BounceInterpolator(0.1, 30);
             myAnim.setInterpolator(interpolator);

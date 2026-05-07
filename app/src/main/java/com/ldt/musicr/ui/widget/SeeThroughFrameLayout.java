@@ -18,9 +18,9 @@ import android.widget.ImageView;
 
 import com.ldt.musicr.R;
 
-/**
- * Created by trung on 9/29/2017.
- */
+
+
+
 
 public class SeeThroughFrameLayout extends FrameLayout {
     private Bitmap mMaskBitmap;
@@ -52,10 +52,10 @@ public class SeeThroughFrameLayout extends FrameLayout {
 
         mBackgroundDrawable = bg;
 
-        // Will always drawVisualWave drawable using view bounds. This might be a
-        // problem if the drawable should force the view to be bigger, e.g.
-        // the view sets its dimensions to wrap_content and the drawable
-        // is larger than the text.
+
+
+
+
         int w = getWidth();
         int h = getHeight();
         if (mBackgroundDrawable != null && w != 0 && h != 0) {
@@ -100,15 +100,15 @@ public class SeeThroughFrameLayout extends FrameLayout {
 
     @Override
     protected void dispatchDraw(final Canvas canvas) {
-      //  Log.d("dispatchDraw called","stfl");
+
         super.dispatchDraw(canvas);
 
-      //  if (isNothingToDraw()) {
-     //       return;
-     //   }
-        //drawMask();
-       // drawBackground();
-        //canvas.drawBitmap(mBackgroundBitmap, 0.f, 0.f, standardPaint);
+
+
+
+
+
+
 
         standardPaint.setAlpha(100);
         canvas.drawCircle(canvas.getWidth()/2,canvas.getHeight()/2,canvas.getWidth()/4,standardPaint);
@@ -120,7 +120,7 @@ public class SeeThroughFrameLayout extends FrameLayout {
                 || getHeight() == 0;
     }
 
-    // drawVisualWave() calls onDraw() leading to stack overflow
+
     @SuppressLint("WrongCall")
     private void drawMask() {
         clear(mMaskCanvas);
@@ -132,9 +132,9 @@ public class SeeThroughFrameLayout extends FrameLayout {
     private void drawBackground() {
         clear(mBackgroundCanvas);
         mBackgroundDrawable.draw(mBackgroundCanvas);
-       //  Drawable drawable = mBackgroundDrawable.mutate().getConstantState().newDrawable();
-       //  drawable.drawVisualWave(mBackgroundCanvas);
-      //  mBackgroundCanvas.drawBitmap(mMaskBitmap, 0.f, 0.f, backgroundCloudEffectPaint);
+
+
+
 
         int[] padding = new int[]
                 {
@@ -144,14 +144,14 @@ public class SeeThroughFrameLayout extends FrameLayout {
                         getPaddingBottom()
                 };
 
-        //mBackgroundCanvas.drawRect(getRectSupportPadding(padding,0,0,-1,padding[3]),backgroundCloudEffectPaint);
+
         mBackgroundCanvas.drawCircle(mBackgroundCanvas.getWidth()/2, mBackgroundCanvas.getHeight()/2, mBackgroundCanvas.getWidth()/4,
                 mPaint);
-     //   if(applyDrawableView!=null)
-        //    applyDrawableView.setImageDrawable(mBackgroundDrawable.mutate().getConstantState().newDrawable());
+
+
     }
 
-    // -1 meaning match parent
+
     @NonNull
     private Rect getRectSupportPadding(int[] padding, int left, int top, int width , int height )
     {

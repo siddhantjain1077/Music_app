@@ -13,9 +13,9 @@ import com.ldt.musicr.util.PreferenceUtil;
 
 import java.util.ArrayList;
 
-/**
- * @author SC (soncaokim)
- */
+
+
+
 public class NotRecentlyPlayedPlaylist extends AbsSmartPlaylist {
 
     public NotRecentlyPlayedPlaylist(@NonNull Context context) {

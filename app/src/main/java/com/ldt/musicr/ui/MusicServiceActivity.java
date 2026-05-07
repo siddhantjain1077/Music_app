@@ -30,10 +30,10 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Locale;
 
-/**
- *  This base activity creates relationship between Activity and Music Player Service
- *  The only sub-class of this activity is {@link AppActivity}
- */
+
+
+
+
 
 public abstract class MusicServiceActivity extends AppCompatActivity implements MusicServiceEventListener {
     private final ArrayList<MusicServiceEventListener> mMusicServiceEventListeners = new ArrayList<>();
@@ -70,11 +70,11 @@ public abstract class MusicServiceActivity extends AppCompatActivity implements 
         addMusicServiceEventListener(mSongPreviewController);
     }
 
-    /**
-     * Improve bundle to prevent restoring of fragments.
-     * @param bundle bundle container
-     * @return improved bundle with removed "fragments parcelable"
-     */
+
+
+
+
+
     private static Bundle createBundleNoFragmentRestore(Bundle bundle) {
         if (bundle != null) {
             bundle.remove("android:support:fragments");
@@ -288,7 +288,7 @@ public abstract class MusicServiceActivity extends AppCompatActivity implements 
     }
 
     private Context updateBaseContextLocale(Context context) {
-        String language = LocaleHelper.getLanguage(context); // Helper method to get saved language from SharedPreferences
+        String language = LocaleHelper.getLanguage(context);
         Locale locale = new Locale(language);
         Locale.setDefault(locale);
 

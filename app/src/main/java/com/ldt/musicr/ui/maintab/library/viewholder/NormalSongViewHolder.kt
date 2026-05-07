@@ -65,7 +65,7 @@ open class NormalSongViewHolder(parent: ViewGroup, private val actionResponder: 
     override fun bindTheme() {
         bindPlayingStateColor()
 
-        // Touch effect
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             val baseColorStateList = ColorProvider.baseColorStateList
             (panelView.background as RippleDrawable).setColor(baseColorStateList)
@@ -75,7 +75,7 @@ open class NormalSongViewHolder(parent: ViewGroup, private val actionResponder: 
 
         data?.also {
             if(DataItem.hasFlag(it.flags, DataItem.FLAG_DIM)) {
-                //itemView.setBackgroundColor((0xFF212121).toInt())
+
                 itemView.setBackgroundResource(R.drawable.search_song_normal_background)
             } else {
                 itemView.setBackgroundColor(Color.TRANSPARENT)
@@ -105,7 +105,7 @@ open class NormalSongViewHolder(parent: ViewGroup, private val actionResponder: 
         val isCurrentSongNew = data?.song?.id == MusicPlayerRemote.getCurrentSong().id
         val isPlayingNew = MusicPlayerRemote.isPlaying()
 
-        // no changes, so return
+
         if(playState[0] == isCurrentSongNew && playState[1] == isPlayingNew) return
         playState[0] = isCurrentSongNew
         playState[1] = isPlayingNew
@@ -122,13 +122,13 @@ open class NormalSongViewHolder(parent: ViewGroup, private val actionResponder: 
     }
 
     private fun bindPlayingStateColor() {
-        // current song
+
         if(playState[0]) {
             titleTextView.setTextColor(ColorProvider.baseColorL60)
             descriptionTextView.setTextColor(ColorProvider.baseColorAaa)
             quickPlayPauseView.setColorFilter(ColorProvider.baseColorL60)
         } else {
-            // not current song
+
             titleTextView.setTextColor(ColorProvider.flatWhite)
             descriptionTextView.setTextColor(ColorProvider.flatWhiteAaa)
         }

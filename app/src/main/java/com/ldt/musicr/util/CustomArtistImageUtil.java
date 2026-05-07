@@ -26,9 +26,9 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.util.Locale;
 
-/**
- * @author Karim Abou Zeid (kabouzeid)
- */
+
+
+
 
 public class CustomArtistImageUtil {
     private static final String CUSTOM_ARTIST_IMAGE_PREFS = "custom_artist_image";
@@ -70,7 +70,7 @@ public class CustomArtistImageUtil {
                             protected Void doInBackground(Void... params) {
                                 File dir = new File(App.getInstance().getFilesDir(), FOLDER_NAME);
                                 if (!dir.exists()) {
-                                    if (!dir.mkdirs()) { // create the folder
+                                    if (!dir.mkdirs()) {
                                         return null;
                                     }
                                 }
@@ -88,7 +88,7 @@ public class CustomArtistImageUtil {
                                 if (succesful) {
                                     mPreferences.edit().putBoolean(getFileName(artist), true).commit();
                                     ArtistSignatureUtil.getInstance(App.getInstance()).updateArtistSignature(artist.getName());
-                                    App.getInstance().getContentResolver().notifyChange(Uri.parse("content://media"), null); // trigger media store changed to force artist image reload
+                                    App.getInstance().getContentResolver().notifyChange(Uri.parse("content://media"), null);
                                 }
                                 return null;
                             }
@@ -104,7 +104,7 @@ public class CustomArtistImageUtil {
             protected Void doInBackground(Void... params) {
                 mPreferences.edit().putBoolean(getFileName(artist), false).commit();
                 ArtistSignatureUtil.getInstance(App.getInstance()).updateArtistSignature(artist.getName());
-                App.getInstance().getContentResolver().notifyChange(Uri.parse("content://media"), null); // trigger media store changed to force artist image reload
+                App.getInstance().getContentResolver().notifyChange(Uri.parse("content://media"), null);
 
                 File file = getFile(artist);
                 if (!file.exists()) {
@@ -117,7 +117,7 @@ public class CustomArtistImageUtil {
         }.execute();
     }
 
-    // shared prefs saves us many IO operations
+
     public boolean hasCustomArtistImage(Artist artist) {
         return mPreferences.getBoolean(getFileName(artist), false);
     }
@@ -126,7 +126,7 @@ public class CustomArtistImageUtil {
         String artistName = artist.getName();
         if (artistName == null)
             artistName = "";
-        // replace everything that is not a letter or a number with _
+
         artistName = artistName.replaceAll("[^a-zA-Z0-9]", "_");
         return String.format(Locale.US, "#%d#%s.jpeg", artist.getId(), artistName);
     }

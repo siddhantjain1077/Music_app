@@ -16,9 +16,9 @@ import com.ldt.musicr.ui.widget.bubblepicker.rendering.BubbleShader.U_MATRIX
 import com.ldt.musicr.ui.widget.bubblepicker.toTexture
 import org.jbox2d.common.Vec2
 
-/**
- * Created by irinagalata on 1/19/17.
- */
+
+
+
 data class CircleRenderItem(val pickerItem: PickerItem, val circleBody: CircleBody) {
 
     val x: Float

@@ -4,9 +4,9 @@ import androidx.annotation.NonNull;
 
 import org.jetbrains.annotations.Contract;
 
-/**
- * Created by trung on 0017 17 Jan 2018.
- */
+
+
+
 
 public class MCoordinate {
     public MCoordinate() {}
@@ -71,8 +71,8 @@ public class MCoordinate {
             this.C = c;
         }
 
-        // 5x + 3y = 0
-        // ax+ by = C
+
+
         double A, B, C;
         public double[] VectoPhapTuyen() {
             return new double[] {A,B};
@@ -112,16 +112,16 @@ public class MCoordinate {
             double[] vtpt = VectoChiPhuong();
             return new MLine(vtpt,p);
         }
-       // public MPoint[] DiemCachMoc(MPoint p) {
-//
-       // }
+
+
+
         public MPoint GiaoDiem(MLine l) {
-            //a1.x+b1.y= c1
-            //a2.x+b2.y= c2
-            // y = (c1 - a1.x)/b1
-            // a2.x + (b2/b1)* (c1- a1.x) = c2
-            // (a2 - b2.a1/b1).x + b2.c1/b1 = c2
-            // x = (c2 - b2.c1/b1)/ (a2 - b2.a1/b1)
+
+
+
+
+
+
             MPoint p = new MPoint();
             p.X = (l.C - l.B*C/B)/(l.A - l.B*A/B);
             p.Y = (C - A*p.X)/B;

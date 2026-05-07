@@ -164,15 +164,15 @@
         tools:layoutManager="LinearLayoutManager"
         tools:listitem="@layout/item_art_now_playing"
         tools:orientation="horizontal" />
-    <!--    <androidx.viewpager2.widget.ViewPager2
-            android:id="@+id/view_pager"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintHeight_default="percent"
-            app:layout_constraintHeight_percent=".7"/>-->
+
+
+
+
+
+
+
+
+
     <View
         android:id="@+id/top_gradient"
         android:layout_width="0dp"

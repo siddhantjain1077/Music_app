@@ -9,10 +9,10 @@ import com.ldt.musicr.util.PreferenceUtil;
 
 import java.util.ArrayList;
 
-/**
- * Play a song list with each song has a start and finish position.
- * <br>Fade in/ Fade out audio when prepare to play new song
- */
+
+
+
+
 public class PreviewPlayer implements PreviewSong.OnPreviewSongStateChangedListener,
         SharedPreferences.OnSharedPreferenceChangeListener {
     private static final String TAG = "PreviewPlayer";
@@ -95,14 +95,14 @@ public class PreviewPlayer implements PreviewSong.OnPreviewSongStateChangedListe
         } else if (mListener != null && (newState == PreviewSong.PREPARE_TO_FINISH || newState == PreviewSong.FAILURE)) {
             mListener.onSongPreviewFinish(song);
         }
-        /*else if(newState == PreviewSong.PREPARE_TO_FINISH|| newState == PreviewSong.FAILURE) {
-            Log.d(TAG, "onPreviewSongStateChanged : isEmpty = " + mPreviewSongs.isEmpty() + ", shouldPlayMS = " + mShouldPlayingMusicServiceOnFinish + ", MPR is playing = " + MusicPlayerRemote.isPlaying());
-            if (mPreviewSongs.isEmpty() && mShouldPlayingMusicServiceOnFinish && !MusicPlayerRemote.isPlaying()) {
-                MusicPlayerRemote.playOrPause();
-                Log.d(TAG, "you are about to play service again ");
-                shouldPlayingMusicServiceOnFinish(false);
-            }
-        }*/
+
+
+
+
+
+
+
+
     }
 
     @Override

@@ -213,19 +213,19 @@ public class JBubblePicker extends TextureView implements TextureView.SurfaceTex
         mIsResuming = false;
     }
 
-/*    private float mStartTouchX = 0f;
-    private float mStartTouchY = 0f;
-    private float mPreviousTouchX = 0f;
-    private float mPreviousTouchY = 0f;
 
-    @Override
-    public boolean onTouchEvent(MotionEvent event) {
-        switch (event.getAction()) {
-            case MotionEvent.ACTION_DOWN:
 
-        }
-        return super.onTouchEvent(event);
-    }*/
+
+
+
+
+
+
+
+
+
+
+
 
     private void initDraw() {
 

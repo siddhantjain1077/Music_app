@@ -33,11 +33,11 @@
         <item name="android:contentDescription">@string/accessibility_overflow</item>
     </style>
 
-    <!-- Base application theme. -->
-    <!-- Splash Screen theme. -->
+
+
     <style name="SplashTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
         <item name="android:windowBackground">@drawable/splash_background</item>
-        <!--item name="android:windowLightStatusBar" tools:targetApi="m">true</item-->
+
         <item name="android:windowTranslucentStatus" tools:targetApi="kitkat">true</item>
         <item name="android:windowDrawsSystemBarBackgrounds" tools:targetApi="lollipop">true</item>
         <item name="windowActionBarOverlay">true</item>
@@ -72,7 +72,7 @@
     <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
 
     <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
-    <!-- set the rounded drawable as background to your bottom sheet -->
+
     <style name="BottomSheet" parent="@style/Widget.Design.BottomSheet.Modal">
         <item name="android:background">@drawable/rounded_bottom_sheet_drawable</item>
     </style>
@@ -97,7 +97,7 @@
 
     <style name="Theme.Phonograph.Notification.Title" parent="@android:style/TextAppearance.StatusBar.EventContent.Title" />
 
-    <!-- Transparent Bottom Sheet Style -->
+
     <style name="TransparentBottomSheetDialogTheme" parent="Theme.Design.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/TransparentBottomSheetDialogTheme</item>
         <item name="android:windowNoTitle">true</item>

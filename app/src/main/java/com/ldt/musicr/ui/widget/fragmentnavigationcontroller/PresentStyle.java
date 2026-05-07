@@ -3,9 +3,9 @@ package com.ldt.musicr.ui.widget.fragmentnavigationcontroller;
 
 import com.ldt.musicr.R;
 
-/**
- * Created by burt on 2016. 5. 26..
- */
+
+
+
 public class PresentStyle {
 
     public static final int NONE                    = 0;

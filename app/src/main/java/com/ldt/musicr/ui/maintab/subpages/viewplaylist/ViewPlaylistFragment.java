@@ -73,18 +73,18 @@ public class ViewPlaylistFragment extends MusicServiceNavigationFragment impleme
         }
     }
 
- /*   public void setTheme() {
-        int buttonColor = ArtistAdapter.lighter(Tool.getBaseColor(), 0.25f);
-        int heavyColor = Tool.getHeavyColor();
-        mPlayAllButton.setTextColor(buttonColor);
-        mPlayAllIcon.setColorFilter(buttonColor);
-        mPlayRandomButton.setTextColor(buttonColor);
-        mTitle.setTextColor(Tool.getBaseColor());
-        if (mRecyclerView instanceof FastScrollRecyclerView) {
-            ((FastScrollRecyclerView) mRecyclerView).setPopupBgColor(heavyColor);
-            ((FastScrollRecyclerView) mRecyclerView).setThumbColor(heavyColor);
-        }
-    }*/
+
+
+
+
+
+
+
+
+
+
+
+
 
     @Override
     public void onServiceConnected() {
@@ -108,7 +108,7 @@ public class ViewPlaylistFragment extends MusicServiceNavigationFragment impleme
 
     @Override
     public void onPaletteChanged() {
-        //setTheme();
+
         mAdapter.notifyOnMediaStateChanged(AbsMediaAdapter.PALETTE_CHANGED);
         super.onPaletteChanged();
     }
@@ -146,8 +146,8 @@ public class ViewPlaylistFragment extends MusicServiceNavigationFragment impleme
 
 
     private int[] getRelativePosition(View v) {
-        int[] locationInScreen = new int[2]; // view's position in scrren
-        int[] parentLocationInScreen = new int[2]; // parent view's position in screen
+        int[] locationInScreen = new int[2];
+        int[] parentLocationInScreen = new int[2];
         v.getLocationOnScreen(locationInScreen);
         View parentView = (View) v.getParent();
         parentView.getLocationOnScreen(parentLocationInScreen);

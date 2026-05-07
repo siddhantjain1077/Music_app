@@ -30,7 +30,7 @@ public class FastScrollPopup {
     private Rect mInvalidateRect = new Rect();
     private Rect mTmpRect = new Rect();
 
-    // The absolute bounds of the fast scroller bg
+
     private Rect mBgBounds = new Rect();
 
     private String mSectionName;
@@ -87,9 +87,9 @@ public class FastScrollPopup {
         mRecyclerView.invalidate(mBgBounds);
     }
 
-    /**
-     * Animates the visibility of the fast scroller popup.
-     */
+
+
+
     public void animateVisibility(boolean visible) {
         if (mVisible != visible) {
             mVisible = visible;
@@ -102,7 +102,7 @@ public class FastScrollPopup {
         }
     }
 
-    // Setter/getter for the popup alpha for animations
+
     @Keep
     public void setAlpha(float alpha) {
         mAlpha = alpha;
@@ -137,7 +137,7 @@ public class FastScrollPopup {
 
     public void draw(Canvas canvas) {
         if (isVisible()) {
-            // Draw the fast scroller popup
+
             int restoreCount = canvas.save();
             canvas.translate(mBgBounds.left, mBgBounds.top);
             mTmpRect.set(mBgBounds);
@@ -164,21 +164,21 @@ public class FastScrollPopup {
         if (!sectionName.equals(mSectionName)) {
             mSectionName = sectionName;
             mTextPaint.getTextBounds(sectionName, 0, sectionName.length(), mTextBounds);
-            // Update the width to use measureText since that is more accurate
+
             mTextBounds.right = (int) (mTextBounds.left + mTextPaint.measureText(sectionName));
         }
     }
 
-    /**
-     * Updates the bounds for the fast scroller.
-     *
-     * @return the invalidation rect for this update.
-     */
+
+
+
+
+
     public Rect updateFastScrollerBounds(FastScrollRecyclerView recyclerView, int thumbOffsetY) {
         mInvalidateRect.set(mBgBounds);
 
         if (isVisible()) {
-            // Calculate the dimensions and position of the fast scroller popup
+
             int edgePadding = recyclerView.getScrollBarWidth();
             int bgPadding = (mBackgroundSize - mTextBounds.height()) / 2;
             int bgHeight = mBackgroundSize;
@@ -203,7 +203,7 @@ public class FastScrollPopup {
             mBgBounds.setEmpty();
         }
 
-        // Combine the old and new fast scroller bounds to create the full invalidate rect
+
         mInvalidateRect.union(mBgBounds);
         return mInvalidateRect;
     }

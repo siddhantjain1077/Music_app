@@ -1,24 +1,24 @@
 package com.ldt.musicr.ui.widget.soundfile;
 
-/**
- * Created by trung on 9/9/2017.
- */
 
-/*
- * Copyright (C) 2009 Google Inc.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
         import android.content.res.AssetFileDescriptor;
@@ -30,14 +30,14 @@ package com.ldt.musicr.ui.widget.soundfile;
         import java.io.InputStream;
         import java.util.HashMap;
 
-/**
- * CheapAAC is a CheapSoundFile implementation for AAC (Advanced Audio
- * Codec) encoded sound files.  It supports files with an MP4 header,
- * including unencrypted files encoded by Apple iTunes, and also
- * files with a more basic ADTS header.
- *
- * Modified by Anna Stępień <anna.stepien@semantive.com>
- */
+
+
+
+
+
+
+
+
 public class CheapAAC extends SoundFile {
     public static Factory getFactory() {
         return new Factory() {
@@ -53,7 +53,7 @@ public class CheapAAC extends SoundFile {
 
     static class Atom {
         public int start;
-        public int len;  // including header
+        public int len;
         public byte[] data;
     }
 
@@ -104,20 +104,20 @@ public class CheapAAC extends SoundFile {
             kSTSD,
     };
 
-    // Member variables containing frame info
+
     private int mNumFrames;
     private int[] mFrameLens;
     private int[] mFrameGains;
     private int mFileSize;
     private HashMap<Integer, Atom> mAtomMap;
 
-    // Member variables containing sound file info
+
     private int mBitrate;
     private int mSampleRate;
     private int mChannels;
     private int mSamplesPerFrame;
 
-    // Member variables used only while initially parsing the file
+
     private int mOffset;
     private int mMinGain;
     private int mMaxGain;
@@ -191,13 +191,13 @@ public class CheapAAC extends SoundFile {
 
         if(file == null) throw  new NullPointerException("File is null");
 
-        // Read the first 8 bytes
+
         stream = file.createInputStream();
         if(stream == null) throw new NullPointerException("Input stream is null");
 
         else Log.d("audioSeekbar", "ReadFile: input stream is not null");
 
-        // No need to handle filesizes larger than can fit in a 32-bit int
+
         mFileSize = (int) file.getLength();
 
         if (mFileSize < 128) {
@@ -212,7 +212,7 @@ public class CheapAAC extends SoundFile {
                 header[5] == 't' &&
                 header[6] == 'y' &&
                 header[7] == 'p') {
-            // Create a new stream, reset to the beginning of the file
+
             stream = file.createInputStream();
             parseMp4(stream, mFileSize);
         } else {
@@ -399,11 +399,11 @@ public class CheapAAC extends SoundFile {
         int idSynEle = (0xe0 & data[0]) >> 5;
 
         switch (idSynEle) {
-            case 0:  // ID_SCE: mono
+            case 0:
                 int monoGain = ((0x01 & data[0]) << 7) | ((0xfe & data[1]) >> 1);
                 mFrameGains[frameIndex] = monoGain;
                 break;
-            case 1:  // ID_CPE: stereo
+            case 1:
                 int windowSequence = (0x60 & data[1]) >> 5;
                 int windowShape = (0x10 & data[1]) >> 4;
 
@@ -449,8 +449,8 @@ public class CheapAAC extends SoundFile {
                     startBit += skip;
                 }
 
-                // We may need to fill our buffer with more than the 4
-                // bytes we've already read, here.
+
+
                 int bytesNeeded = 1 + ((startBit + 7) / 8);
                 byte[] oldData = data;
                 data = new byte[bytesNeeded];

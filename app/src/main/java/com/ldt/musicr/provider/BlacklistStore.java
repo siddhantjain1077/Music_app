@@ -51,7 +51,7 @@ public class BlacklistStore extends SQLiteOpenHelper {
         if (sInstance == null) {
             sInstance = new BlacklistStore(context.getApplicationContext());
             if (!PreferenceUtil.getInstance(context).initializedBlacklist()) {
-                // blacklisted by default
+
                 sInstance.addPathImpl(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_ALARMS));
                 sInstance.addPathImpl(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_NOTIFICATIONS));
                 sInstance.addPathImpl(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_RINGTONES));
@@ -77,7 +77,7 @@ public class BlacklistStore extends SQLiteOpenHelper {
         database.beginTransaction();
 
         try {
-            // add the entry
+
             final ContentValues values = new ContentValues(1);
             values.put(BlacklistStoreColumns.PATH, path);
             database.insert(BlacklistStoreColumns.NAME, null, values);

@@ -68,9 +68,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-/**
- * @author Karim Abou Zeid (kabouzeid), Andrew Neal
- */
+
+
+
 public class MusicService extends Service implements SharedPreferences.OnSharedPreferenceChangeListener, Playback.PlaybackCallbacks {
 
     public static final String PACKAGE_NAME = "com.ldt.musicr";
@@ -91,7 +91,7 @@ public class MusicService extends Service implements SharedPreferences.OnSharedP
     public static final String APP_WIDGET_UPDATE = PACKAGE_NAME + ".appwidgetupdate";
     public static final String EXTRA_APP_WIDGET_NAME = PACKAGE_NAME + "app_widget_name";
 
-    // do not change these three strings as it will break support with other apps (e.g. last.fm scrobbling)
+
     public static final String META_CHANGED = PACKAGE_NAME + ".metachanged";
     public static final String QUEUE_CHANGED = PACKAGE_NAME + ".queuechanged";
     public static final String PLAY_STATE_CHANGED = PACKAGE_NAME + ".playstatechanged";
@@ -205,7 +205,7 @@ public class MusicService extends Service implements SharedPreferences.OnSharedP
 
         setupMediaSession();
 
-        // queue saving needs to run on a separate thread so that it doesn't block the playback handler events
+
         queueSaveHandlerThread = new HandlerThread("QueueSaveHandler", Process.THREAD_PRIORITY_BACKGROUND);
         queueSaveHandlerThread.start();
         queueSaveHandler = new QueueSaveHandler(this, queueSaveHandlerThread.getLooper());
@@ -319,7 +319,7 @@ public class MusicService extends Service implements SharedPreferences.OnSharedP
                             if (playlist instanceof AbsCustomPlaylist) {
                                 playlistSongs = ((AbsCustomPlaylist) playlist).getSongs(getApplicationContext());
                             } else {
-                                //noinspection unchecked
+
                                 playlistSongs = (ArrayList<Song>) (List) PlaylistSongLoader.getPlaylistSongList(getApplicationContext(), playlist.id);
                             }
                             if (!playlistSongs.isEmpty()) {
@@ -713,7 +713,7 @@ public class MusicService extends Service implements SharedPreferences.OnSharedP
 
     public void openQueue(@Nullable final List<Song> playingQueue, final int startPosition, final boolean startPlaying) {
         if (playingQueue != null && !playingQueue.isEmpty() && startPosition >= 0 && startPosition < playingQueue.size()) {
-            // it is important to copy the playing queue here first as we might add/remove songs later
+
             originalPlayingQueue = new ArrayList<>(playingQueue);
             this.playingQueue = new ArrayList<>(originalPlayingQueue);
 
@@ -824,13 +824,13 @@ public class MusicService extends Service implements SharedPreferences.OnSharedP
     }
 
     public void playSongAt(final int position) {
-        // handle this on the handlers thread to avoid blocking the ui thread
+
         playerHandler.removeMessages(PLAY_SONG);
         playerHandler.obtainMessage(PLAY_SONG, position, 0).sendToTarget();
     }
 
     public void setPosition(final int position) {
-        // handle this on the handlers thread to avoid blocking the ui thread
+
         playerHandler.removeMessages(SET_POSITION);
         playerHandler.obtainMessage(SET_POSITION, position, 0).sendToTarget();
     }
@@ -869,7 +869,7 @@ public class MusicService extends Service implements SharedPreferences.OnSharedP
                         }
                         notifyChange(PLAY_STATE_CHANGED);
 
-                        // fixes a bug where the volume would stay ducked because the AudioManager.AUDIOFOCUS_GAIN event is not sent
+
                         playerHandler.removeMessages(DUCK);
                         playerHandler.sendEmptyMessage(UNDUCK);
                     }
@@ -1065,7 +1065,7 @@ public class MusicService extends Service implements SharedPreferences.OnSharedP
         sendChangeInternal(what);
     }
 
-    // to let other apps know whats playing. i.E. last.fm (scrobbling) or musixmatch
+
     private void sendPublicIntent(@NonNull final String what) {
         final Intent intent = new Intent(what.replace(PACKAGE_NAME, MUSIC_PACKAGE_NAME));
 
@@ -1127,7 +1127,7 @@ public class MusicService extends Service implements SharedPreferences.OnSharedP
                 songPlayCountHelper.notifySongChanged(currentSong);
                 break;
             case QUEUE_CHANGED:
-                updateMediaSessionMetaData(); // because playing queue size might have changed
+                updateMediaSessionMetaData();
                 saveState();
                 if (playingQueue.size() > 0) {
                     prepareNext();
@@ -1225,7 +1225,7 @@ public class MusicService extends Service implements SharedPreferences.OnSharedP
                     } else {
                         currentDuckVolume = 1f;
                     }
-                    //service.playback.setVolume(currentDuckVolume);
+
                     service.setVolumeCallingByHandler(currentDuckVolume);
                     break;
 
@@ -1240,7 +1240,7 @@ public class MusicService extends Service implements SharedPreferences.OnSharedP
                     } else {
                         currentDuckVolume = 1f;
                     }
-                   // service.playback.setVolume(currentDuckVolume);
+
                     service.setVolumeCallingByHandler(currentDuckVolume);
 
                     break;
@@ -1257,7 +1257,7 @@ public class MusicService extends Service implements SharedPreferences.OnSharedP
                     break;
 
                 case TRACK_ENDED:
-                    // if there is a timer finished, don't continue
+
                     if (service.pendingQuit ||
                             service.getRepeatMode() == REPEAT_MODE_NONE && service.isLastTrack()) {
                         service.notifyChange(PLAY_STATE_CHANGED);
@@ -1310,22 +1310,22 @@ public class MusicService extends Service implements SharedPreferences.OnSharedP
                             break;
 
                         case AudioManager.AUDIOFOCUS_LOSS:
-                            // Lost focus for an unbounded amount of time: stop playback and release media playback
+
                             service.pause();
                             break;
 
                         case AudioManager.AUDIOFOCUS_LOSS_TRANSIENT:
-                            // Lost focus for a short time, but we have to stop
-                            // playback. We don't release the media playback because playback
-                            // is likely to resume
+
+
+
                             boolean wasPlaying = service.isPlaying();
                             service.pause();
                             service.pausedByTransientLossOfFocus = wasPlaying;
                             break;
 
                         case AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK:
-                            // Lost focus for a short time, but it's ok to keep playing
-                            // at an attenuated level
+
+
                             removeMessages(UNDUCK);
                             sendEmptyMessage(DUCK);
                             break;
@@ -1371,7 +1371,7 @@ public class MusicService extends Service implements SharedPreferences.OnSharedP
     };
 
     private class MediaStoreObserver extends ContentObserver implements Runnable {
-        // milliseconds to delay before calling refresh to aggregate events
+
         private static final long REFRESH_DELAY = 500;
         private Handler mHandler;
 
@@ -1382,23 +1382,23 @@ public class MusicService extends Service implements SharedPreferences.OnSharedP
 
         @Override
         public void onChange(boolean selfChange) {
-            // if a change is detected, remove any scheduled callback
-            // then post a new one. This is intended to prevent closely
-            // spaced events from generating multiple refresh calls
+
+
+
             mHandler.removeCallbacks(this);
             mHandler.postDelayed(this, REFRESH_DELAY);
         }
 
         @Override
         public void run() {
-            // actually call refresh when the delayed callback fires
-            // do not send a sticky broadcast here
+
+
             handleAndSendChangeInternal(MEDIA_STORE_CHANGED);
         }
     }
 
     private class ThrottledSeekHandler implements Runnable {
-        // milliseconds to throttle before calling run() to aggregate events
+
         private static final long THROTTLE = 500;
         private Handler mHandler;
 
@@ -1414,7 +1414,7 @@ public class MusicService extends Service implements SharedPreferences.OnSharedP
         @Override
         public void run() {
             savePositionInTrack();
-            sendPublicIntent(PLAY_STATE_CHANGED); // for musixmatch synced lyrics
+            sendPublicIntent(PLAY_STATE_CHANGED);
         }
     }
 

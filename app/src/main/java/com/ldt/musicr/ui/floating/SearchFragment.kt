@@ -90,7 +90,7 @@ class SearchFragment: FloatingViewFragment(R.layout.screen_search_floating) {
     @SuppressLint("ClickableViewAccessibility")
     fun setDismissOnTouchOutside() {
         if (AppConfig.isSearchInterfaceByPassTouchEvent) {
-            // Consumes tap event but not moving event
+
             val gestureListener = object : GestureDetector.SimpleOnGestureListener() {
                 override fun onSingleTapUp(e: MotionEvent?): Boolean {
                     dismiss()
@@ -135,7 +135,7 @@ class SearchFragment: FloatingViewFragment(R.layout.screen_search_floating) {
         EventKey.OnSearchInterfaceDisappeared.post()
     }
 
-    private val dpX52 by lazy { ViewUtils.convertDipsToPixels (0f /* + 32f + 20 + 45*/)}
+    private val dpX52 by lazy { ViewUtils.convertDipsToPixels (0f )}
     private val dpX20 by lazy { ViewUtils.convertDipsToPixels(0f) }
 
     private fun updateInsets() {
@@ -154,10 +154,10 @@ class SearchFragment: FloatingViewFragment(R.layout.screen_search_floating) {
                     recyclerView.setThumbColor(Tool.getHeavyColor())
                 }
                 adapter.onThemeChanged()
-                //adapter.notifyOnMediaStateChanged(AbsMediaAdapter.PALETTE_CHANGED)
+
             }
             EventKey.OnPlayStateChanged -> {
-                //adapter.notifyOnMediaStateChanged(AbsMediaAdapter.PLAY_STATE_CHANGED)
+
                 adapter.onPlayingStateChanged()
             } else -> {}
         }
@@ -178,7 +178,7 @@ class SearchFragment: FloatingViewFragment(R.layout.screen_search_floating) {
             }
 
             if(!MediaManager.isLoadedSongs) {
-                // fetch later
+
                 return@execute
             }
 
@@ -209,7 +209,7 @@ class SearchFragment: FloatingViewFragment(R.layout.screen_search_floating) {
 
             result.addAll(songs)
 
-            // Add Sorting Tile
+
             if(AppConfig.isShowSortingTileInLibrarySongTab && songs.isNotEmpty()) {
                 result.add(0, DataItem.SortingTile)
             }

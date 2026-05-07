@@ -13,9 +13,9 @@ import com.ldt.musicr.ui.widget.fragmentnavigationcontroller.NavigationControlle
 import com.ldt.musicr.ui.widget.fragmentnavigationcontroller.NavigationFragment;
 import com.ldt.musicr.ui.widget.fragmentnavigationcontroller.PresentStyle;
 
-/**
- * Controller này tự động loại bỏ giao diện màn hình chính và hiển thị các màn hình (PermissionRequire, NoSongInLibrary) khi cần
- */
+
+
+
 public class IntroController {
     private static final String TAG = "IntroController";
 
@@ -42,11 +42,11 @@ public class IntroController {
         Log.d(TAG, "presentFragment");
         if (isNavigationControllerInit()) {
             Log.d(TAG, "presentFragment: INIT");
-//            Random r = new Random();
-//            mNavigationController.setPresentStyle(r.nextInt(39)+1); //exclude NONE present style
+
+
             mNavigationController.setPresentStyle(fragment.getPresentTransition());
 
-            //setTheme(fragment.isWhiteTheme());
+
             mNavigationController.presentFragment(fragment, true);
 
         }
@@ -60,6 +60,6 @@ public class IntroController {
         mNavigationController.setDuration(250);
         mNavigationController.setInterpolator(new AccelerateDecelerateInterpolator());
         mNavigationController.presentFragment(new PermissionRequiredFragment());
-        // mNavigationController.presentFragment(new MainFragment());
+
     }
 }

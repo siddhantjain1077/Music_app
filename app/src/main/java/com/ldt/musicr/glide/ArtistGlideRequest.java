@@ -79,7 +79,7 @@ public class ArtistGlideRequest {
 
                     .transition(GenericTransitionOptions.with(DEFAULT_ANIMATION))
                     .priority(Priority.LOW)
-                    //.override(Target.SIZE_ORIGINAL, Target.SIZE_ORIGINAL)
+
                     .signature(createSignature(artist,mLoadOriginalImage, mImageNumber));
         }
     }
@@ -92,7 +92,7 @@ public class ArtistGlideRequest {
         }
 
         public RequestBuilder<Bitmap> build() {
-            //noinspection unchecked
+
             return createBaseRequest(builder.requestManager, builder.artist, builder.noCustomImage, builder.forceDownload, builder.mLoadOriginalImage, builder.mImageNumber)
                     .diskCacheStrategy(DEFAULT_DISK_CACHE_STRATEGY)
                     .priority(Priority.LOW)
@@ -100,7 +100,7 @@ public class ArtistGlideRequest {
                     .signature(createSignature(builder.artist,builder.mLoadOriginalImage, builder.mImageNumber));
         }
         public RequestBuilder<Drawable> buildRequestDrawable() {
-            //noinspection unchecked
+
             return createBaseRequestForDrawable(builder.requestManager, builder.artist, builder.noCustomImage, builder.forceDownload, builder.mLoadOriginalImage, builder.mImageNumber)
                     .diskCacheStrategy(DEFAULT_DISK_CACHE_STRATEGY)
                     .priority(Priority.LOW)
@@ -120,9 +120,9 @@ public class ArtistGlideRequest {
         }
 
         public RequestBuilder<Bitmap> build() {
-            //noinspection unchecked
+
             return createBaseRequest(builder.requestManager, builder.artist, builder.noCustomImage, builder.forceDownload, builder.mLoadOriginalImage, builder.mImageNumber)
-                    //.transcode(new BitmapPaletteTranscoder(context), BitmapPaletteWrapper.class)
+
                     .diskCacheStrategy(DEFAULT_DISK_CACHE_STRATEGY)
 
                     .transition(GenericTransitionOptions.with(DEFAULT_ANIMATION))
@@ -132,7 +132,7 @@ public class ArtistGlideRequest {
         }
 
         public RequestBuilder<Drawable> buildRequestDrawable() {
-            //noinspection unchecked
+
             return createBaseRequestForDrawable(builder.requestManager, builder.artist, builder.noCustomImage, builder.forceDownload, builder.mLoadOriginalImage, builder.mImageNumber)
                     .diskCacheStrategy(DEFAULT_DISK_CACHE_STRATEGY)
                     .priority(Priority.LOW)

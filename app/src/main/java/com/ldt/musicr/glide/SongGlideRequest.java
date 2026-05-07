@@ -57,11 +57,11 @@ public class SongGlideRequest {
         }
 
         public RequestBuilder<Bitmap> build() {
-            //noinspection unchecked
+
             return createBaseRequest(requestManager, song, ignoreMediaStore)
                     .diskCacheStrategy(DEFAULT_DISK_CACHE_STRATEGY)
                     .error(DEFAULT_ERROR_IMAGE)
-                    //.transition(GenericTransitionOptions.with(DEFAULT_ANIMATION))
+
                     .signature(createSignature(song));
         }
     }
@@ -92,7 +92,7 @@ public class SongGlideRequest {
 
         public RequestBuilder<Bitmap> build() {
             return createBaseRequest(builder.requestManager, builder.song, builder.ignoreMediaStore)
-              //     .transcode(new BitmapPaletteTranscoder(context), BitmapPaletteWrapper.class)
+
                     .diskCacheStrategy(DEFAULT_DISK_CACHE_STRATEGY)
                     .error(DEFAULT_ERROR_IMAGE)
                     .transition(GenericTransitionOptions.with(DEFAULT_ANIMATION))

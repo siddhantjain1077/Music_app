@@ -29,7 +29,7 @@ public abstract class PickerAdapter<T> extends Adapter implements BubblePickerLi
 
     protected Context mContext;
     private float oneDp = App.getInstance().getResources().getDimension(R.dimen.oneDP);
-    private float unitSize = 45f; // 45dp for minimum size
+    private float unitSize = 45f;
 
     private final static String ROBOTO_BOLD = "roboto_bold.ttf";
     private final static String ROBOTO_MEDIUM = "roboto_medium.ttf";

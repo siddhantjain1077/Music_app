@@ -7,11 +7,11 @@ import android.view.View;
 import com.ldt.musicr.model.Media;
 import com.ldt.musicr.util.Tool;
 
-/**
- * Implements these features:
- * <br> Menu button click
- * <br> Long press
- */
+
+
+
+
+
 public abstract class AbsMediaAdapter<VH extends AbsBindAbleHolder, I extends Media> extends AbsDataAdapter<VH, I> {
     private static final String TAG = "AbsMediaAdapter";
 
@@ -57,9 +57,9 @@ public abstract class AbsMediaAdapter<VH extends AbsBindAbleHolder, I extends Me
     public void notifyOnMediaStateChanged(final String whichChanged) {
     }
 
- /*   public final void notifyOnMediaStateChanged() {
-        notifyOnMediaStateChanged(PLAY_STATE_CHANGED);
-    }*/
+
+
+
 
     boolean isMediaPlayItemAvailable() {
         return -1 < mMediaPlayDataItem && mMediaPlayDataItem < getData().size();

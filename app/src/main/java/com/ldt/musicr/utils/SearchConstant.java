@@ -13,8 +13,8 @@ public class SearchConstant {
     public static final int SEARCH_FLAG_PREPROCESS_TYPE_KEY = 1 << 12;
     public static final int SEARCH_FLAG_PREPROCESS_TYPE_KEY_NBS = 1 << 13;
     public static final int SEARCH_FLAG_PREPROCESS_TYPE_SEARCH = 1 << 14;
-    public static final int SEARCH_FLAG_PREPROCESS_SPLIT_WORD_EXTEND = 1 << 20; // flag used for pre-processing method only
-    public static final int SEARCH_FLAG_PREPROCESS_SPLIT_WORD_ENHANCED = 1 << 21; // flag used for pre-processing method only
+    public static final int SEARCH_FLAG_PREPROCESS_SPLIT_WORD_EXTEND = 1 << 20;
+    public static final int SEARCH_FLAG_PREPROCESS_SPLIT_WORD_ENHANCED = 1 << 21;
     public static final int SEARCH_FLAG_PREPROCESS_NO_ARRAY_WORD_OFFSETS = 1 << 24;
 
 

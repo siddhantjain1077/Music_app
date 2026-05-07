@@ -46,14 +46,14 @@ public class OptionBottomSheet extends BottomSheetDialogFragment implements View
         return R.style.BottomSheetDialogTheme;
     }
 
-   /* public static OptionBottomSheet newInstance(int[] optionIDs) {
 
-        Bundle args = new Bundle();
-        args.putIntArray();
-        OptionBottomSheet fragment = new OptionBottomSheet();
-        fragment.setArguments(args);
-        return fragment;
-    }*/
+
+
+
+
+
+
+
 
    private Object mObject;
 
@@ -107,9 +107,9 @@ public class OptionBottomSheet extends BottomSheetDialogFragment implements View
             TextView view  = new TextView(context);
             view.setPadding((int)(12*dp),0,(int)(12*dp),0);
 
-           /* if(options[i]==R.string.go_to_artist &&mObject instanceof Song && !((Song)mObject).artistName.isEmpty()) {
-                view.setText(getString(R.string.see_more_about)+" "+ ((Song)mObject).artistName);
-            } else*/
+
+
+
             view.setText(options[i]);
 
             view.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
@@ -138,29 +138,29 @@ public class OptionBottomSheet extends BottomSheetDialogFragment implements View
                              @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
 
-     /*   View view = inflater.inflate(R.layout.menu_bottom_sheet_layout, container,
-                false);
 
-        // get the views and attach the listener
-        int[] textViewID = {
-                R.id.popup_song_play,
-                R.id.popup_song_play,
-                R.id.popup_song_play_next,
-                R.id.popup_song_play_next,
-                R.id.popup_song_add_to_queue,
-                R.id.popup_song_add_to_playlist,
-                R.id.popup_song_go_to_album,
-                R.id.popup_song_go_to_artist,
-                R.id.popup_song_share,
-                R.id.popup_song_remove_playlist,
-                R.id.popup_song_delete};
-        TextView textView;
-        for (int item: textViewID) {
-            textView = view.findViewById(item);
-            addToBeRipple(R.drawable.ripple_effect,textView);
-            textView.setOnClickListener(this);
-        }
-        return view;*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         return initLayout(getContext(),mOptionStringID);
     }
 
@@ -188,7 +188,7 @@ public class OptionBottomSheet extends BottomSheetDialogFragment implements View
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
                 view.setBackground( (RippleDrawable) res.getDrawable(drawable));
             } else {
-                //TODO: setBackground below Android L
+
             }
             view.setClickable(true);
         }
@@ -203,7 +203,7 @@ public class OptionBottomSheet extends BottomSheetDialogFragment implements View
             }
         }
         else {
-            //TODO: setBackground below Android L
+
         }
     }
 

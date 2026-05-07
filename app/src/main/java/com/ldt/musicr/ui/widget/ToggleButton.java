@@ -16,9 +16,9 @@ import com.ldt.musicr.coordinate.MCoordinate.MPoint;
 
 import com.ldt.musicr.util.Tool;
 
-/**
- * Created by trung on 12/2/2017.
- */
+
+
+
 
 public class ToggleButton extends View {
     public static final String TAG = "ToggleButton";
@@ -72,13 +72,13 @@ public class ToggleButton extends View {
         }
         oneDp = Tool.getOneDps(getContext());
         canhA = oneDp*20;
-        gocLech = -30*Math.PI/180; // -45 -> 45
+        gocLech = -30*Math.PI/180;
         phuGocLech = Math.PI/2  - Math.abs(gocLech);
         doRongNet = oneDp*4;
 
         solidPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         solidPaint.setStyle(Paint.Style.FILL);
-        
+
         solidPaint.setColor(color);
         measuredSize = new int[2];
         realSize = new int[2];

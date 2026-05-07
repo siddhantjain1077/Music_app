@@ -44,19 +44,19 @@ public class LibraryPagerAdapter extends FragmentPagerAdapter {
         initData();
     }
 
-    // Returns total number of pages
+
     @Override
     public int getCount() {
         return mData.size();
     }
 
-    // Returns the fragment to display for that page
+
     @Override
     public Fragment getItem(int position) {
         return mData.get(position);
     }
 
-    // Returns the page mTitle for the top indicator
+
     @Override
     public CharSequence getPageTitle(int position) {
         switch (position) {

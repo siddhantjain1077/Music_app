@@ -9,9 +9,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/**
- * @author Karim Abou Zeid (kabouzeid)
- */
+
+
+
 public class LastFMUtil {
     public enum ImageSize {
         SMALL, MEDIUM, LARGE, EXTRALARGE, MEGA, UNKNOWN
@@ -28,7 +28,7 @@ public class LastFMUtil {
                 try {
                     size = ImageSize.valueOf(attribute.toUpperCase(Locale.ENGLISH));
                 } catch (final IllegalArgumentException e) {
-                    // if they suddenly again introduce a new image size
+
                 }
             }
             if (size != null) {
@@ -49,7 +49,7 @@ public class LastFMUtil {
                 try {
                     size = ImageSize.valueOf(attribute.toUpperCase(Locale.ENGLISH));
                 } catch (final IllegalArgumentException e) {
-                    // if they suddenly again introduce a new image size
+
                 }
             }
             if (size != null) {

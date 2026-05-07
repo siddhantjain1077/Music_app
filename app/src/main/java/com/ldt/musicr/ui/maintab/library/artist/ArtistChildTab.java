@@ -112,7 +112,7 @@ public class ArtistChildTab extends MusicServiceFragment implements ArtistAdapte
     @Override
     public void onArtistItemClick(Artist artist) {
         NavigationFragment sf = ViewArtistFragment.newInstance(artist);
-        /*      SupportFragment sf = ArtistTrialPager.newInstance(artist);*/
+
         Fragment parentFragment = getParentFragment();
         if (parentFragment instanceof NavigationFragment)
             ((NavigationFragment) parentFragment).getNavigationController().presentFragment(sf);
@@ -183,14 +183,14 @@ public class ArtistChildTab extends MusicServiceFragment implements ArtistAdapte
                 result.mArtist = ArtistLoader.getAllArtists(App.getInstance());
             else return null;
 
-        /*    if(result.mArtist!=null) {
-                result.mGenres = new ArrayList[result.mArtist.size()];
-                List<Artist> mArtist = result.mArtist;
-                for (int i = 0, mArtistSize = mArtist.size(); i < mArtistSize; i++) {
-                    Artist artist = mArtist.get(i);
-                    result.mGenres[i] = GenreLoader.getGenreForArtist(context, artist.id);
-                }
-            }*/
+
+
+
+
+
+
+
+
             return result;
         }
 
@@ -210,7 +210,7 @@ public class ArtistChildTab extends MusicServiceFragment implements ArtistAdapte
                 if (fragment.mSwipeRefreshLayout != null)
                     fragment.mSwipeRefreshLayout.setRefreshing(false);
                 if (!asyncResult.mArtist.isEmpty())
-                    //       fragment.mAdapter.setData(asyncResult.mArtist, asyncResult.mGenres);
+
                     fragment.mAdapter.setData(asyncResult.mArtist);
                 fragment.mLoadArtist = null;
             }

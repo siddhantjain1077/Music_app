@@ -37,19 +37,19 @@ import androidx.core.app.NotificationCompat;
 
 import static android.Manifest.permission.CALL_PHONE;
 
-/**
- * <pre>
- *     author: blankj
- *     blog  : http://blankj.com
- *     time  : 2020/03/19
- *     desc  :
- * </pre>
- */
+
+
+
+
+
+
+
+
 class UtilsBridge {
 
-    ///////////////////////////////////////////////////////////////////////////
-    // BarUtils
-    ///////////////////////////////////////////////////////////////////////////
+
+
+
     static int getStatusBarHeight() {
         return BarUtils.getStatusBarHeight();
     }

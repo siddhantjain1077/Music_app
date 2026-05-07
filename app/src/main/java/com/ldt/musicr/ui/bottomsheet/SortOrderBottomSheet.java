@@ -130,7 +130,7 @@ public class SortOrderBottomSheet extends BottomSheetDialogFragment {
         });
 
         setTheme();
-        // onViewCreated
+
         if(mListener!=null)  {
          updateSort(mListener.getSavedOrder());
         }
@@ -157,7 +157,7 @@ public class SortOrderBottomSheet extends BottomSheetDialogFragment {
 
     public boolean updateSort(int newSort) {
         if(newSort %3 != mSortOrder % 3) {
-            // other sort
+
             mSortTextViews[mSortOrder%3].setBackgroundResource(R.drawable.ripple_16dp_transparent);
             mSortTextViews[newSort%3].setBackgroundResource(R.drawable.ripple_16dp_translucent);
 

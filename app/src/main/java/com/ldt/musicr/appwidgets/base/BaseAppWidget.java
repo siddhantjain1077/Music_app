@@ -26,9 +26,9 @@ import com.ldt.musicr.util.MusicUtil;
 public abstract class BaseAppWidget extends AppWidgetProvider {
     public static final String NAME = "app_widget";
 
-    /**
-     * {@inheritDoc}
-     */
+
+
+
     @Override
     public void onUpdate(final Context context, final AppWidgetManager appWidgetManager,
                          final int[] appWidgetIds) {
@@ -40,10 +40,10 @@ public abstract class BaseAppWidget extends AppWidgetProvider {
         context.sendBroadcast(updateIntent);
     }
 
-    /**
-     * Handle a change notification coming over from
-     * {@link MusicService}
-     */
+
+
+
+
     public void notifyChange(final MusicService service, final String what) {
         if (hasInstances(service)) {
             if (MusicService.META_CHANGED.equals(what) || MusicService.PLAY_STATE_CHANGED.equals(what)) {
@@ -61,10 +61,10 @@ public abstract class BaseAppWidget extends AppWidgetProvider {
         }
     }
 
-    /**
-     * Check against {@link AppWidgetManager} if there are any instances of this
-     * widget.
-     */
+
+
+
+
     protected boolean hasInstances(final Context context) {
         final AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(context);
         final int[] mAppWidgetIds = appWidgetManager.getAppWidgetIds(new ComponentName(context,

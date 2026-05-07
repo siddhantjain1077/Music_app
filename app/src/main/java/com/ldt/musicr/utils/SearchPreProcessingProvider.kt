@@ -2,9 +2,9 @@ package com.ldt.musicr.utils
 
 import java.util.concurrent.ConcurrentHashMap
 
-/**
- * Create and cache pre-process key/search string used in search logic
- */
+
+
+
 object SearchPreProcessingProvider {
     private val maps = ConcurrentHashMap<Int, ConcurrentHashMap<String, PreProcessingOutput>>()
 
@@ -20,21 +20,21 @@ object SearchPreProcessingProvider {
         return when {
             flags.hasFlags(SearchConstant.SEARCH_FLAG_PREPROCESS_TYPE_KEY) -> SearchPreProcessingUtils.preprocessTypeKey(input, flags)
             flags.hasFlags(SearchConstant.SEARCH_FLAG_PREPROCESS_TYPE_KEY_NBS) -> SearchPreProcessingUtils.preprocessTypeKeyUsername(input, flags)
-            else /*SearchConstant.hasFlags(flags, SearchConstant.SEARCH_FLAG_PREPROCESS_TYPE_SEARCH)*/ -> SearchPreProcessingUtils.preprocessTypeSearch(input, flags)
+            else  -> SearchPreProcessingUtils.preprocessTypeSearch(input, flags)
         }
     }
 
-    /**
-     * Clear all saved value
-     */
+
+
+
     @JvmStatic
     fun clear() {
         maps.clear()
     }
 
-    /**
-     * Clear all saved values by its flags.
-     */
+
+
+
     @JvmStatic
     fun clearFlags(flags: Int) {
         maps.remove(flags)

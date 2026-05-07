@@ -25,10 +25,10 @@ import com.ldt.musicr.util.PlaylistsUtil;
 import java.util.ArrayList;
 import java.util.Collections;
 
-/**
- * @author Karim Abou Zeid (kabouzeid)
- * modified by Le Dinh Trung (dtrung98)
- */
+
+
+
+
 
 public class MenuHelper {
     @StringRes

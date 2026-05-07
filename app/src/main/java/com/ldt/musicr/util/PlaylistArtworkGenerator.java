@@ -24,7 +24,7 @@ import java.util.Set;
 public class PlaylistArtworkGenerator {
     public static Bitmap getBitmap(Context context, List<Song> songPlaylist, boolean round, boolean blur) {
         if (songPlaylist == null) return null;
-        // lấy toàn bộ album id, loại bỏ trùng nhau
+
         final List<Song> uniqueAlbumSongList = new ArrayList<>();
         final Set<Integer> uniqueAlbumSet = new HashSet<>();
 
@@ -35,7 +35,7 @@ public class PlaylistArtworkGenerator {
             }
         }
 
-        // lấy toàn bộ art tồn tại
+
         ArrayList<Bitmap> art = new ArrayList<>();
         for (Song song : uniqueAlbumSongList) {
             Bitmap bitmap = getArtworkBitmap(context, song);
@@ -49,17 +49,17 @@ public class PlaylistArtworkGenerator {
 
         Bitmap ret;
         switch (art.size()) {
-            // lấy hình mặc định
+
             case 0:
                 ret = getDefaultBitmap(context, round).copy(Bitmap.Config.ARGB_8888, false);
                 break;
-            // dùng hình duy nhất
+
             case 1:
                 if (round)
                     ret = BitmapEditor.getRoundedCornerBitmap(art.get(0), art.get(0).getWidth() / 40);
                 else ret = art.get(0);
                 break;
-            // từ 2 trở lên ta cần vẽ canvas
+
             default:
                 ret = getBitmapCollection(art, round);
         }
@@ -71,7 +71,7 @@ public class PlaylistArtworkGenerator {
     }
 
     private static Bitmap getBitmapCollection(ArrayList<Bitmap> art, boolean round) {
-        // lấy kích thước là kích thước của bitmap lớn nhất
+
         int maxSize = art.get(0).getWidth();
         int maxSizeDivideTwo = maxSize / 2;
         for (Bitmap b : art) if (maxSize < b.getWidth()) maxSize = b.getWidth();
@@ -103,13 +103,13 @@ public class PlaylistArtworkGenerator {
                 canvas.drawLine(maxSizeDivideTwo, 0, maxSizeDivideTwo, maxSize, paint);
                 canvas.drawLine(0, maxSizeDivideTwo, maxSize, maxSizeDivideTwo, paint);
                 break;
-            // default: canvas.drawBitmap(art.get(0),null,new Rect(0,0,max_width,max_width),null);
+
             default:
 
-                // độ rộng của des bitmap
+
                 float w = (float) (Math.sqrt(2) / 2 * maxSize);
                 float b = (float) (maxSize / Math.sqrt(5));
-                // khoảng cách định nghĩa, dùng để tính vị trí tâm của 4 bức hình xung quanh
+
                 float d = (float) (maxSize * (0.5f - 1 / Math.sqrt(10)));
                 float deg = 45;
 
@@ -119,7 +119,7 @@ public class PlaylistArtworkGenerator {
                         case 0:
                             canvas.translate(maxSizeDivideTwo, maxSizeDivideTwo);
                             canvas.rotate(deg);
-                            // b = (float) (max_width*Math.sqrt(2/5f));
+
                             canvas.drawBitmap(art.get(0), null, new RectF(-b / 2, -b / 2, b / 2, b / 2), null);
                             break;
                         case 1:

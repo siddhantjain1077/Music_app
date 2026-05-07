@@ -29,14 +29,14 @@ import com.ldt.musicr.util.Tool;
 
 import java.util.ArrayList;
 
-/**
- * Lớp điều khiển cách hành xử của một giao diện gồm các layer ui chồng lên nhau
- * <br>Khi một layer trên cùng bật lên thì các layer khác bị lùi ra sau và thu nhỏ dần
- * <br>+. Layer ở càng sau thì càng nhô lên một khoảng cách so với layer trước
- * <br>+. Layer dưới cùng thì toàn màn hình (chiếm cả phần trạng thái) khi pc = 1. Mặt khác, nó thậm chí cho phép kéo xuống giảm pc tới 0
- * <br>+. Các layer còn lại khi pc = 1 sẽ bo góc và cách thanh trạng thái một khoảng cách
- * <br>+. Hiệu ứng kéo lên và kéo xuống, bo góc do LayerController điều khiển, tuy nhiên mỗi layer có thể custom thông số để hiệu ứng xảy ra khác nhau
- */
+
+
+
+
+
+
+
+
 public class CardLayerController {
     private static final String TAG = "LayerController";
     public static int SINGLE_TAP_CONFIRM = 1;
@@ -48,24 +48,24 @@ public class CardLayerController {
 
     public void onConfigurationChanged(Configuration newConfig) {
         if (activity != null) {
-//            Log.d(TAG, "onConfigurationChanged " + newConfig.screenHeightDp * activity.getResources().getDimension(R.dimen.oneDP));
-//            oneDp = activity.getResources().getDimension(R.dimen.oneDP);
-//            ScreenSize[0] = (int) (oneDp*newConfig.screenWidthDp);
-//            ScreenSize[1] = (int) (oneDp*newConfig.screenHeightDp);
-//            status_height = Tool.getStatusHeight(activity.getResources());
+
+
+
+
+
             Log.d(TAG, "onConfigurationChanged: " + screenSize[0] + ", " + screenSize[1]);
-            //  animateLayerChanged();
+
         }
     }
 
     public interface CardLayer {
 
-        /**
-         * Phương thức được gọi khi có sự thay đổi thuộc tính của layer (position, state ..)
-         * <br>Dùng phương thức này để cập nhật ui cho layer
-         * <br>Note: Không cài đặt sự kiện chạm cho rootView
-         * <br> Thay vào đó sự kiện chạm sẽ được truyền tới hàm onTouchParentView
-         */
+
+
+
+
+
+
         default void onLayerUpdate(ArrayList<CardLayerAttribute> attrs, ArrayList<Integer> actives, int me) {
         }
 
@@ -79,30 +79,30 @@ public class CardLayerController {
         default void onAddedToLayerController(CardLayerAttribute attr) {
         }
 
-        /**
-         * Cài đặt khoảng cách giữa đỉnh layer và viền trên
-         * khi layer đạt vị trí max
-         *
-         * @return true : full screen, false : below the status bar and below the back_layer_margin_top
-         */
+
+
+
+
+
+
         boolean isFullscreenLayer();
 
         default boolean onBackPressed() {
             return false;
         }
 
-        /**
-         * The minimum value of a card layer
-         *
-         * @return Giá trị pixel của Margin dưới
-         */
+
+
+
+
+
         int getLayerMinHeight(Context context, int maxHeight);
 
-        /**
-         * Tag nhằm phân biệt giữa các layer
-         *
-         * @return String tag
-         */
+
+
+
+
+
         String getCardLayerTag();
 
         default boolean onGestureDetected(int gesture) {
@@ -124,7 +124,7 @@ public class CardLayerController {
     public float bottom_navigation_height;
 
 
-    // Distance to travel before a drag may begin
+
     private int mTouchSlop;
     private float mMaxVelocity;
     private float mMinVelocity;
@@ -167,7 +167,7 @@ public class CardLayerController {
         this.bottom_navigation_height = activity.getResources().getDimension(R.dimen.bottom_navigation_height);
 
         mTouchListener = (view, motionEvent) -> {
-            //Log.d(TAG,"onTouchEvent");
+
             for (int i = 0; i < mCardLayers.size(); i++)
                 if (mCardLayerAttrs.get(i).parent == view)
                     return onTouchEvent(i, view, motionEvent);
@@ -194,7 +194,7 @@ public class CardLayerController {
         assign(0);
         mLayerContainer = layerContainer;
 
-        //ButterKnife.bind(this,layerContainer);
+
         bindView(layerContainer);
         assign("bind");
         mCardLayers.clear();
@@ -207,9 +207,9 @@ public class CardLayerController {
         mLayerContainer.setVisibility(View.VISIBLE);
         float value = activity.getResources().getDimension(R.dimen.bottom_navigation_height);
 
-       /* mBottomNavigationParent.setTranslationY(value);
-        mBottomNavigationParent.animate().translationYBy(-value);
-        */
+
+
+
         for (int i = 0; i < mCardLayerAttrs.size(); i++) {
             mCardLayerAttrs.get(i).expandImmediately();
         }
@@ -234,21 +234,21 @@ public class CardLayerController {
     }
 
 
-    /**
-     * Phương thức trả về giá trị phần trăm scale khi scale view đó để đạt được hiệu quả
-     * tương ứng như khi đặt margin phải-trái là marginInPx
-     *
-     * @param marginInPx
-     * @return
-     */
+
+
+
+
+
+
+
     private float convertPixelToScaleX(float marginInPx) {
         return 1 - marginInPx * 2 / screenSize[0];
     }
 
-    /**
-     * Cập nhật lại margin lúc pc = 1 của mỗi layer
-     * Được gọi bất cứ khi nào một pc của một layer bất kỳ được thay đổi (sự kiện chạm)
-     */
+
+
+
+
     int mFocusedCardLayerPosition = -1;
     int active_number = 0;
 
@@ -267,16 +267,16 @@ public class CardLayerController {
 
     private void animateLayerChanged() {
 
-        // Các layer sẽ được update
-        // là các layer không bị minimize
+
+
         ArrayList<Integer> actives = new ArrayList<>();
         for (int i = 0; i < mCardLayerAttrs.size(); i++) {
-            // Reset
+
             mCardLayerAttrs.get(i).mScaleXY = 1;
             mCardLayerAttrs.get(i).mScaleDeltaTranslate = 0;
-            // Only Active Layer
+
             if (mCardLayerAttrs.get(i).getRuntimePercent() != 0 || mCardLayerAttrs.get(i).mCurrentTranslate == mCardLayerAttrs.get(i).getMaxPosition()) {
-                //Log.d(TAG, "animateLayerChanged: runtime : "+mBaseAttrs.get(i).getRuntimePercent());
+
                 actives.add(i);
             } else {
                 mCardLayerAttrs.get(i).parent.setScaleX(mCardLayerAttrs.get(i).mScaleXY);
@@ -284,33 +284,33 @@ public class CardLayerController {
                 mCardLayerAttrs.get(i).updateTranslateY();
             }
         }
-        // Size
+
         int activeSize = actives.size();
-        //Log.d(TAG, "animateLayerChanged: size = "+activeSize);
-//        if(activeSize==1) {
-//            mBaseAttrs.get(actives.get(0)).parent.setScaleX(mBaseAttrs.get(actives.get(0)).mScaleXY);
-//            mBaseAttrs.get(actives.get(0)).parent.setScaleY(mBaseAttrs.get(actives.get(0)).mScaleXY);
-//            mBaseAttrs.get(actives.get(0)).updateTranslateY();
-//        }
 
-        // Sau đây chỉ thực hiện tính toán với các layer hiện hoạt
 
-        // Giá trị scale mới của mỗi layer theo thứ tự
-        // <br>Các layer ẩn không tính
 
-        /*
-         *  mScaleXY là giá trị tương ứng khi scale view để đạt hiệu quả
-         *  tương tự khi cài đặt viền trái để view nằm cách viền trái phải một khoảng cách mong muốn
-         */
+
+
+
+
+
+
+
+
+
+
+
+
+
         float[] scaleXY = new float[activeSize];
 
-        /*
-         *  mScaleDeltaTranslate là giá trị cần phải translate view theo trục y (sau khi view đã scale)
-         *  để đỉnh của view cách màn hình một khoảng cách mong muốn
-         */
+
+
+
+
         float[] deltaTranslateY = new float[activeSize];
 
-        // Save the percent of the top focus layer (pos 0 )
+
         float pcOfFocusLayer_End = 1;
 
         if (activeSize != 0) {
@@ -321,22 +321,22 @@ public class CardLayerController {
 
         for (int item = 1; item < activeSize; item++) {
 
-            // layer trên cùng mặc nhiên scale = 1 nên không cần phải tính
-            // nên bỏ qua item 0
-            // bắt đầu vòng lặp từ item 1
+
+
+
             int position = actives.get(item);
 
             scaleXY[item] = convertPixelToScaleX((item - 1) * maxMarginTop * (1 - pcOfFocusLayer_End)
                     + pcOfFocusLayer_End * item * maxMarginTop);
 
-            // khi scale một giá trị là scaleXY[item] thì layer sẽ nhỏ đi
-            // và khi đó đó nó làm tăng viên trên thêm một giá trị trong pixel là:
+
+
             float scale_marginY = screenSize[1] * (1 - scaleXY[item]) / 2.0f;
 
             float need_marginY = 0;
-            //item này cần cộng thêm giá trị (khoảng cách max - vị trí "chuẩn")
+
             if (item == 1) {
-                // Layer này khác với các layer khác, nó phải đi từ vị trí getMaxPositionType() -> margin của tương ứng của nó
+
                 need_marginY = pcOfFocusLayer_End * (mCardLayerAttrs.get(position).getMaxPosition() - (screenSize[1] - statusBarHeight - 2 * oneDp - maxMarginTop));
             } else
                 need_marginY = mCardLayerAttrs.get(position).getMaxPosition() - (screenSize[1] - statusBarHeight - 2 * oneDp - maxMarginTop);
@@ -344,31 +344,31 @@ public class CardLayerController {
 
             if (activeSize == 2) {
                 need_marginY -= maxMarginTop * pcOfFocusLayer_End;
-            } else { // activeSize >=3
+            } else {
                 need_marginY -= maxMarginTop * (item - 1f) / (activeSize - 2f) + pcOfFocusLayer_End * (maxMarginTop * item / (activeSize - 1) - maxMarginTop * (item - 1) / (activeSize - 2));
             }
             deltaTranslateY[item] = need_marginY - scale_marginY;
-            //Log.d(TAG, "updateLayerChanged: item "+item +", delatTranslateY = "+deltaTranslateY[item]);
+
         }
 
-        // Update UI
+
         CardLayerAttribute attr;
         for (int item = 1; item < activeSize; item++) {
             attr = mCardLayerAttrs.get(actives.get(item));
 
             attr.mScaleXY = scaleXY[item];
             attr.mScaleDeltaTranslate = deltaTranslateY[item];
-            //Log.d(TAG, "updateLayerChanged: deltaLayer["+item+"] = "+deltaTranslateY[item]);
-            // Scale và translate những layer phía sau
+
+
 
             final TimeInterpolator interpolator = sCardAutoInterpolator;
             final int duration = sCardAutoDuration;
 
             attr.parent.animate().scaleX(attr.mScaleXY).setDuration(duration).setInterpolator(interpolator);
-            //Log.d(TAG, "animateLayerChanged: item "+actives.get(item)+" : scaleX from "+attr.parent.getScaleX()+" to "+attr.mScaleXY);
+
             attr.parent.animate().scaleY(attr.mScaleXY).setDuration(duration).setInterpolator(interpolator);
 
-            //          translationY(getRealTranslateY()).setDuration((long) (350 + 150f/ScreenSize[1]*minPosition)).setInterpolator(Animation.sInterpolator)
+
 
             final int item_copy = item;
             attr.parent.animate().translationY(attr.getRealTranslateY()).setDuration(duration).setInterpolator(interpolator).setUpdateListener(animation -> {
@@ -381,28 +381,28 @@ public class CardLayerController {
     private void updateLayerChanged() {
 
 
-        // Đi từ 0 - n
-        // Chỉ xét những layer có pc !=0, gọi là layer hiện hoạt
-        // Những layer có pc = 0 sẽ bị bỏ qua và không tính vào bộ layer, gọi là layer ẩn
-        // Layer có pc !=1 nghĩa là đang có sự kiện xảy ra
 
-        // Đếm số lượng layer hiện hoạt
-        // và tìm ra on-top-layer
-        // on-top-layer là layer đầu tiên được tìm thấy có pc !=0 ( thường là khác 1)
-        // các layer còn lại mặc định có pc = 1
-        // pc của on-top-layer ảnh hưởng lên các layer khác phía sau nó
+
+
+
+
+
+
+
+
+
         findCurrentFocusLayer();
         if (mFocusedCardLayerPosition < 0) return;
 
         int touchLayer = mGestureListener.item;
-        // Các layer sẽ được update
-        // là các layer không bị minimize
+
+
         ArrayList<Integer> actives = new ArrayList<>();
         for (int i = 0; i < mCardLayerAttrs.size(); i++) {
-            // Reset
+
             mCardLayerAttrs.get(i).mScaleXY = 1;
             mCardLayerAttrs.get(i).mScaleDeltaTranslate = 0;
-            // Only Active Layer
+
             if (mCardLayerAttrs.get(i).getState() != CardLayerAttribute.MINIMIZED || mCardLayerAttrs.get(i).mCurrentTranslate == mCardLayerAttrs.get(i).getMaxPosition())
                 actives.add(i);
             else {
@@ -411,7 +411,7 @@ public class CardLayerController {
                 mCardLayerAttrs.get(i).updateTranslateY();
             }
         }
-        // Size
+
         int activeSize = actives.size();
 
         if (activeSize == 1) {
@@ -420,46 +420,46 @@ public class CardLayerController {
             mCardLayerAttrs.get(actives.get(0)).updateTranslateY();
         }
 
-        // Sau đây chỉ thực hiện tính toán với các layer hiện hoạt
 
-        // Giá trị scale mới của mỗi layer theo thứ tự
-        // <br>Các layer ẩn không tính
 
-        /*
-         *  mScaleXY là giá trị tương ứng khi scale view để đạt hiệu quả
-         *  tương tự khi cài đặt viền trái để view nằm cách viền trái phải một khoảng cách mong muốn
-         */
+
+
+
+
+
+
+
         float[] scaleXY = new float[activeSize];
 
-        /*
-         *  mScaleDeltaTranslate là giá trị cần phải translate view theo trục y (sau khi view đã scale)
-         *  để đỉnh của view cách màn hình một khoảng cách mong muốn
-         */
+
+
+
+
         float[] deltaTranslateY = new float[activeSize];
 
-        // Save the percent of the top focus layer (pos 0 )
+
         float pcOfTopFocusLayer = 1;
         if (activeSize != 0)
             pcOfTopFocusLayer = mCardLayerAttrs.get(actives.get(0)).getRuntimePercent();
 
         for (int item = 1; item < activeSize; item++) {
 
-            // layer trên cùng mặc nhiên scale = 1 nên không cần phải tính
-            // nên bỏ qua item 0
-            // bắt đầu vòng lặp từ item 1
+
+
+
             int position = actives.get(item);
 
             scaleXY[item] = convertPixelToScaleX((item - 1) * maxMarginTop * (1 - pcOfTopFocusLayer)
                     + pcOfTopFocusLayer * item * maxMarginTop);
 
-            // khi scale một giá trị là scaleXY[item] thì layer sẽ nhỏ đi
-            // và khi đó đó nó làm tăng viên trên thêm một giá trị trong pixel là:
+
+
             float scale_marginY = screenSize[1] * (1 - scaleXY[item]) / 2.0f;
 
             float need_marginY = 0;
-            //item này cần cộng thêm giá trị (khoảng cách max - vị trí "chuẩn")
+
             if (item == 1) {
-                // Layer này khác với các layer khác, nó phải đi từ vị trí getMaxPositionType() -> margin của tương ứng của nó
+
                 need_marginY = pcOfTopFocusLayer * (mCardLayerAttrs.get(position).getMaxPosition() - (screenSize[1] - statusBarHeight - 2 * oneDp - maxMarginTop));
             } else
                 need_marginY = mCardLayerAttrs.get(position).getMaxPosition() - (screenSize[1] - statusBarHeight - 2 * oneDp - maxMarginTop);
@@ -467,22 +467,22 @@ public class CardLayerController {
 
             if (activeSize == 2) {
                 need_marginY -= maxMarginTop * pcOfTopFocusLayer;
-            } else { // activeSize >=3
+            } else {
                 need_marginY -= maxMarginTop * (item - 1f) / (activeSize - 2f) + pcOfTopFocusLayer * (maxMarginTop * item / (activeSize - 1) - maxMarginTop * (item - 1) / (activeSize - 2));
             }
             deltaTranslateY[item] = need_marginY - scale_marginY;
-            //Log.d(TAG, "updateLayerChanged: item "+item +", delatTranslateY = "+deltaTranslateY[item]);
+
         }
 
-        // Update UI
+
         CardLayerAttribute attr;
         for (int item = 1; item < activeSize; item++) {
             attr = mCardLayerAttrs.get(actives.get(item));
 
             attr.mScaleXY = scaleXY[item];
             attr.mScaleDeltaTranslate = deltaTranslateY[item];
-            //Log.d(TAG, "updateLayerChanged: deltaLayer["+item+"] = "+deltaTranslateY[item]);
-            // Scale và translate những layer phía sau
+
+
 
             attr.parent.setScaleX(attr.mScaleXY);
             attr.parent.setScaleY(attr.mScaleXY);
@@ -531,10 +531,10 @@ public class CardLayerController {
             down = false;
             if (flingMasked) {
                 flingMasked = false;
-                //Log.d(TAG, "onUp: fling mask, cancelled handle");
+
                 return false;
             }
-            //TODO: when user touch up, what should we do ?
+
             if (onMoveUp()) {
                 if (attr.isBigger1_4())
                     attr.animateToMax();
@@ -586,7 +586,7 @@ public class CardLayerController {
                 if (isLayerAvailable()) {
                     attr.moveTo(attr.mCurrentTranslate - y + prevY);
                 }
-                //TODO: When user move and we know the direction, what should we do ?
+
 
                 prevY = y;
                 return handled;
@@ -634,7 +634,7 @@ public class CardLayerController {
 
         @Override
         public boolean onSingleTapConfirmed(MotionEvent e) {
-            //     Toast.makeText(activity,"single tap confirmed",Toast.LENGTH_SHORT).show();
+
             if (isLayerAvailable()) return layer.onGestureDetected(SINGLE_TAP_CONFIRM);
             return super.onSingleTapConfirmed(e);
         }
@@ -643,7 +643,7 @@ public class CardLayerController {
 
     private boolean onLayerTouchEvent(int i, View view, MotionEvent event) {
 
-        //Log.d(TAG, "event = "+logAction(event));
+
         view.performClick();
         mGestureListener.setMotionLayer(i, mCardLayers.get(i), mCardLayerAttrs.get(i));
         mGestureListener.setAdaptiveView(view);
@@ -668,22 +668,22 @@ public class CardLayerController {
 
     }
 
-    /**
-     * Xử lý sự kiện nhấn nút back
-     */
-    public boolean onBackPressed() {
-        /*
-         * Nếu có bất cứ focusLayer nào ( focusLayer >=0)
-         * Tiến hành gửi lệnh back tới layer đó, nếu không thì nghĩa là nó đang trong bộ đếm delta time
-         * Nếu nó không xử lý lệnh back, thì tiến hành "pop down" nó đi
-         * Nếu nó là layer cuối cùng và bị status =="pop down", CardController không xử lý sự kiện và trả về false
-         */
 
-        /*
-         * Find the current focused CardLayer.
-         *    +. Found, send back pressed event to it. If it doesn't consume the event, let's minimize the layer.
-         *    +. Not found, this means there are zero layer in the card layer controller. We return false to the activity
-         */
+
+
+    public boolean onBackPressed() {
+
+
+
+
+
+
+
+
+
+
+
+
 
         findCurrentFocusLayer();
         if (mFocusedCardLayerPosition != -1) {
@@ -695,7 +695,7 @@ public class CardLayerController {
 
 
             if (mFocusedCardLayerPosition < mCardLayerCount - 1) {
-                /* we try to minimize the focused card layer */
+
                 mCardLayerAttrs.get(mFocusedCardLayerPosition).animateToMin();
                 return true;
             }
@@ -779,7 +779,7 @@ public class CardLayerController {
         public void animateOnInit() {
             parent.setTranslationY(getMaxPosition());
             parent.animate().translationYBy(-getMaxPosition() + getRealTranslateY()).setDuration((long) (350 + 150f / screenSize[1] * minHeight)).setInterpolator(InterpolatorUtil.sInterpolator);
-            //  parent.animate().translationYBy(-getMaxPositionType()+getRealTranslateY()).setDuration(computeSettleDuration(0,(int) Math.abs(-getMaxPositionType() + getRealTranslateY()),0,(int)getMaxPositionType())).setInterpolator(Animation.sInterpolator);
+
             mCurrentTranslate = minHeight;
         }
 
@@ -878,24 +878,24 @@ public class CardLayerController {
         }
 
         private float distanceInfluenceForSnapDuration(float f) {
-            f -= 0.5f; // center the values about 0.
+            f -= 0.5f;
             f *= 0.3f * Math.PI / 2.0f;
             return (float) Math.sin(f);
         }
 
-        private static final int BASE_SETTLE_DURATION = 256; // ms
-        private static final int MAX_SETTLE_DURATION = 600; // ms
+        private static final int BASE_SETTLE_DURATION = 256;
+        private static final int MAX_SETTLE_DURATION = 600;
 
-        /**
-         * Clamp the magnitude of value for absMin and absMax.
-         * If the value is below the minimum, it will be clamped to zero.
-         * If the value is above the maximum, it will be clamped to the maximum.
-         *
-         * @param value  Value to clamp
-         * @param absMin Absolute value of the minimum significant value to return
-         * @param absMax Absolute value of the maximum value to return
-         * @return The clamped value with the same sign as <code>value</code>
-         */
+
+
+
+
+
+
+
+
+
+
         private int clampMag(int value, int absMin, int absMax) {
             final int absValue = Math.abs(value);
             if (absValue < absMin) return 0;
@@ -915,17 +915,17 @@ public class CardLayerController {
 
         public void updateTranslateY() {
             if (parent != null) parent.setTranslationY(getRealTranslateY());
-//            if(parent instanceof DarkenAndRoundedBackgroundContraintLayout) {
-//                RoundColorable roundable = (RoundColorable)parent;
-//                if(minPosition!=getMaxPositionType())
-//                    roundable.setRoundNumber(getPercent(),true);
-//                else {
-//                    float pc = mCurrentTranslate/getMaxPositionType();
-//                    //Log.d(TAG, "updateTranslateY: "+mCurrentTranslate+" of "+getMaxPositionType()+" : "+(1-pc));
-//
-//                    roundable.setRoundNumber(1-pc, true);
-//                }
-//            }
+
+
+
+
+
+
+
+
+
+
+
         }
 
         public String Tag;
@@ -1050,13 +1050,13 @@ public class CardLayerController {
         }
     }
 
-    /**
-     * Cài đặt vị trí ban đầu và kích cỡ cho layer
-     * Thực hiện hiệu ứng đưa layer từ dưới cùng lên tới vị trí minPosition ( pc = 0)
-     * hàm initLayer được thực hiện một lần, lúc nó được chèn vào controller
-     *
-     * @param i
-     */
+
+
+
+
+
+
+
     private void initLayer(int i) {
         CardLayerFragment layer = mCardLayers.get(i);
         CardLayerAttribute attr = mCardLayerAttrs.get(i);
@@ -1071,20 +1071,20 @@ public class CardLayerController {
     }
 
 
-    /**
-     * Thực hiện hiệu ứng loại bỏ layer ra khỏi controller
-     *
-     * @param i
-     */
+
+
+
+
+
     private void removeCardLayerInternal(int i) {
 
     }
 
-    /**
-     * add fragment to the last of stack
-     *
-     * @param cardLayerFragment
-     */
+
+
+
+
+
     public CardLayerAttribute addCardLayerFragment(CardLayerFragment cardLayerFragment) {
         return addCardLayerFragment(cardLayerFragment, mCardLayerCount);
     }

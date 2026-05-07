@@ -22,7 +22,7 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        // Check if user already has an auth token
+
         if (PreferenceUtil.getInstance().getAuthToken() != null) {
             startActivity(new Intent(this, AppActivity.class));
             finish();

@@ -10,9 +10,9 @@ import com.afollestad.materialdialogs.MaterialDialog;
 import com.ldt.musicr.R;
 import com.ldt.musicr.util.PlaylistsUtil;
 
-/**
- * @author Karim Abou Zeid (kabouzeid), Aidan Follestad (afollestad)
- */
+
+
+
 public class RenamePlaylistDialog extends DialogFragment {
 
     private static final String PLAYLIST_ID = "playlist_id";

@@ -13,9 +13,9 @@ import com.ldt.musicr.util.MusicUtil;
 
 import java.util.ArrayList;
 
-/**
- * @author Karim Abou Zeid (kabouzeid), Aidan Follestad (afollestad)
- */
+
+
+
 public class DeleteSongsDialog extends DialogFragment {
 
     @NonNull
@@ -37,7 +37,7 @@ public class DeleteSongsDialog extends DialogFragment {
     @NonNull
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
-        //noinspection unchecked
+
         final ArrayList<Song> songs = getArguments().getParcelableArrayList("songs");
         int title;
         CharSequence content;

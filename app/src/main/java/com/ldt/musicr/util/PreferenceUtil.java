@@ -273,12 +273,12 @@ public final class PreferenceUtil {
         return mPreferences.getString(GENRE_SORT_ORDER, SortOrder.GenreSortOrder.GENRE_A_Z);
     }
 
-    // The last added cutoff time is compared against the Android media store timestamps, which is seconds based.
+
     public long getLastAddedCutoffTimeSecs() {
         return getCutoffTimeMillis(LAST_ADDED_CUTOFF) / 1000;
     }
 
-    // The recently played cutoff time is compared against the internal (private) database timestamps, which is milliseconds based.
+
     public long getRecentlyPlayedCutoffTimeMillis() {
         return getCutoffTimeMillis(RECENTLY_PLAYED_CUTOFF);
     }
@@ -396,7 +396,7 @@ public final class PreferenceUtil {
 
     @SuppressLint("CommitPrefEdits")
     public void setIntroShown() {
-        // don't use apply here
+
         mPreferences.edit().putBoolean(INTRO_SHOWN, true).commit();
     }
 
@@ -412,11 +412,11 @@ public final class PreferenceUtil {
         return mPreferences.getString(AUTO_DOWNLOAD_IMAGES_POLICY, "only_wifi");
     }
 
- /*
-        public final File getStartDirectory() {
-        return new File(mPreferences.getString(START_DIRECTORY, FoldersFragment.getDefaultStartDirectory().getPath()));
-    }
-*/
+
+
+
+
+
     public void setStartDirectory(File file) {
         final SharedPreferences.Editor editor = mPreferences.edit();
         editor.putString(START_DIRECTORY, FileUtil.safeGetCanonicalPath(file));

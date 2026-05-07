@@ -26,7 +26,7 @@ public class SongPickerAdapter extends PickerAdapter<Song> {
         Song song = mData.get(i);
         item.setTitle(song.title);
         item.setRadiusUnit(PickerItem.SIZE_RANDOM);
-        // Glide
+
         Glide.with(mContext).load(MusicUtil.getMediaStoreAlbumCoverUri(song.albumId)).into(new SimpleTarget<Drawable>() {
             @Override
             public void onResourceReady(@NonNull Drawable resource, @Nullable Transition<? super Drawable> transition) {

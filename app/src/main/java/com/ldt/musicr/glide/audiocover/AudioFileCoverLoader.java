@@ -11,9 +11,9 @@ import com.bumptech.glide.signature.ObjectKey;
 
 import java.io.InputStream;
 
-/**
- * @author Karim Abou Zeid (kabouzeid)
- */
+
+
+
 
 public class AudioFileCoverLoader implements ModelLoader<AudioFileCover, InputStream> {
 
@@ -41,4 +41,3 @@ public class AudioFileCoverLoader implements ModelLoader<AudioFileCover, InputSt
         }
     }
 }
-

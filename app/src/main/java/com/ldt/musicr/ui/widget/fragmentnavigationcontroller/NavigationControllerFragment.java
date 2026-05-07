@@ -15,9 +15,9 @@ import android.view.animation.LinearInterpolator;
 
 import java.util.Stack;
 
-/**
- * Created by burt on 2016. 5. 24..
- */
+
+
+
 public class NavigationControllerFragment extends NavigationFragment {
 
     private FragmentManager fragmentManager = null;
@@ -38,7 +38,7 @@ public class NavigationControllerFragment extends NavigationFragment {
         this.fragmentManager = fragmentManager;
 
         synchronized (sync) {
-            // 자기 자신을 넣는다.
+
             fragmentManager
                     .beginTransaction()
                     .replace(containerViewId, this, "navigation-controller")
@@ -61,18 +61,18 @@ public class NavigationControllerFragment extends NavigationFragment {
     }
 
 
-    /**
-     * set the present style
-     * @param style
-     */
+
+
+
+
     public void setPresentStyle(int style) {
         presentStyle = PresentStyle.get(style);
     }
 
-    /**
-     * for setting of user defined PrensetStyle
-     * @param style
-     */
+
+
+
+
     public void setPresentStyle(PresentStyle style) {
         presentStyle = style;
     }
@@ -136,7 +136,7 @@ public class NavigationControllerFragment extends NavigationFragment {
                 fragment.setNavigationController(this);
                 fragment.setAnimatable(withAnimation);
                 fragment.setPresentStyle(presentStyle);
-                // hide last fragment and add new fragment
+
                 NavigationFragment hideFragment = fragmentStack.peek();
                 hideFragment.onHideFragment();
                 fragmentManager
@@ -167,10 +167,10 @@ public class NavigationControllerFragment extends NavigationFragment {
 
         if(fragmentManager == null) return false;
 
-        // fragmentStack only has root fragment
+
         if(fragmentStack.size() == 1) {
 
-            // remove root
+
             NavigationFragment fragmentToRemove= fragmentStack.pop();
             fragmentToRemove.setNavigationController(this);
             fragmentToRemove.setAnimatable(withAnimation);
@@ -207,10 +207,10 @@ public class NavigationControllerFragment extends NavigationFragment {
 
         if(fragmentManager == null) return false;
 
-        // fragmentStack only has root fragment
+
         if(fragmentStack.size() == 1) {
 
-            // show the root fragment
+
             NavigationFragment fragmentToShow = fragmentStack.peek();
             fragmentToShow.setNavigationController(this);
             fragmentToShow.setAnimatable(withAnimation);

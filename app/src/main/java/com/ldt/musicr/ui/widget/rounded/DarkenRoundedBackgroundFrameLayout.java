@@ -14,9 +14,9 @@ import android.widget.FrameLayout;
 import com.ldt.musicr.util.BitmapEditor;
 import com.ldt.musicr.util.Tool;
 
-/**
- * Created by trung on 9/30/2017.
- */
+
+
+
 
 public class DarkenRoundedBackgroundFrameLayout extends FrameLayout {
 
@@ -83,12 +83,12 @@ public class DarkenRoundedBackgroundFrameLayout extends FrameLayout {
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-     //   canvas.drawColor(Color.WHITE);
-     //   if(backColor1!=0) canvas.drawColor(backColor1);
-     //   if(backColor2!=0) canvas.drawColor(backColor2);
+
+
+
         updateColor();
         if(notARGB==0) return;
-        //canvas.drawColor(notARGB);
+
         mPaint.setColor(Color.WHITE);
         drawContent(canvas,mPaint);
         mPaint.setColor(backColor1);
@@ -110,10 +110,10 @@ public class DarkenRoundedBackgroundFrameLayout extends FrameLayout {
         if(eachDP==0) eachDP = Tool.getOneDps(getContext());
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP&&false) {
 
-        //    drawDarkenPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_OVER));
+
             canvas.drawRoundRect(0,0,canvas.getWidth(),canvas.getHeight()+50*eachDP,maxRx*eachDP*number,maxRy*eachDP*number,paint);
-         //   drawDarkenPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST));
-           // canvas.drawRect(0,25*eachDP,canvas.getWidth(),canvas.getHeight(),paint);
+
+
         }
         else
         {
@@ -127,8 +127,8 @@ canvas.drawPath(BitmapEditor.RoundedRect(0,0,canvas.getWidth(),canvas.getHeight(
 
         super.dispatchDraw(canvas);
 
-       // int color4White = (int)( darken * 255.0f);
-      //  if(color4White>255) color4White = 255; else if(color4White<0) color4White =0;
+
+
 
         int color4Black = (int) (255.0f*darken);
 

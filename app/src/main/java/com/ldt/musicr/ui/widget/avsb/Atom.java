@@ -1,14 +1,14 @@
 package com.ldt.musicr.ui.widget.avsb;
 
-class Atom {  // note: latest versions of spec simply call it 'box' instead of 'atom'.
-    private int mSize;  // includes atom header (8 bytes)
+class Atom {
+    private int mSize;
     private int mType;
-    private byte[] mData;  // an atom can either contain data or children, but not both.
+    private byte[] mData;
     private Atom[] mChildren;
-    private byte mVersion;  // if negative, then the atom does not contain version and flags data.
+    private byte mVersion;
     private int mFlags;
 
-    // create an empty atom of the given type.
+
     public Atom(String type) {
         mSize = 8;
         mType = getTypeInt(type);
@@ -18,7 +18,7 @@ class Atom {  // note: latest versions of spec simply call it 'box' instead of '
         mFlags = 0;
     }
 
-    // create an empty atom of type type, with a given version and flags.
+
     public Atom(String type, byte version, int flags) {
         mSize = 12;
         mType = getTypeInt(type);
@@ -28,11 +28,11 @@ class Atom {  // note: latest versions of spec simply call it 'box' instead of '
         mFlags = flags;
     }
 
-    // set the size field of the atom based on its content.
+
     private void setSize() {
-        int size = 8;  // type + size
+        int size = 8;
         if (mVersion >= 0) {
-            size += 4; // version + flags
+            size += 4;
         }
         if (mData != null) {
             size += mData.length;
@@ -44,7 +44,7 @@ class Atom {  // note: latest versions of spec simply call it 'box' instead of '
         mSize = size;
     }
 
-    // get the size of the this atom.
+
     public int getSize() {
         return mSize;
     }
@@ -73,7 +73,7 @@ class Atom {  // note: latest versions of spec simply call it 'box' instead of '
 
     public boolean setData(byte[] data) {
         if (mChildren != null || data == null) {
-            // TODO(nfaralli): log something here
+
             return false;
         }
         mData = data;
@@ -87,7 +87,7 @@ class Atom {  // note: latest versions of spec simply call it 'box' instead of '
 
     public boolean addChild(Atom child) {
         if (mData != null || child == null) {
-            // TODO(nfaralli): log something here
+
             return false;
         }
         int numChildren = 1;
@@ -104,9 +104,9 @@ class Atom {  // note: latest versions of spec simply call it 'box' instead of '
         return true;
     }
 
-    // return the child atom of the corresponding type.
-    // type can contain grand children: e.g. type = "trak.mdia.minf"
-    // return null if the atom does not contain such a child.
+
+
+
     public Atom getChild(String type) {
         if (mChildren == null) {
             return null;
@@ -124,7 +124,7 @@ class Atom {  // note: latest versions of spec simply call it 'box' instead of '
         return null;
     }
 
-    // return a byte array containing the full content of the atom (including header)
+
     public byte[] getBytes() {
         byte[] atom_bytes = new byte[mSize];
         int offset = 0;
@@ -156,7 +156,7 @@ class Atom {  // note: latest versions of spec simply call it 'box' instead of '
         return atom_bytes;
     }
 
-    // Used for debugging purpose only.
+
     public String toString() {
         StringBuilder str = new StringBuilder();
         byte[] atom_bytes = getBytes();

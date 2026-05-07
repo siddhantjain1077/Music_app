@@ -76,7 +76,7 @@ public class ViewPlaylistViewModel extends MPViewModel {
                 description = TextUtils.join(" · ", artists);
             }
 
-            // should we sets result here ?
+
             if (reliable == null) {
                 ReliableEvent<State> latestEvent = mStateLiveData.getValue();
                 final State latestState = latestEvent != null ? latestEvent.getReliable().getData() : null;
@@ -91,7 +91,7 @@ public class ViewPlaylistViewModel extends MPViewModel {
                 }
             }
 
-            // now load the cover bitmap
+
             Bitmap coverBitmap = null;
             if (reliable == null) {
                 try {
@@ -104,7 +104,7 @@ public class ViewPlaylistViewModel extends MPViewModel {
                 }
             }
 
-            // now post the bitmap result
+
             ReliableEvent<State> latestEvent = mStateLiveData.getValue();
             final State latestState = latestEvent != null ? latestEvent.getReliable().getData() : null;
             if (reliable != null) {

@@ -48,7 +48,7 @@ object ItemViewUtils {
 
     private fun notifyPlayingStateForLegacyAdapter(startPosition: Int, viewHolder: RecyclerView.ViewHolder) {
         postDelayedOnUiThread(50) {
-            // Behavior của Adapter cũ: cập nhật lại playing state cho item cũ và mới
+
             (viewHolder.bindingAdapter as? AbsSongAdapter)?.apply {
                 notifyItemChanged(getMediaHolderPosition(mMediaPlayDataItem), AbsMediaAdapter.PLAY_STATE_CHANGED)
                 notifyItemChanged(getMediaHolderPosition(startPosition), AbsMediaAdapter.PLAY_STATE_CHANGED)
@@ -57,16 +57,16 @@ object ItemViewUtils {
         }
     }
 
-    /**
-     * Stop current and preview this song
-     */
+
+
+
     fun previewSongsAndStopCurrent(song: Song) {
         SongPreviewController.getInstance().previewSongsAndStopCurrent(song)
     }
 
-    /**
-     * Preview this song or stop it if this one is the current previewing
-     */
+
+
+
     fun previewSongsOrStopCurrent(song: Song) {
         SongPreviewController.getInstance().apply {
             if(isPlayingPreview && isPreviewingSong(song)) {
@@ -77,9 +77,9 @@ object ItemViewUtils {
         }
     }
 
-    /**
-     * Play all songs in given playlist
-     */
+
+
+
     fun playPlaylist(playlistId: Int, firstSongId: Int? = null, shuffle: Boolean = true): Boolean {
         val playlist = MediaManager.getPlaylist(playlistId) ?: return false
         val songs = mutableListOf<Song>()
@@ -94,7 +94,7 @@ object ItemViewUtils {
             }
         }
 
-        // The playlist doesn't contain song
+
         if(firstSongId != null && firstSongIndex == -1) return false
         MusicPlayerRemote.openQueue(songs, firstSongIndex, true)
         return false

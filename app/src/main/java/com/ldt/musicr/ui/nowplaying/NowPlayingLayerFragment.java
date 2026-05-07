@@ -74,8 +74,8 @@ public class NowPlayingLayerFragment extends CardLayerFragment implements MusicS
     @BindView(R.id.recycler_view)
     RecyclerView mRecyclerView;
 
-    /*@BindView(R.id.view_pager)
-    ViewPager2 mViewPager;*/
+
+
 
     @BindView(R.id.menu_button)
     View mMenuButton;
@@ -168,7 +168,7 @@ public class NowPlayingLayerFragment extends CardLayerFragment implements MusicS
             }
         });
 
-        //mRecyclerView.setPageTransformer(false, new SliderTransformer());
+
         mRecyclerView.setAdapter(mAdapter);
         mRecyclerView.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
         ViewCompat.setOnApplyWindowInsetsListener(mSpacingInsetTop, new OnApplyWindowInsetsListener() {
@@ -189,11 +189,11 @@ public class NowPlayingLayerFragment extends CardLayerFragment implements MusicS
             }
         });
 
-        //mViewPager.setAdapter(mAdapter);
+
 
         snapHelper.attachToRecyclerView(mRecyclerView);
 
-        //mViewPager.setOnTouchListener((v, event) -> mLayerController.streamOnTouchEvent(mRoot,event));
+
         mRecyclerView.setOnTouchListener((v, event) -> mCardLayerController.dispatchOnTouchEvent(mRoot, event));
         mVisualSeekBar.setOnTouchListener(new View.OnTouchListener() {
             @Override
@@ -219,11 +219,11 @@ public class NowPlayingLayerFragment extends CardLayerFragment implements MusicS
         super.onDestroyView();
     }
 
-    /*
-     *
-     *  Implement MusicServiceEventListener
-     *
-     */
+
+
+
+
+
 
     @Override
     public void onServiceConnected() {
@@ -260,17 +260,17 @@ public class NowPlayingLayerFragment extends CardLayerFragment implements MusicS
     @Override
     public void onRepeatModeChanged() {
         Log.d(TAG, "onRepeatModeChanged");
-        /*
-        Unused
-         */
+
+
+
     }
 
     @Override
     public void onShuffleModeChanged() {
         Log.d(TAG, "onShuffleModeChanged");
-        /*
-        Unused
-         */
+
+
+
     }
 
     @Override
@@ -292,11 +292,11 @@ public class NowPlayingLayerFragment extends CardLayerFragment implements MusicS
         onColorPaletteReady(Tool.ColorOne, Tool.ColorTwo, Tool.AlphaOne, Tool.AlphaTwo);
     }
 
-    /*
-     *
-     *   End of Implementing MusicServiceEventListener
-     *
-     */
+
+
+
+
+
 
     private void updateQueue() {
         mAdapter.setData(MusicPlayerRemote.getPlayingQueue());
@@ -327,28 +327,28 @@ public class NowPlayingLayerFragment extends CardLayerFragment implements MusicS
             float translationPercent = attrs.get(actives.get(0)).getRuntimePercent();
             if (me == 1) {
                 mDimView.setAlpha(0.3f * translationPercent);
-                //  mRoot.setRoundNumber( attrs.get(actives.get(0)).getRuntimePercent(),true);
+
                 setCardRadius(translationPercent);
             } else {
-                //  other, active_i >1
-                // min = 0.3
-                // max = 0.45
+
+
+
                 float min = 0.3f, max = 0.65f;
                 float hieu = max - min;
-                float heSo_sau = (me - 1.0f) / (me - 0.75f); // 1/2, 2/3,3/4, 4/5, 5/6 ...
-                float heSo_truoc = (me - 2.0f) / (me - 0.75f); // 0/1, 1/2, 2/3, ...
+                float heSo_sau = (me - 1.0f) / (me - 0.75f);
+                float heSo_truoc = (me - 2.0f) / (me - 0.75f);
                 float darken = min + hieu * heSo_truoc + hieu * (heSo_sau - heSo_truoc) * translationPercent;
-                // Log.d(TAG, "darken = " + darken);
+
                 mDimView.setAlpha(darken);
                 setCardRadius(1);
             }
         }
-        //  checkStatusStyle();
+
     }
 
     @Override
     public void onLayerHeightChanged(CardLayerController.CardLayerAttribute attr) {
-        //sendMessage(WHAT_CARD_LAYER_POSITION_CHANGED);
+
         handleLayerHeightChanged();
     }
 
@@ -387,7 +387,7 @@ public class NowPlayingLayerFragment extends CardLayerFragment implements MusicS
                 float progress = attribute.getRuntimePercent();
 
                 mConstraintRoot.setProgress(progress);
-                // sync time text view
+
                 if (progress != 0 && !mTimeTextIsSync) {
                     mTimeTextView.setText(timeTextViewTemp);
                 }
@@ -405,7 +405,7 @@ public class NowPlayingLayerFragment extends CardLayerFragment implements MusicS
                 if (position >= 0) {
                     mRecyclerView.scrollToPosition(position);
                 }
-                //mViewPager.setCurrentItem(MusicPlayerRemote.getPosition());
+
             } catch (Exception ignore) {
             }
         }
@@ -460,22 +460,22 @@ public class NowPlayingLayerFragment extends CardLayerFragment implements MusicS
     @OnClick({R.id.play_pause_button, R.id.button_right})
     void playOrPause() {
         MusicPlayerRemote.playOrPause();
-/*        Handler handler = new Handler();
-        handler.postDelayed(MusicPlayerRemote::playOrPause,50);*/
+
+
     }
 
     @OnClick(R.id.prev_button)
     void goToPrevSong() {
         MusicPlayerRemote.back();
-   /*     Handler handler = new Handler();
-        handler.postDelayed(MusicPlayerRemote::back,50);*/
+
+
     }
 
     @OnClick(R.id.next_button)
     void goToNextSong() {
         MusicPlayerRemote.playNextSong();
-/*        Handler handler = new Handler();
-        handler.postDelayed(MusicPlayer::next,100);*/
+
+
     }
 
     void updatePlayPauseState() {
@@ -549,11 +549,11 @@ public class NowPlayingLayerFragment extends CardLayerFragment implements MusicS
         mPrevButton.setColorFilter(color2);
         mNextButton.setColorFilter(color2);
 
-        //  mTimeTextView.setTextColor(color1);
-        //   (mTimeTextView.getBackground()).setColorFilter(color1, PorterDuff.Mode.SRC_IN);
+
+
 
         mBigTitle.setTextColor(Tool.lighter(color1, 0.5f));
-        // mBigArtist.setAlpha(alpha2);
+
         mBigArtist.setTextColor(color2);
         mVisualSeekBar.updateDrawProperties();
 
@@ -561,27 +561,27 @@ public class NowPlayingLayerFragment extends CardLayerFragment implements MusicS
 
     @BindView(R.id.constraint_root)
     MotionLayout mConstraintRoot;
-/*
-   private void addAnimationOperations() {
-        final boolean[] set = {false};
-        ConstraintSet constraint1 = new ConstraintSet();
-        constraint1.clone(mConstraintRoot);
 
-        ConstraintSet constraint2 = new ConstraintSet();
-        constraint2.clone(getContext(),R.layout.screen_now_playing_expanded);
 
-        mButtonRight.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                TransitionManager.beginDelayedTransition(mConstraintRoot);
-                ConstraintSet constraintSet = (set[0]) ? constraint1 : constraint2;
-                constraintSet.applyTo(mConstraintRoot);
-                set[0] =!set[0];
-            }
-        });
 
-    }
-    */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     @Override
     public boolean onGestureDetected(int gesture) {
@@ -636,14 +636,14 @@ public class NowPlayingLayerFragment extends CardLayerFragment implements MusicS
         }
     }
 
-    ////////////////////////////////
-    /// VISUAL SEEK BAR IMPLEMENTED
-    ////////////////////////////////
+
+
+
 
     private boolean isTouchedVisualSeekbar = false;
     private int overflowcounter = 0;
     boolean fragmentPaused = false;
-    // seekbar
+
     public Runnable mUpdateProgress = new Runnable() {
         @Override
         public void run() {
@@ -665,7 +665,7 @@ public class NowPlayingLayerFragment extends CardLayerFragment implements MusicS
             }
             overflowcounter--;
             if (MusicPlayerRemote.isPlaying()) {
-                //TODO: ???
+
                 int delay = (int) (150 - (position) % 100);
                 if (overflowcounter < 0 && !fragmentPaused) {
                     overflowcounter++;
@@ -692,12 +692,12 @@ public class NowPlayingLayerFragment extends CardLayerFragment implements MusicS
 
     @Override
     public void onSeekBarSeeking(int seekingValue) {
-        /*
-        int distance = Math.abs(MusicPlayerRemote.getSongProgressMillis() - seekingValue);
-        if (distance > 2000) {
-            MusicPlayerRemote.seekTo(seekingValue);
-        }
-        */
+
+
+
+
+
+
         setTextTime(seekingValue, MusicPlayerRemote.getSongDurationMillis());
     }
 
@@ -718,7 +718,7 @@ public class NowPlayingLayerFragment extends CardLayerFragment implements MusicS
         text += dur_second;
         if (mConstraintRoot.getProgress() != 0) {
             mTimeTextView.setText(text);
-            //Log.d(TAG, "setTextTime: "+text);
+
             mTimeTextIsSync = true;
         } else {
             mTimeTextIsSync = false;

@@ -10,12 +10,12 @@ import com.ldt.musicr.ui.widget.bubblepicker.BubblePickerListener
 import com.ldt.musicr.ui.widget.bubblepicker.model.Color
 import com.ldt.musicr.ui.widget.bubblepicker.model.PickerItem
 
-/**
- * Created by irinagalata on 1/19/17.
- */
+
+
+
 class BubblePicker : GLTextureView {
 
-    // Background variable
+
     @ColorInt var background: Int = 0
         set(value) {
             field = value
@@ -58,10 +58,10 @@ class BubblePicker : GLTextureView {
 
     constructor(context: Context?) : this(context, null)
     constructor(context: Context?, attrs: AttributeSet?) : super(context, attrs) {
-        //setZOrderOnTop(true)
+
         setEGLContextClientVersion(2)
         setEGLConfigChooser(8, 8, 8, 8, 16, 0)
-        //holder.setFormat(PixelFormat.RGBA_8888)
+
         setRenderer(renderer)
         renderMode = RENDERMODE_CONTINUOUSLY
         attrs?.let { retrieveAttributes(attrs) }

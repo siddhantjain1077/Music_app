@@ -29,19 +29,19 @@ import androidx.drawerlayout.widget.DrawerLayout;
 
 import static android.Manifest.permission.EXPAND_STATUS_BAR;
 
-/**
- * <pre>
- *     author: Blankj
- *     blog  : http://blankj.com
- *     time  : 2016/09/23
- *     desc  : utils about bar
- * </pre>
- */
+
+
+
+
+
+
+
+
 public final class BarUtils {
 
-    ///////////////////////////////////////////////////////////////////////////
-    // status bar
-    ///////////////////////////////////////////////////////////////////////////
+
+
+
 
     private static final String TAG_STATUS_BAR = "TAG_STATUS_BAR";
     private static final String TAG_OFFSET     = "TAG_OFFSET";
@@ -51,34 +51,34 @@ public final class BarUtils {
         throw new UnsupportedOperationException("u can't instantiate me...");
     }
 
-    /**
-     * Return the status bar's height.
-     *
-     * @return the status bar's height
-     */
+
+
+
+
+
     public static int getStatusBarHeight() {
         Resources resources = Utils.getApp().getResources();
         int resourceId = resources.getIdentifier("status_bar_height", "dimen", "android");
         return resources.getDimensionPixelSize(resourceId);
     }
 
-    /**
-     * Set the status bar's visibility.
-     *
-     * @param activity  The activity.
-     * @param isVisible True to set status bar visible, false otherwise.
-     */
+
+
+
+
+
+
     public static void setStatusBarVisibility(@NonNull final Activity activity,
                                               final boolean isVisible) {
         setStatusBarVisibility(activity.getWindow(), isVisible);
     }
 
-    /**
-     * Set the status bar's visibility.
-     *
-     * @param window    The window.
-     * @param isVisible True to set status bar visible, false otherwise.
-     */
+
+
+
+
+
+
     public static void setStatusBarVisibility(@NonNull final Window window,
                                               final boolean isVisible) {
         if (isVisible) {
@@ -92,34 +92,34 @@ public final class BarUtils {
         }
     }
 
-    /**
-     * Return whether the status bar is visible.
-     *
-     * @param activity The activity.
-     * @return {@code true}: yes<br>{@code false}: no
-     */
+
+
+
+
+
+
     public static boolean isStatusBarVisible(@NonNull final Activity activity) {
         int flags = activity.getWindow().getAttributes().flags;
         return (flags & WindowManager.LayoutParams.FLAG_FULLSCREEN) == 0;
     }
 
-    /**
-     * Set the status bar's light mode.
-     *
-     * @param activity    The activity.
-     * @param isLightMode True to set status bar light mode, false otherwise.
-     */
+
+
+
+
+
+
     public static void setStatusBarLightMode(@NonNull final Activity activity,
                                              final boolean isLightMode) {
         setStatusBarLightMode(activity.getWindow(), isLightMode);
     }
 
-    /**
-     * Set the status bar's light mode.
-     *
-     * @param window      The window.
-     * @param isLightMode True to set status bar light mode, false otherwise.
-     */
+
+
+
+
+
+
     public static void setStatusBarLightMode(@NonNull final Window window,
                                              final boolean isLightMode) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
@@ -134,22 +134,22 @@ public final class BarUtils {
         }
     }
 
-    /**
-     * Is the status bar light mode.
-     *
-     * @param activity The activity.
-     * @return {@code true}: yes<br>{@code false}: no
-     */
+
+
+
+
+
+
     public static boolean isStatusBarLightMode(@NonNull final Activity activity) {
         return isStatusBarLightMode(activity.getWindow());
     }
 
-    /**
-     * Is the status bar light mode.
-     *
-     * @param window The window.
-     * @return {@code true}: yes<br>{@code false}: no
-     */
+
+
+
+
+
+
     public static boolean isStatusBarLightMode(@NonNull final Window window) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             View decorView = window.getDecorView();
@@ -159,11 +159,11 @@ public final class BarUtils {
         return false;
     }
 
-    /**
-     * Add the top margin size equals status bar's height for view.
-     *
-     * @param view The view.
-     */
+
+
+
+
+
     public static void addMarginTopEqualStatusBarHeight(@NonNull View view) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.KITKAT) return;
         view.setTag(TAG_OFFSET);
@@ -177,11 +177,11 @@ public final class BarUtils {
         view.setTag(KEY_OFFSET, true);
     }
 
-    /**
-     * Subtract the top margin size equals status bar's height for view.
-     *
-     * @param view The view.
-     */
+
+
+
+
+
     public static void subtractMarginTopEqualStatusBarHeight(@NonNull View view) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.KITKAT) return;
         Object haveSetOffset = view.getTag(KEY_OFFSET);
@@ -208,25 +208,25 @@ public final class BarUtils {
         subtractMarginTopEqualStatusBarHeight(withTag);
     }
 
-    /**
-     * Set the status bar's color.
-     *
-     * @param activity The activity.
-     * @param color    The status bar's color.
-     */
+
+
+
+
+
+
     public static View setStatusBarColor(@NonNull final Activity activity,
                                          @ColorInt final int color) {
         return setStatusBarColor(activity, color, false);
     }
 
-    /**
-     * Set the status bar's color.
-     *
-     * @param activity The activity.
-     * @param color    The status bar's color.
-     * @param isDecor  True to add fake status bar in DecorView,
-     *                 false to add fake status bar in ContentView.
-     */
+
+
+
+
+
+
+
+
     public static View setStatusBarColor(@NonNull final Activity activity,
                                          @ColorInt final int color,
                                          final boolean isDecor) {
@@ -236,25 +236,25 @@ public final class BarUtils {
     }
 
 
-    /**
-     * Set the status bar's color.
-     *
-     * @param window The window.
-     * @param color  The status bar's color.
-     */
+
+
+
+
+
+
     public static View setStatusBarColor(@NonNull final Window window,
                                          @ColorInt final int color) {
         return setStatusBarColor(window, color, false);
     }
 
-    /**
-     * Set the status bar's color.
-     *
-     * @param window  The window.
-     * @param color   The status bar's color.
-     * @param isDecor True to add fake status bar in DecorView,
-     *                false to add fake status bar in ContentView.
-     */
+
+
+
+
+
+
+
+
     public static View setStatusBarColor(@NonNull final Window window,
                                          @ColorInt final int color,
                                          final boolean isDecor) {
@@ -334,15 +334,15 @@ public final class BarUtils {
         }
     }
 
-    ///////////////////////////////////////////////////////////////////////////
-    // action bar
-    ///////////////////////////////////////////////////////////////////////////
 
-    /**
-     * Return the action bar's height.
-     *
-     * @return the action bar's height
-     */
+
+
+
+
+
+
+
+
     public static int getActionBarHeight() {
         TypedValue tv = new TypedValue();
         if (Utils.getApp().getTheme().resolveAttribute(android.R.attr.actionBarSize, tv, true)) {
@@ -353,16 +353,16 @@ public final class BarUtils {
         return 0;
     }
 
-    ///////////////////////////////////////////////////////////////////////////
-    // notification bar
-    ///////////////////////////////////////////////////////////////////////////
 
-    /**
-     * Set the notification bar's visibility.
-     * <p>Must hold {@code <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />}</p>
-     *
-     * @param isVisible True to set notification bar visible, false otherwise.
-     */
+
+
+
+
+
+
+
+
+
     @RequiresPermission(EXPAND_STATUS_BAR)
     public static void setNotificationBarVisibility(final boolean isVisible) {
         String methodName;
@@ -387,15 +387,15 @@ public final class BarUtils {
         }
     }
 
-    ///////////////////////////////////////////////////////////////////////////
-    // navigation bar
-    ///////////////////////////////////////////////////////////////////////////
 
-    /**
-     * Return the navigation bar's height.
-     *
-     * @return the navigation bar's height
-     */
+
+
+
+
+
+
+
+
     public static int getNavBarHeight() {
         Resources res = Utils.getApp().getResources();
         int resourceId = res.getIdentifier("navigation_bar_height", "dimen", "android");
@@ -406,24 +406,24 @@ public final class BarUtils {
         }
     }
 
-    /**
-     * Set the navigation bar's visibility.
-     *
-     * @param activity  The activity.
-     * @param isVisible True to set navigation bar visible, false otherwise.
-     */
+
+
+
+
+
+
     public static void setNavBarVisibility(@NonNull final Activity activity, boolean isVisible) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.KITKAT) return;
         setNavBarVisibility(activity.getWindow(), isVisible);
 
     }
 
-    /**
-     * Set the navigation bar's visibility.
-     *
-     * @param window    The window.
-     * @param isVisible True to set navigation bar visible, false otherwise.
-     */
+
+
+
+
+
+
     public static void setNavBarVisibility(@NonNull final Window window, boolean isVisible) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.KITKAT) return;
         final ViewGroup decorView = (ViewGroup) window.getDecorView();
@@ -455,56 +455,56 @@ public final class BarUtils {
         }
     }
 
-    /**
-     * Set the navigation bar's color.
-     *
-     * @param activity The activity.
-     * @param color    The navigation bar's color.
-     */
+
+
+
+
+
+
     @RequiresApi(Build.VERSION_CODES.LOLLIPOP)
     public static void setNavBarColor(@NonNull final Activity activity, @ColorInt final int color) {
         setNavBarColor(activity.getWindow(), color);
     }
 
-    /**
-     * Set the navigation bar's color.
-     *
-     * @param window The window.
-     * @param color  The navigation bar's color.
-     */
+
+
+
+
+
+
     @RequiresApi(Build.VERSION_CODES.LOLLIPOP)
     public static void setNavBarColor(@NonNull final Window window, @ColorInt final int color) {
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
         window.setNavigationBarColor(color);
     }
 
-    /**
-     * Return the color of navigation bar.
-     *
-     * @param activity The activity.
-     * @return the color of navigation bar
-     */
+
+
+
+
+
+
     @RequiresApi(Build.VERSION_CODES.LOLLIPOP)
     public static int getNavBarColor(@NonNull final Activity activity) {
         return getNavBarColor(activity.getWindow());
     }
 
-    /**
-     * Return the color of navigation bar.
-     *
-     * @param window The window.
-     * @return the color of navigation bar
-     */
+
+
+
+
+
+
     @RequiresApi(Build.VERSION_CODES.LOLLIPOP)
     public static int getNavBarColor(@NonNull final Window window) {
         return window.getNavigationBarColor();
     }
 
-    /**
-     * Return whether the navigation bar visible.
-     *
-     * @return {@code true}: yes<br>{@code false}: no
-     */
+
+
+
+
+
     public static boolean isSupportNavBar() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
             WindowManager wm = (WindowManager) Utils.getApp().getSystemService(Context.WINDOW_SERVICE);
@@ -521,23 +521,23 @@ public final class BarUtils {
         return !menu && !back;
     }
 
-    /**
-     * Set the nav bar's light mode.
-     *
-     * @param activity    The activity.
-     * @param isLightMode True to set nav bar light mode, false otherwise.
-     */
+
+
+
+
+
+
     public static void setNavBarLightMode(@NonNull final Activity activity,
                                           final boolean isLightMode) {
         setNavBarLightMode(activity.getWindow(), isLightMode);
     }
 
-    /**
-     * Set the nav bar's light mode.
-     *
-     * @param window      The window.
-     * @param isLightMode True to set nav bar light mode, false otherwise.
-     */
+
+
+
+
+
+
     public static void setNavBarLightMode(@NonNull final Window window,
                                           final boolean isLightMode) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -552,22 +552,22 @@ public final class BarUtils {
         }
     }
 
-    /**
-     * Is the nav bar light mode.
-     *
-     * @param activity The activity.
-     * @return {@code true}: yes<br>{@code false}: no
-     */
+
+
+
+
+
+
     public static boolean isNavBarLightMode(@NonNull final Activity activity) {
         return isNavBarLightMode(activity.getWindow());
     }
 
-    /**
-     * Is the nav bar light mode.
-     *
-     * @param window The window.
-     * @return {@code true}: yes<br>{@code false}: no
-     */
+
+
+
+
+
+
     public static boolean isNavBarLightMode(@NonNull final Window window) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             View decorView = window.getDecorView();

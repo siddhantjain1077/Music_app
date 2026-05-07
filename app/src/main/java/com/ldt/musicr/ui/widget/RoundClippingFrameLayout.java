@@ -15,9 +15,9 @@ import com.ldt.musicr.ui.widget.rounded.RoundColorable;
 import com.ldt.musicr.util.BitmapEditor;
 import com.ldt.musicr.util.Tool;
 
-/**
- * Created by trung on 9/30/2017.
- */
+
+
+
 
 public class RoundClippingFrameLayout extends SupportDarkenFrameLayout implements RoundColorable {
     private static final String TAG = "roundClippingFL";
@@ -56,7 +56,7 @@ public class RoundClippingFrameLayout extends SupportDarkenFrameLayout implement
         roundPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         roundPaint.setColor(0xffffffff);
         t.recycle();
-        //  setWillNotDraw(true);
+
     }
 
     public enum ROUND_TYPE {
@@ -88,7 +88,7 @@ public class RoundClippingFrameLayout extends SupportDarkenFrameLayout implement
 
         if (this.number != number) {
             this.number = number;
-       //     Log.d(TAG, "number = " + number);
+
             if(
                     (number==0&&drawRound)  ||
                     (number!=0&&!drawRound)) {
@@ -101,8 +101,8 @@ public class RoundClippingFrameLayout extends SupportDarkenFrameLayout implement
     @Override
     protected void onDraw(Canvas canvas)
     {
-      // canvas.drawColor(backColor);
-       // canvas.drawPath(BitmapEditor.RoundedRect(0,0,getWidth(),getHeight(),maxRx*eachDP*number,maxRy*eachDP*number,false),paint);
+
+
     }
     int backColor =0xff111111;
     @Override
@@ -124,7 +124,7 @@ public class RoundClippingFrameLayout extends SupportDarkenFrameLayout implement
             p.setStyle(Paint.Style.STROKE);
             p.setStrokeWidth(getWidth()/16);
 
-            //    c.drawColor(Color.BLACK);
+
             p.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
         }
         else {
@@ -147,7 +147,7 @@ public class RoundClippingFrameLayout extends SupportDarkenFrameLayout implement
      }
     protected void dispatchSupportRoundedDraw(Canvas canvas) {
         if(eachDP==0) eachDP = Tool.getOneDps(getContext());
-        //   Log.d(TAG, "dispatchDraw");
+
         if(bitmap==null) {
             bitmap = Bitmap.createBitmap(getWidth(), getHeight(), Bitmap.Config.ARGB_8888);
             c = new Canvas(bitmap);
@@ -156,24 +156,24 @@ public class RoundClippingFrameLayout extends SupportDarkenFrameLayout implement
             p.setStyle(Paint.Style.STROKE);
 
 
-            //    c.drawColor(Color.BLACK);
+
             p.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
         }
         else
             bitmap.eraseColor(0);
         super.dispatchDraw(c);
-        // Bitmap bitmap1 =  Bitmap.createBitmap(canvas.getWidth(),canvas.getHeight(),Bitmap.Config.ARGB_8888);
-        // c.setBitmap(bitmap1);
 
-//        c.drawPath(BitmapEditor.RoundedRect(-getWidth()/32,-getWidth()/32,getWidth()+getWidth()/32,getHeight()+getWidth()/32,getWidth()/16,getWidth()/16,false),p);
+
+
+
 
         float value = maxRx*eachDP*number;
         p.setStrokeWidth(value);
         c.drawPath(BitmapEditor.RoundedRect(-value/2,-value/2,getWidth()+value/2,getHeight()+value/2,value,value,false),p);
 
-//        canvas.drawPath(BitmapEditor.RoundedRect(0,0,canvas.getWidth(),canvas.getHeight(),maxRx*eachDP*number,maxRy*eachDP*number,true),paint);
 
-        //   c.drawBitmap(bitmap,0,0,p);
+
+
         canvas.drawBitmap(bitmap,0,0,null);
     }
 

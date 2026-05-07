@@ -22,7 +22,7 @@ public class PlaylistSongLoader {
             cursor = context.getContentResolver().query(
                     MediaStore.Audio.Playlists.Members.getContentUri("external", playlistId),
                     new String[]{
-                            MediaStore.Audio.Playlists.Members.AUDIO_ID,// 0
+                            MediaStore.Audio.Playlists.Members.AUDIO_ID,
                     }, SongLoader.BASE_SELECTION, null,
                     MediaStore.Audio.Playlists.Members.DEFAULT_SORT_ORDER);
         } catch (Exception e) {
@@ -88,18 +88,18 @@ public class PlaylistSongLoader {
             return context.getContentResolver().query(
                     MediaStore.Audio.Playlists.Members.getContentUri("external", playlistId),
                     new String[]{
-                            MediaStore.Audio.Playlists.Members.AUDIO_ID,// 0
-                            AudioColumns.TITLE,// 1
-                            AudioColumns.TRACK,// 2
-                            AudioColumns.YEAR,// 3
-                            AudioColumns.DURATION,// 4
-                            AudioColumns.DATA,// 5
-                            AudioColumns.DATE_MODIFIED,// 6
-                            AudioColumns.ALBUM_ID,// 7
-                            AudioColumns.ALBUM,// 8
-                            AudioColumns.ARTIST_ID,// 9
-                            AudioColumns.ARTIST,// 10
-                            MediaStore.Audio.Playlists.Members._ID // 11
+                            MediaStore.Audio.Playlists.Members.AUDIO_ID,
+                            AudioColumns.TITLE,
+                            AudioColumns.TRACK,
+                            AudioColumns.YEAR,
+                            AudioColumns.DURATION,
+                            AudioColumns.DATA,
+                            AudioColumns.DATE_MODIFIED,
+                            AudioColumns.ALBUM_ID,
+                            AudioColumns.ALBUM,
+                            AudioColumns.ARTIST_ID,
+                            AudioColumns.ARTIST,
+                            MediaStore.Audio.Playlists.Members._ID
                     }, SongLoader.BASE_SELECTION, null,
                     MediaStore.Audio.Playlists.Members.DEFAULT_SORT_ORDER);
         } catch (Exception e) {

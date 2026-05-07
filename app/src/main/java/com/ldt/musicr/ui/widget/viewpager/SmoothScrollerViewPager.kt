@@ -7,18 +7,18 @@ import android.view.MotionEvent
 import androidx.viewpager.widget.ViewPager
 import java.lang.ref.WeakReference
 
-/**
- * Created by Akshay.Jayakumar.
- *
- * This is a custom implementation of Viewpager with custom scroller.
- * Custom scroller will be used to override default.
- *
- * This custom implementation of the Viewpager also has the functionality to restrict
- * swiping to a  particular direction.
- *
- * This custom viewpager is used in Home to show all tabs nad fragments and also
- * is used in Media cards
- */
+
+
+
+
+
+
+
+
+
+
+
+
 open class SmoothScrollerViewPager : GestureControlViewPager {
 
     constructor(context: Context) : super(context)
@@ -66,7 +66,7 @@ open class SmoothScrollerViewPager : GestureControlViewPager {
 
     private fun isSwipeAllowed(event: MotionEvent): Boolean {
         if (direction == SwipeDirection_ALL) return true
-        if (direction == SwipeDirection_NONE) //disable any swipe
+        if (direction == SwipeDirection_NONE)
             return false
         if (event.getAction() == MotionEvent.ACTION_DOWN) {
             initialXValue = event.getX()
@@ -76,10 +76,10 @@ open class SmoothScrollerViewPager : GestureControlViewPager {
             try {
                 val diffX: Float = event.getX() - initialXValue
                 if (diffX > 0 && direction == SwipeDirection_RIGHT) {
-                    // swipe from left to right detected
+
                     return false
                 } else if (diffX < 0 && direction == SwipeDirection_LEFT) {
-                    // swipe from right to left detected
+
                     return false
                 }
             } catch (exception: Exception) {

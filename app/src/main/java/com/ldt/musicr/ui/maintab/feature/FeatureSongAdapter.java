@@ -160,7 +160,7 @@ public class FeatureSongAdapter extends RecyclerView.Adapter<FeatureSongAdapter.
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
                 ((RippleDrawable) itemView.getBackground()).setColor(ColorStateList.valueOf(Tool.getBaseColor()));
             } else {
-                //TODO: Below Android L
+
             }
             setOnPopupMenuListener(this,getAdapterPosition());
             checkQuickPlayPause();

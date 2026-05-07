@@ -99,11 +99,11 @@ public class PlaylistChildAdapter extends RecyclerView.Adapter<PlaylistChildAdap
     }
     @Override
     public void onBindViewHolder(@NotNull final ItemHolder itemHolder, int i) {
-        // Lấy item Playlist thứ i
-        final Playlist playlist = mPlaylistData.get(i);
-        // tên tương ứng     itemHolder.mTitle.setText(playlist.name);
 
-        // lấy uri của mImage
+        final Playlist playlist = mPlaylistData.get(i);
+
+
+
         Log.d(TAG, "one");
 
         new PlaylistBitmapLoader(this,playlist,itemHolder).executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR);
@@ -149,7 +149,7 @@ public class PlaylistChildAdapter extends RecyclerView.Adapter<PlaylistChildAdap
         }
         @Override
         public void onClick(View v) {
-            //Todo: Navigate to playlist detail
+
             final android.view.animation.Animation myAnim = AnimationUtils.loadAnimation(mContext, R.anim.bounce_slow);
             BounceInterpolator interpolator = new BounceInterpolator(0.1, 30);
             myAnim.setInterpolator(interpolator);
@@ -163,7 +163,7 @@ public class PlaylistChildAdapter extends RecyclerView.Adapter<PlaylistChildAdap
                 else if(d instanceof RoundedDrawable) bitmap = ((RoundedDrawable)d).getSourceBitmap();
                 mListener.onClickPlaylist(mPlaylistData.get(getAdapterPosition()), bitmap);
             }
-               //itemView.startAnimation(myAnim);
+
         }
 
         @Override

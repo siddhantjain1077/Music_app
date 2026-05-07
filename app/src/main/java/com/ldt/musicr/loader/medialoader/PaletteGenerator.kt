@@ -56,17 +56,17 @@ class PaletteGenerator {
         val generated = generatedPalette(palette, outColors, outAlphas)
         if (!isCancelled && generated) {
 
-            // re-assign colors
+
             Tool.ColorOne = outColors[0]
             Tool.ColorTwo = outColors[1]
             Tool.AlphaOne = outAlphas[0]
             Tool.AlphaTwo = outAlphas[1]
 
-            // reset color provider
+
             ColorProvider.paletteRelatedLM.reset()
             ColorProvider.darkLightRelatedLM.reset()
 
-            // notify whole application
+
             val intent = Intent(PALETTE_CHANGED)
             intent.putExtra(RESULT, true)
             intent.putExtra(COLOR_ONE, outColors[0])
@@ -79,7 +79,7 @@ class PaletteGenerator {
 
     private fun generatedPalette(p: Palette, outColors: IntArray, outAlphas: FloatArray): Boolean {
         val palette = IntArray(6)
-        // access palette colors here
+
         val psVibrant = p.vibrantSwatch
         val psVibrantLight = p.lightVibrantSwatch
         val psVibrantDark = p.darkVibrantSwatch
@@ -107,19 +107,19 @@ class PaletteGenerator {
         }
         val hsv = FloatArray(3)
         Color.colorToHSV(Tool.getMostCommonColor(), hsv)
-        //     Log.d(hsv[0] + "|" + hsv[1] + "|" + hsv[2], "ColorMe");
+
         val alpha7basic = hsv[1]
         val color1: Int
         val color2: Int
         val alpha1: Float
         val alpha2: Float
-        if (alpha7basic < 0.5f) //  Đủ đậm thì màu mostCommon sẽ là màu song name, màu basic là màu artist
+        if (alpha7basic < 0.5f)
         {
             color1 = Tool.getMostCommonColor()
             alpha1 = 1f
             color2 = Tool.getBaseColor()
             alpha2 = alpha7basic
-        } else  // ngược lại thì màu basic sẽ là màu song name
+        } else
         {
             val tempColor1 = getBestColorFromPalette(palette)
             color1 = if (tempColor1 == 0) Tool.getBaseColor() else tempColor1
@@ -138,7 +138,7 @@ class PaletteGenerator {
         val c: Int
         val hsv = FloatArray(3)
         val list = intArrayOf(palette[2], palette[0], palette[5], palette[1], palette[3], palette[4])
-        // theo thứ tự : 2 - 0 - 5 -1 - 3 - 4
+
         for (i in 0..5) {
             Color.colorToHSV(list[i], hsv)
             if (hsv[1] >= 0.5f) {
@@ -157,8 +157,8 @@ class PaletteGenerator {
         sample = BitmapEditor.fastblur(sample, 1f, 4)
         val averageColorRGB = BitmapEditor.getAverageColorRGB(sample)
 
-        //black_theme = BitmapEditor.PerceivedBrightness(95, averageColorRGB);
-        //Bitmap mBlurArtWork = sample;
+
+
         return Color.argb(255, averageColorRGB[0], averageColorRGB[1], averageColorRGB[2])
     }
 

@@ -1,18 +1,18 @@
-/*
- * Copyright (C) 2008 Google Inc.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 package com.ldt.musicr.ui.widget.soundfile;
 
 import android.content.res.AssetFileDescriptor;
@@ -23,19 +23,19 @@ import com.ldt.musicr.App;
 
 import java.io.InputStream;
 
-/**
- * CheapAMR is a CheapSoundFile implementation for AMR (Adaptive Multi-Rate)
- * encoded sound files, which is one of the native formats supported by
- * Android's MediaRecorder library.  It supports files with a full 3GPP
- * header, and also files with only a basic AMR header.
- *
- * While there are 8 bitrates and several other frame types in AMR,
- * this implementation currently only supports frametype=1,
- * MR515, 10.3 kbits / sec, which is the format encoded on Android 1.0
- * phones.  In the future it may be necessary to support other bitrates.
- *
- * Modified by Anna Stępień <anna.stepien@semantive.com>
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
 public class CheapAMR extends SoundFile {
     public static Factory getFactory() {
         return new Factory() {
@@ -48,13 +48,13 @@ public class CheapAMR extends SoundFile {
         };
     }
 
-    // Member variables containing frame info
+
     private int mNumFrames;
     private int[] mFrameGains;
     private int mFileSize;
     private int mBitRate;
 
-    // Member variables used only while initially parsing the file
+
     private int mOffset;
     private int mMaxFrames;
     private int mMinGain;
@@ -100,7 +100,7 @@ public class CheapAMR extends SoundFile {
             java.io.IOException {
         super.readFile(inputFile);
         mNumFrames = 0;
-        mMaxFrames = 64;  // This will grow as needed
+        mMaxFrames = 64;
         mFrameGains = new int[mMaxFrames];
         mMinGain = 1000000000;
         mMaxGain = 0;
@@ -118,7 +118,7 @@ public class CheapAMR extends SoundFile {
 
         else Log.d("audioSeekbar", "ReadFile: input stream is not null");
 
-        // No need to handle filesizes larger than can fit in a 32-bit int
+
         mFileSize = (int) file.getLength();
 
         if (mFileSize < 128) {
@@ -236,8 +236,8 @@ public class CheapAMR extends SoundFile {
         int blockSize = BLOCK_SIZES[frameType];
 
         if (blockSize + 1 > maxLen) {
-            // We can't read the full frame, so consume the remaining
-            // bytes to end processing the AMR stream.
+
+
             return maxLen;
         }
 
@@ -507,7 +507,7 @@ public class CheapAMR extends SoundFile {
                 break;
         }
 
-        // Return number of bytes consumed
+
         return blockSize + 1;
     }
 
@@ -799,9 +799,9 @@ public class CheapAMR extends SoundFile {
                         0x04 * bits[241];
     }
 
-    // Block size in bytes for each of the 16 frame types, not
-    // counting the initial byte that indicates the frame type.
-    // Can be used to skip over unsupported frame types.
+
+
+
     static private int[] BLOCK_SIZES = {
             12, 13, 15, 17, 19, 20, 26, 31,
             5, 0, 0, 0, 0, 0, 0, 0 };

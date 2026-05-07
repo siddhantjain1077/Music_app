@@ -19,9 +19,9 @@ import com.ldt.musicr.service.MusicPlayerRemote
 import com.ldt.musicr.ui.maintab.library.viewholder.*
 import java.lang.IllegalArgumentException
 
-/**
- * Ghost Adapter that binds not only media item but also media view control
- */
+
+
+
 open class MediaAdapter: AbsListAdapter<DataItem, RecyclerView.ViewHolder>(), SongPreviewListener, ActionResponder {
     var actionResponder: ActionResponder? = null
     var previewingSong: PreviewSong? = null
@@ -57,9 +57,9 @@ open class MediaAdapter: AbsListAdapter<DataItem, RecyclerView.ViewHolder>(), So
         }
     }
 
-    /**
-     * Bind full
-     */
+
+
+
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         when(holder) {
             is NormalSongViewHolder -> holder.bind(getItem(position) as DataItem.SongItem, previewingSong)
@@ -67,12 +67,12 @@ open class MediaAdapter: AbsListAdapter<DataItem, RecyclerView.ViewHolder>(), So
         }
     }
 
-    /**
-     * Bind partially
-     */
+
+
+
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int, payloads: MutableList<Any>) {
         if (payloads.isEmpty()) {
-            // flow bind full
+
             super.onBindViewHolder(holder, position, payloads)
         } else {
             payloads.forEach {

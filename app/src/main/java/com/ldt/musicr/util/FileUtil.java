@@ -24,9 +24,9 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 
-/**
- * @author Karim Abou Zeid (kabouzeid)
- */
+
+
+
 public final class FileUtil {
     private FileUtil() {
     }
@@ -44,7 +44,7 @@ public final class FileUtil {
         if (files != null) {
             paths = toPathArray(files);
 
-            if (files.size() > 0 && files.size() < 999) { // 999 is the max amount Androids SQL implementation can handle.
+            if (files.size() > 0 && files.size() < 999) {
                 selection = MediaStore.Audio.AudioColumns.DATA + " IN (" + makePlaceholders(files.size()) + ")";
             }
         }
@@ -123,7 +123,7 @@ public final class FileUtil {
         if (mimeType == null || mimeType.equals("*/*")) {
             return true;
         } else {
-            // get the file mime type
+
             String filename = file.toURI().toString();
             int dotPos = filename.lastIndexOf('.');
             if (dotPos == -1) {
@@ -134,11 +134,11 @@ public final class FileUtil {
             if (fileType == null) {
                 return false;
             }
-            // check the 'type/subtype' pattern
+
             if (fileType.equals(mimeType)) {
                 return true;
             }
-            // check the 'type/*' pattern
+
             int mimeTypeDelimiter = mimeType.lastIndexOf('/');
             if (mimeTypeDelimiter == -1) {
                 return false;

@@ -97,10 +97,10 @@ public class LyricFragment extends FloatingViewFragment implements MusicServiceE
     }
     private boolean mShouldAutoUpdate = false;
 
-/*    @Override
-    public int getTheme() {
-        return R.style.BottomSheetDialogTheme;
-    }*/
+
+
+
+
 
     public static LyricFragment newInstance() {
 
@@ -116,7 +116,7 @@ public class LyricFragment extends FloatingViewFragment implements MusicServiceE
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        //setStyle(BottomSheetDialogFragment.STYLE_NORMAL, R.style.TransparentBottomSheetDialogTheme);
+
     }
 
     @Nullable
@@ -132,34 +132,34 @@ public class LyricFragment extends FloatingViewFragment implements MusicServiceE
         mAlignView.getLayoutParams ().height = (Tool.getScreenSize(getContext())[1]);
         mAlignView.requestLayout();
 
-      /*  view.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
-            BottomSheetDialog dialog = (BottomSheetDialog) getDialog();
 
-            Window window = dialog.getWindow();
 
-            if(window!=null)
-            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
 
-            FrameLayout bottomSheet = dialog.findViewById(com.google.android.material.R.id.design_bottom_sheet);
-            BottomSheetBehavior behavior = BottomSheetBehavior.from(bottomSheet);
-            behavior.setState(BottomSheetBehavior.STATE_EXPANDED);
-            behavior.setPeekHeight(-Tool.getNavigationHeight(requireActivity()));
-            behavior.setHideable(false);
-            behavior.setBottomSheetCallback(new BottomSheetBehavior.BottomSheetCallback() {
-                @Override
-                public void onStateChanged(@NonNull View bottomSheet, int newState) {
-                    if(newState==STATE_COLLAPSED)
-                        LyricBottomSheet.this.dismiss();
-                }
 
-                @Override
-                public void onSlide(@NonNull View bottomSheet, float slideOffset) {
 
-                }
-            });
-        });*/
 
-        // onViewCreated();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         Bundle bundle = getArguments();
         if(bundle != null) {
             mSong = bundle.getParcelable(SONG_KEY);
@@ -242,12 +242,12 @@ public class LyricFragment extends FloatingViewFragment implements MusicServiceE
             path.add(mEditingSong.data);
 
             Map<FieldKey, String> fieldKeyValueMap = new EnumMap<>(FieldKey.class);
-            /*fieldKeyValueMap.put(FieldKey.TITLE, songTitle.getText().toString());
-            fieldKeyValueMap.put(FieldKey.ALBUM, albumTitle.getText().toString());
-            fieldKeyValueMap.put(FieldKey.ARTIST, artist.getText().toString());
-            fieldKeyValueMap.put(FieldKey.GENRE, genre.getText().toString());
-            fieldKeyValueMap.put(FieldKey.YEAR, year.getText().toString());
-            fieldKeyValueMap.put(FieldKey.TRACK, trackNumber.getText().toString());*/
+
+
+
+
+
+
             fieldKeyValueMap.put(FieldKey.LYRICS, mEditText.getText().toString());
             writeValuesToFiles(path, fieldKeyValueMap, null);
         }
@@ -268,7 +268,7 @@ public class LyricFragment extends FloatingViewFragment implements MusicServiceE
         mLyricConstraintRoot.setVisibility(View.VISIBLE);
     }
 
-    // adapted from re posted by Phil Haack and modified to match better
+
     public final static String tagStart=
             "<\\w+((\\s+\\w+(\\s*=\\s*(?:\".*?\"|'.*?'|[^'\">\\s]+))?)+\\s*|\\s*)>";
     public final static String tagEnd=

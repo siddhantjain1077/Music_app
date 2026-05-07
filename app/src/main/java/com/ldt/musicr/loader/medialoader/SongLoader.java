@@ -34,9 +34,9 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
-/**
- * @author Karim Abou Zeid (kabouzeid)
- */
+
+
+
 public class SongLoader {
     private static final String TAG = "SongLoader";
 
@@ -44,17 +44,17 @@ public class SongLoader {
 
     protected static final String BASE_SELECTION = AudioColumns.IS_MUSIC + "=1" + " AND " + AudioColumns.TITLE + " != ''";
     protected static final String[] BASE_PROJECTION = new String[]{
-            BaseColumns._ID,// 0
-            AudioColumns.TITLE,// 1
-            AudioColumns.TRACK,// 2
-            AudioColumns.YEAR,// 3
-            AudioColumns.DURATION,// 4
-            AudioColumns.DATA,// 5
-            AudioColumns.DATE_MODIFIED,// 6
-            AudioColumns.ALBUM_ID,// 7
-            AudioColumns.ALBUM,// 8
-            AudioColumns.ARTIST_ID,// 9
-            AudioColumns.ARTIST,// 10
+            BaseColumns._ID,
+            AudioColumns.TITLE,
+            AudioColumns.TRACK,
+            AudioColumns.YEAR,
+            AudioColumns.DURATION,
+            AudioColumns.DATA,
+            AudioColumns.DATE_MODIFIED,
+            AudioColumns.ALBUM_ID,
+            AudioColumns.ALBUM,
+            AudioColumns.ARTIST_ID,
+            AudioColumns.ARTIST,
     };
 
     public static ArrayList<Song> getAllSongsIncludeHidden(@NonNull Context context) {
@@ -215,29 +215,29 @@ public class SongLoader {
         Log.d(TAG, "find way two");
         w2 = doFindAudioWayOne(false);
 
-   /*     w1[1] = 0;
-        for(int i= 0;i<100;i++) {
-           long[] ew1 = doFindAudioWayOne(context);
-           w1[1]+=ew1[1];
-        }
 
-        w1[1]/=100;
 
-        w2[1] = 0;
-        for(int i= 0;i<100;i++) {
-            long[] ew2 = doFindAudioWayTwo(context);
-            w2[1]+=ew2[1];
-        }
 
-        w2[1]/=100;*/
+
+
+
+
+
+
+
+
+
+
+
+
 
         Log.d(TAG, "way 1 find "+w1[0]+" files in "+w1[1]);
         Log.d(TAG, "way 2 find "+w2[0]+" files in "+w2[1]);
 
         if(true) return;
-        String where = MediaStore.Files.FileColumns.MIME_TYPE  +" = 'audio/mpeg'" +// MediaStore.Files.FileColumns.MEDIA_TYPE_NONE + " AND " +
-               // MediaStore.Files.FileColumns.TITLE + " LIKE %"+"50MB"+"%";
-               // MediaStore.Files.FileColumns.
+        String where = MediaStore.Files.FileColumns.MIME_TYPE  +" = 'audio/mpeg'" +
+
+
                 " AND " +MediaStore.Files.FileColumns.MEDIA_TYPE +" != " +MediaStore.Files.FileColumns.MEDIA_TYPE_AUDIO +
                 "";
         Log.d(TAG, "find in: "+MediaStore.Files.getContentUri("external").getPath());
@@ -254,7 +254,7 @@ public class SongLoader {
         Log.d(TAG, "find list :"+ Arrays.toString(list));
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             try {
-                //Files.walk(Paths.get(root.getAbsolutePath())).filter(path -> Files.isRegularFile(path)&&"audio/mpeg".equals(MimeTypeMap.getSingleton().getMimeTypeFromExtension(getFileExtension(path)))).forEach(x -> Log.d(TAG, "find file "+x.toAbsolutePath()));
+
                 Files.walk(Paths.get(root.getAbsolutePath())).filter(path -> NO_MEDIA_TAG.equals(path.getFileName().toString())).forEach(x -> Log.d(TAG, "find file "+x.toAbsolutePath()));
             } catch (Exception ignored) {}
         }
@@ -271,7 +271,7 @@ public class SongLoader {
                 File file;
                 do {
                     path = cursor.getString(cursor.getColumnIndex(MediaStore.Files.FileColumns.DATA));
-                  //  Log.d(TAG, "find hidden files: \""+path+"\"");
+
                     file = new File(path);
                     if(file.exists()) {
                         AudioFile audioFile = null;
@@ -379,7 +379,7 @@ public class SongLoader {
             selection = addMinDurationFilter(BASE_SELECTION);
         }
 
-        // Blacklist
+
         ArrayList<String> paths = BlacklistStore.getInstance(context).getPaths();
         if (!paths.isEmpty()) {
             selection = generateBlacklistSelection(selection, paths.size());

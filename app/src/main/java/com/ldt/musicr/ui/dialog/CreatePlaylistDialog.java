@@ -18,9 +18,9 @@ import java.util.ArrayList;
 
 import es.dmoral.toasty.Toasty;
 
-/**
- * @author Karim Abou Zeid (kabouzeid), Aidan Follestad (afollestad)
- */
+
+
+
 public class CreatePlaylistDialog extends DialogFragment {
 
     private static final String SONGS = "songs";
@@ -65,7 +65,7 @@ public class CreatePlaylistDialog extends DialogFragment {
                         if (!PlaylistsUtil.doesPlaylistExist(getActivity(), name)) {
                             final int playlistId = PlaylistsUtil.createPlaylist(getActivity(), name);
                             if (getActivity() != null) {
-                                //noinspection unchecked
+
                                 ArrayList<Song> songs = getArguments().getParcelableArrayList(SONGS);
                                 if (songs != null && !songs.isEmpty()) {
                                     PlaylistsUtil.addToPlaylist(getActivity(), songs, playlistId, true);

@@ -1,8 +1,8 @@
 package com.ldt.musicr.ui.widget.bubblepicker.model
 
-/**
- * Created by irinagalata on 3/2/17.
- */
+
+
+
 data class BubbleGradient @JvmOverloads constructor(val startColor: Int,
                                                     val endColor: Int,
                                                     val direction: Int = HORIZONTAL) {

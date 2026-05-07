@@ -3,11 +3,11 @@ package com.ldt.musicr.utils
 import com.ldt.musicr.model.core.Entity
 import java.util.*
 
-/**
- * Utils class handles search functionality
- *
- * @author github.com/dtrung98
- */
+
+
+
+
+
 object SearchUtils {
     private const val splitWordExtendTypeKeyEnabled = false
     private const val splitWordEnhancedTypeKeyEnabled = true
@@ -20,9 +20,9 @@ object SearchUtils {
     private const val matchAccentBonusValue = 4000
     private const val matchAccentBonusEnabled = true
 
-    /**
-     * Note: desList must be an empty list or you will need to check dup final desList
-     */
+
+
+
     @JvmStatic
     fun <T> filterTopHitEntities(srcList: List<T>, desList: MutableList<T>, keyword: String, @SearchConstant.MatchFlag flags: Int = 0) where T : Entity {
         srcList.forEach {
@@ -57,10 +57,10 @@ object SearchUtils {
         val arrayItemWordLowercase: Array<String>
         var arrayItemWordOffsets: IntArray? = null
 
-        /* the initial assigned value of fullMatchAccentsBonusChecking */
+
         val fullMatchAccentsBonusEnabled: Boolean
 
-        /* Check if we need to check full match accents bonus case, this variables can change between steps */
+
         var fullMatchAccentsBonusChecking = matchAccentBonusEnabled
         fullMatchAccentsBonusEnabled = fullMatchAccentsBonusChecking
         val lowerDpn = ""
@@ -69,7 +69,7 @@ object SearchUtils {
         val arrayItemWordKeepAccents: Array<String>
         val arrayItemWordOrg: Array<String> = when {
             paramArrayItemWord != null -> {
-                /* Deprecated: pass a ready search word array */
+
                 if (hasFlags(flags, SearchConstant.SEARCH_FLAG_TO_LOW_CASE)) {
                     arrayItemWordLowercase = paramArrayItemWord
                 } else {
@@ -83,14 +83,14 @@ object SearchUtils {
                 paramArrayItemWord
             }
             search != null -> {
-                // ThanhMinh -> Thanh, Minh (if flag toLowerCase is unset)
+
                 val searchOutputOrg = SearchPreProcessingProvider.get(
                     search,
                     SearchConstant.SEARCH_FLAG_PREPROCESS_TYPE_SEARCH or (if (hasFlags(
                             flags,
                             SearchConstant.SEARCH_FLAG_TO_LOW_CASE
                         )
-                    ) SearchConstant.SEARCH_FLAG_TO_LOW_CASE else 0) // this flag should always be unset
+                    ) SearchConstant.SEARCH_FLAG_TO_LOW_CASE else 0)
                             or (if (splitWordExtendTypeSearchEnabled) SearchConstant.SEARCH_FLAG_PREPROCESS_SPLIT_WORD_EXTEND else 0)
                             or if (splitWordEnhancedTypeSearchEnabled) SearchConstant.SEARCH_FLAG_PREPROCESS_SPLIT_WORD_ENHANCED else 0
                 )
@@ -98,7 +98,7 @@ object SearchUtils {
                     arrayItemWordOffsets = searchOutputOrg.arrayWordOffsets
                 }
 
-                // ThanhMinh -> thanh, minh
+
                 arrayItemWordLowercase =
                     if (hasFlags(flags, SearchConstant.SEARCH_FLAG_TO_LOW_CASE)) searchOutputOrg.arrayWords else SearchPreProcessingProvider.get(
                         search,
@@ -114,26 +114,26 @@ object SearchUtils {
                             or SearchConstant.SEARCH_FLAG_PREPROCESS_KEEP_ACCENTS)
                 ).arrayWords
                 if (arrayItemWordKeepAccents.size != arrayItemWordLowercase.size) {
-                    // something wrong, two arrays must have the same length
+
                     fullMatchAccentsBonusChecking = false
                 }
                 searchOutputOrg.arrayWords
             }
             else -> {
-                // no way to retrieve the search word array, so return
+
                 return matchScore
             }
         }
         val arrayKeyWordKeepAccents: Array<String>
         val arrayKeyWord: Array<String> = when {
             paramArrayKeyWord != null -> {
-                /* Deprecated: pass a ready search word array */
+
                 fullMatchAccentsBonusChecking = false
                 arrayKeyWordKeepAccents = emptyArray()
                 paramArrayKeyWord
             }
             key != null -> {
-                // keywords will be transform to lowercase by default
+
                 val arrayKeyWord = if (hasFlags(flags, SearchConstant.SEARCH_FLAG_SEARCH_NBS)) SearchPreProcessingProvider.get(
                     key,
                     (SearchConstant.SEARCH_FLAG_PREPROCESS_TYPE_KEY_NBS or SearchConstant.SEARCH_FLAG_TO_LOW_CASE
@@ -158,16 +158,16 @@ object SearchUtils {
                             or SearchConstant.SEARCH_FLAG_PREPROCESS_KEEP_ACCENTS)
                 ).arrayWords
                 if (arrayKeyWordKeepAccents.size != arrayKeyWord.size) {
-                    // something wrong, two arrays must have the same size
+
                     fullMatchAccentsBonusChecking = false
                 }
 
-                // the old way
-                // arrKey = hasFlags(flags, SEARCH_FLAG_VALID_SEARCH_USERNAME) ? preprocessKeyStrForUserName(key) : preprocessKeyStr(key);
+
+
                 arrayKeyWord
             }
             else -> {
-                // no way to retrieve the array key words, so return
+
                 return matchScore
             }
         }
@@ -188,8 +188,8 @@ object SearchUtils {
         var hasContainFullMatch = false
         var hasStartWithMatch = false
         var hasContainAccentsInKey = false
-        var numberFullMatchKeepAccents = 0 // number full match in accent words between search words array and key words array
-        for (i in arrayKeyWord.indices)  //for each work in key word string - example: One Two Three
+        var numberFullMatchKeepAccents = 0
+        for (i in arrayKeyWord.indices)
         {
             var preCalStartPos = 0
             var startPosSearch = 0
@@ -199,30 +199,30 @@ object SearchUtils {
             var startMatchPos = -1
             var findTheBestMatchCaseKeepAccents = false
 
-            // cached values for full_match_common case
+
             var bestHighPosCaseFullMatchCommon = bestPos
             var startPosSearchCaseFullMatchCommon = startPosSearch
             var findTheBestMatchCaseFullMatchCommon = findTheBestMatch
             var startMatchPosCaseFullMatchCommon = startMatchPos
-            for (t in 0 until sizeDpnElement)  // for each work in Display name string - example: Peter One.
+            for (t in 0 until sizeDpnElement)
             {
                 index = -1
                 if (t == 0) findTheBestMatch = false
                 indexBestScoreLength += arrayItemWordLowercase[t].length
-                if (t == 0) preCalStartPos = 0 else preCalStartPos += (arrayItemWordLowercase[t - 1].length + 1) //plus 1 for space
-                if (dpnAlreadyMatch[t] == -1) continue  //ignore if match before
+                if (t == 0) preCalStartPos = 0 else preCalStartPos += (arrayItemWordLowercase[t - 1].length + 1)
+                if (dpnAlreadyMatch[t] == -1) continue
                 var countLoopToFind = 0
-                index = arrayItemWordLowercase[t].indexOf((arrayKeyWord[i]) /*dpnAlreadyMatch[t]*/)
+                index = arrayItemWordLowercase[t].indexOf((arrayKeyWord[i]) )
                 while (index >= 0 && countLoopToFind <= 10) {
                     if (index >= 0) {
                         var match = false
                         if (hasFlags(flags, SearchConstant.SEARCH_FLAG_ALLOW_MATCH_CASE_CONTAIN)) {
-                            // no need to match start-with
+
                             match = true
                         } else if (index == 0) {
                             match = true
                         } else {
-                            // Check if matching word in PascalCase convention, like "Minh" of "LeMinh"
+
                             val c1 = arrayItemWordOrg[t][index]
                             val c2 = arrayItemWordOrg[t][index - 1]
                             match = (Character.isUpperCase(c1) && (Character.isLowerCase(c2) || (c2 > 'z') || (c2 < 'A')))
@@ -236,7 +236,7 @@ object SearchUtils {
                                         if (index >= arrListPostStartEndMatch[t]!![l] && index < arrListPostStartEndMatch[t]!![l + 1]) {
                                             needToBreak = true
                                             countLoopToFind++
-                                            index = arrayItemWordLowercase[t].indexOf((arrayKeyWord[i]), index + (arrayKeyWord[i].length) /*dpnAlreadyMatch[t]*/)
+                                            index = arrayItemWordLowercase[t].indexOf((arrayKeyWord[i]), index + (arrayKeyWord[i].length) )
                                             break
                                         }
                                         l += 2
@@ -247,32 +247,32 @@ object SearchUtils {
                                 e.printStackTrace()
                             }
                             if (fullMatchAccentsBonusEnabled && (arrayItemWordKeepAccents!![t] == arrayKeyWordKeepAccents[i])) {
-                                // full_match_accented detected
+
                                 bestPos = t
                                 startPosSearch = preCalStartPos
                                 findTheBestMatch = true
                                 startMatchPos = index
                                 findTheBestMatchCaseKeepAccents = true
 
-                                // go out of the while-loop
-                                // here we found the best match position
+
+
                                 break
                             }
                             if (!findTheBestMatch && !findTheBestMatchCaseFullMatchCommon && (arrayItemWordLowercase[t] == arrayKeyWord[i])) {
-                                // full_match_common detected (first time)
+
                                 if (!fullMatchAccentsBonusChecking) {
-                                    // go out of the while-loop
-                                    // here we fount the best match position
+
+
                                     bestPos = t
                                     startPosSearch = preCalStartPos
                                     findTheBestMatch = true
                                     startMatchPos = index
-                                    break // out of while-loop to the next DPN element  & find the best break of the for to the next keyword element
+                                    break
                                 }
 
-                                // keep looping
-                                // until we found a full_match_accented case
-                                // btw, save the first match position for restoration in case it doesn't exist
+
+
+
                                 bestHighPosCaseFullMatchCommon = t
                                 startPosSearchCaseFullMatchCommon = preCalStartPos
                                 findTheBestMatchCaseFullMatchCommon = true
@@ -283,13 +283,13 @@ object SearchUtils {
                                 bestPosLength = arrayItemWordLowercase[t].length
                                 startPosSearch = preCalStartPos
                                 startMatchPos = index
-                                break // out of while to the next DPN element
+                                break
                             }
                             countLoopToFind++
-                            index = arrayItemWordLowercase[t].indexOf((arrayKeyWord[i]), index + (arrayKeyWord[i].length) /*dpnAlreadyMatch[t]*/)
+                            index = arrayItemWordLowercase[t].indexOf((arrayKeyWord[i]), index + (arrayKeyWord[i].length) )
                         } else {
                             countLoopToFind++
-                            index = arrayItemWordLowercase[t].indexOf((arrayKeyWord[i]), index + (arrayKeyWord[i].length) /*dpnAlreadyMatch[t]*/)
+                            index = arrayItemWordLowercase[t].indexOf((arrayKeyWord[i]), index + (arrayKeyWord[i].length) )
                         }
                     } else {
                         countLoopToFind++
@@ -298,7 +298,7 @@ object SearchUtils {
                 if (findTheBestMatch) break
             }
 
-            // restore the best match case if it is matched by full_match_common case
+
             if (!findTheBestMatch && findTheBestMatchCaseFullMatchCommon) {
                 bestPos = bestHighPosCaseFullMatchCommon
                 startPosSearch = startPosSearchCaseFullMatchCommon
@@ -307,10 +307,10 @@ object SearchUtils {
                 index = startMatchPosCaseFullMatchCommon
             }
 
-            //calculate point with best pos
+
             try {
                 if (bestPos >= 0) {
-                    val percent = (arrayKeyWord[i].length.toFloat() / arrayItemWordLowercase[bestPos].length) //for compare percent special word
+                    val percent = (arrayKeyWord[i].length.toFloat() / arrayItemWordLowercase[bestPos].length)
                     var indexStartMatch = 0
                     var indexEndMatch = 0
                     if (arrayKeyWord[i].length != arrayItemWordLowercase[bestPos].length) {
@@ -331,22 +331,22 @@ object SearchUtils {
                     }
                     val fullMatchKeepAccentsCase = findTheBestMatchCaseKeepAccents
 
-                    // Check full_match_accents
+
                     if (fullMatchAccentsBonusChecking && (percent == 1f) && fullMatchKeepAccentsCase) {
                         numberFullMatchKeepAccents++
                         if (!hasContainAccentsInKey) {
                             hasContainAccentsInKey = arrayKeyWord[i] == arrayKeyWordKeepAccents[i]
                         }
                     } else {
-                        // require every words in key are matched by full_match_accents
-                        // so, disable full_match accents check here
+
+
                         fullMatchAccentsBonusChecking = false
                     }
                     if (percentMatchingScoreEnabled) {
-                        // increase by percent matching score
+
                         matchScore += (percent * 100)
                     } else {
-                        // add a fixed score
+
                         matchScore += 1f
                     }
                     matchCount++
@@ -363,7 +363,7 @@ object SearchUtils {
                         startPos = lowerDpn.indexOf((arrayKeyWord[i]), if (currentPosToFind >= 0) (currentPosToFind + startMatchPos) else 0)
                         endPos = startPos + arrayKeyWord[i].length
                     } else {
-                        /* use saved array offsets */
+
                         startPos = arrayItemWordOffsets[bestPos] + startMatchPos
                         endPos = startPos + arrayKeyWord[i].length
                     }
@@ -383,21 +383,21 @@ object SearchUtils {
             if (matchCount > 0) {
                 matchScore /= matchCount
 
-//                    if (hasContainFullMatch || (arrayItemWordLowercase.size == 1 && hasStartWithMatch)) {
-//                        if (fullMatchCommonBonusEnabled) {
-//                            // add bonus score for full match cases
-//                        }
-//                        // Case: Match full
-//                    } else if (hasStartWithMatch) {
-//                        if (fullMatchCommonBonusEnabled) {
-//                            // add smaller bonus score for start_with match cases
-//
-//                        }
-//                        // Case: Match start with
-//                    }
 
 
-                // match full keep accents and at least one word is accented
+
+
+
+
+
+
+
+
+
+
+
+
+
                 val hasContainAccentsAndFullMatchKeepAccents = fullMatchAccentsBonusChecking && hasContainAccentsInKey && (numberFullMatchKeepAccents == arrayKeyWord.size)
                 if (hasContainAccentsAndFullMatchKeepAccents) {
                     matchScore += matchAccentBonusValue

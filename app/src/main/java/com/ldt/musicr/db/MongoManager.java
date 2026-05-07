@@ -15,15 +15,15 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class MongoManager {
-    // We will construct this dynamically to handle special characters in password
-    // AND switch to standard mongodb:// format to avoid SRV lookup crash on Android
+
+
     private static String getConnectionString() {
         try {
             String user = URLEncoder.encode("filmovies2208_db_user", "UTF-8");
             String pass = URLEncoder.encode("Siddhant@1603", "UTF-8");
-            
-            // Note: Since SRV (mongodb+srv://) crashes Android, we use the standard format.
-            // These hosts are the specific shard addresses for the 'zq6mnj9' cluster.
+
+
+
             return "mongodb://" + user + ":" + pass + "@" +
                     "musiccluster-shard-00-00.zq6mnj9.mongodb.net:27017," +
                     "musiccluster-shard-00-01.zq6mnj9.mongodb.net:27017," +
@@ -33,7 +33,7 @@ public class MongoManager {
             return "";
         }
     }
-    
+
     private static final ExecutorService executor = Executors.newSingleThreadExecutor();
     private static final Handler mainHandler = new Handler(Looper.getMainLooper());
     private static MongoClient mongoClient;
@@ -55,7 +55,7 @@ public class MongoManager {
             try {
                 MongoCollection<Document> collection = getDatabase().getCollection("users");
                 Document user = collection.find(eq("email", email)).first();
-                
+
                 if (user != null && password.equals(user.getString("password"))) {
                     mainHandler.post(() -> callback.onComplete(user));
                 } else {
@@ -71,12 +71,12 @@ public class MongoManager {
         executor.execute(() -> {
             try {
                 MongoCollection<Document> collection = getDatabase().getCollection("users");
-                // Check if user exists
+
                 if (collection.find(eq("email", email)).first() != null) {
-                    mainHandler.post(() -> callback.onComplete(false)); // User exists
+                    mainHandler.post(() -> callback.onComplete(false));
                     return;
                 }
-                
+
                 Document newUser = new Document("email", email).append("password", password);
                 collection.insertOne(newUser);
                 mainHandler.post(() -> callback.onComplete(true));

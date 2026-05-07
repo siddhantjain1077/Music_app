@@ -10,9 +10,9 @@ import kotlin.collections.ArrayList
 import kotlin.math.abs
 
 object PhysicsEngine {
-    // World that handles everything
+
     private var world = World(Vec2(0f,0f),false)
-    val step = 0.0005f // for a loop
+    val step = 0.0005f
     val forceDelta : Float
     get() {
         return step*200f*60f/ deltaInSecond
@@ -21,12 +21,12 @@ object PhysicsEngine {
     var selectedCircleBodies : ArrayList<CircleBody> = ArrayList()
     var maxSelectedCount: Int? = null
 
-    // All Circle Shapes
+
     private val circleBodies : ArrayList<CircleBody> = ArrayList()
 
-    // Removing Circle Shapes
 
-    // Borders
+
+
     private val lineBorders : ArrayList<Border> = ArrayList()
 
     var gravityPoint = Vec2(0f,0f)
@@ -94,10 +94,10 @@ object PhysicsEngine {
 
     fun onRadiusUnitChanged(value : Float) {
         currentUnitValue = value
-        // update borders
+
         if(isUnitAvailable) {
             updateBorders()
-            // update circle bodies
+
             updateCircleBodies()
         }
     }
@@ -137,9 +137,9 @@ object PhysicsEngine {
     }
     private val rnd = Random()
 
-    /**
-     * Call to create new circle shape
-     */
+
+
+
     fun createCircle(pickerItem : PickerItem) : CircleBody {
         val x = if (rnd.nextBoolean()) -PhysicsEngine.startX else PhysicsEngine.startX
         val y = if (rnd.nextBoolean()) - 0.5f / scaleY else 0.5f / scaleY
@@ -150,9 +150,9 @@ object PhysicsEngine {
         circleBodies.add(circleBody)
     }
 
-    /**
-     *  Call to create multiple circle shapes
-     */
+
+
+
     fun addCircles(circles : List<CircleBody>) {
         circleBodies.addAll(circles)
     }
@@ -221,8 +221,8 @@ object PhysicsEngine {
     fun swipe(x: Float, y: Float) {
         if (Math.abs(gravityPoint.x) < 2) gravityPoint.x += -x
         if (Math.abs(gravityPoint.y) < 0.5f / scaleY) gravityPoint.y += y
-       // increasedGravity = standardIncreasedGravity * Math.abs(x * 13) * Math.abs(y * 13)
-       // touchGravityValue = 650f * abs(x * 13) * abs(y * 13)
+
+
         isOnTouch = true
     }
 

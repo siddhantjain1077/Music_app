@@ -102,18 +102,18 @@ public abstract class NavigationFragment extends Fragment {
     @Nullable
     abstract protected View onCreateView(LayoutInflater inflater, ViewGroup container);
 
-    /**
-     * This is the layout for wrapping contentView
-     * @return AndroidFragmentFrameLayout
-     */
+
+
+
+
     public FragmentTransitionFrameLayout getRootLayout() {
         return innerRootLayout;
     }
 
-    /**
-     * This is the layout-view which is definded by user.
-     * @return content view
-     */
+
+
+
+
     public View getContentView() {
         return contentView;
     }
@@ -127,11 +127,11 @@ public abstract class NavigationFragment extends Fragment {
 
         NavigationControllerFragment nav =  getNavigationController();
         if(nav == null) {
-            return null; //no animatable
+            return null;
         }
 
         if(presentStyle == null) {
-            return null; //no animatable
+            return null;
         }
 
         Animator animator = null;
@@ -169,7 +169,7 @@ public abstract class NavigationFragment extends Fragment {
                     if(enter) {
                         onShowFragment();
                     } else {
-                        //onHideFragment();
+
                     }
                 } else {
 

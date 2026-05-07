@@ -8,9 +8,9 @@ import org.jbox2d.collision.shapes.CircleShape
 import org.jbox2d.common.Vec2
 import org.jbox2d.dynamics.*
 
-/**
- * Created by irinagalata on 1/26/17.
- */
+
+
+
 class CircleBody(val id: Int, val world: World, var position: Vec2, var sizePerUnit: Float, var sizeUnit : Float) {
 
 
@@ -55,7 +55,7 @@ class CircleBody(val id: Int, val world: World, var position: Vec2, var sizePerU
 
     val density: Float
     get() {
-        return 0.5f//PhysicsEngine.interpolate(0.8f,0.2f, currentRadius/2f)
+        return 0.5f
     }
 
     fun runMotion(which : Int, endState : Int) : Boolean {
@@ -151,12 +151,12 @@ class CircleBody(val id: Int, val world: World, var position: Vec2, var sizePerU
     }
 
     private fun applyGravityEffect(deltaInSecond: Float) {
-       // isVisible = PhysicsEngine.centerImmediately.not()
+
         val direction = PhysicsEngine.gravityPoint.sub(physicalBody.position)
         val distance = direction.length()
         if (distance > deltaInSecond* 200f) {
             var gravity = if (state== STATE_ENHANCED) PhysicsEngine.enhanceGravityValue else PhysicsEngine.currentGravityValue
-          //  gravity = (gravity /PhysicsEngine.step) * deltaInSecond
+
             physicalBody.applyForce(direction.mul(gravity / distance.sqr()), physicalBody.position)
         }
     }
@@ -218,8 +218,8 @@ class CircleBody(val id: Int, val world: World, var position: Vec2, var sizePerU
 
     var currentRatio : Float = 1f
 
-/*    val normalRadius : Float
-        get() =  sizePerUnit * sizeUnit*/
+
+
     val currentRadius : Float
         get()= sizePerUnit * sizeUnit* currentRatio
 

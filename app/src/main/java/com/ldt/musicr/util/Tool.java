@@ -102,34 +102,34 @@ public class Tool {
     private Bitmap blurWallBitmap() {
         return BitmapEditor.getBlurredWithGoodPerformance(context,originalWallPaper,1,12,1.6f);
     }
-    /*private Bitmap getCropCenterScreenBitmap(Bitmap source_bitmap) {
-        Rectangle rect_parent_in_bitmap = new Rectangle();
-        float parentWidth = screenSize[0];
-        float parentHeight = screenSize[1];
-        float ratio_parent =  parentWidth/(parentHeight +0.0f);
-        float ratio_source = source_bitmap.getWidth()/(source_bitmap.getHeight() +0.0f);
 
-        if(ratio_parent> ratio_source) {
-            // crop height of source
-            rect_parent_in_bitmap.Width = source_bitmap.getWidth();
-            rect_parent_in_bitmap.Height = (int) (rect_parent_in_bitmap.Width*parentHeight/parentWidth);
 
-            rect_parent_in_bitmap.Left = 0;
-            rect_parent_in_bitmap.Top = source_bitmap.getHeight()/2 - rect_parent_in_bitmap.Height/2;
-        } else {
-            // crop width of source
-            // mean that
-            rect_parent_in_bitmap.Height = source_bitmap.getHeight();
-            rect_parent_in_bitmap.Width = (int) (rect_parent_in_bitmap.Height*parentWidth/parentHeight);
 
-            rect_parent_in_bitmap.Top = 0;
-            rect_parent_in_bitmap.Left = source_bitmap.getWidth()/2 - rect_parent_in_bitmap.Width/2;
-        }
-        Bitmap ret = Bitmap.createBitmap((int)parentWidth, (int) parentHeight,Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(ret);
-        canvas.drawBitmap(source_bitmap,rect_parent_in_bitmap.getRectGraphic(),new Rect(0,0,screenSize[0],screenSize[1]),null);
-        return ret;
-    }*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     public static int lighter(int color, float factor) {
@@ -169,10 +169,10 @@ public class Tool {
 
     }
 
-    /**
-     *  A color get in 7 basic color, nearly the global color
-     * @return a color which nearly the global color
-     */
+
+
+
+
     public static boolean WHITE_TEXT_THEME = true;
     public static int getBaseColor() {
         return SurfaceColor;
@@ -182,10 +182,10 @@ public class Tool {
         GlobalColor = globalColor;
     }
 
-    /**
-     * The most common color get from the art song.
-     * @return integer value of color
-     */
+
+
+
+
     public static int getMostCommonColor()
     {
         return GlobalColor;
@@ -204,7 +204,7 @@ public class Tool {
             case 0xff5AC8FA: return 0xff0058AA;
             case 0xff007AFF: return 0xff00218B;
             case 0xff5855D6: return 0xff162EA6;
-            default: //0xffFB2C57
+            default:
                 return  0xffb60024;
         }
     }
@@ -217,7 +217,7 @@ public class Tool {
             case 0xff5AC8FA: return 0xff0058AA;
             case 0xff007AFF: return 0xff00218B;
             case 0xff5855D6: return 0xff162EA6;
-            default: //0xffFB2C57
+            default:
                 return  0xffb60024;
         }
     }
@@ -226,9 +226,9 @@ public class Tool {
             float sizeYouWant= sizeUWant;
             int original_width = original.getWidth();
             int original_height = original.getHeight();
-            int sizeOriginal = (original_height < original_width) ? original_width : original_height; // lấy cái lớn hơn
+            int sizeOriginal = (original_height < original_width) ? original_width : original_height;
             float devided = (sizeOriginal/sizeYouWant);
-            //     System.out.printf(devided+" ");
+
             int i=1;
             while (true)
             {
@@ -236,7 +236,7 @@ public class Tool {
                     break;
                 else i*=2;
             }
-            //   System.out.printf(i+" ");
+
             if((devided-i/2)<(1/6.0f*i))
                 i/=2;
             return i;
@@ -245,7 +245,7 @@ public class Tool {
     public static int ColorReferTo(int cmc) {
         float[] hsv = new float[3];
         Color.colorToHSV(cmc, hsv);
-        //     Log.d(hsv[0] + "|" + hsv[1] + "|" + hsv[2], "ColorMe");
+
         float alpha_7basic = hsv[1];
         float toEight = hsv[0] / 45 + 0.5f;
         if (toEight > 8 | toEight <= 1) return 0xffFF3B30;
@@ -273,66 +273,66 @@ public class Tool {
         int idSbHeight = myR.getIdentifier("status_bar_height", "dimen", "android");
         if (idSbHeight > 0) {
             height = myR.getDimensionPixelOffset(idSbHeight);
-            //   Toast.makeText(this, "Status Bar Height = "+ height, Toast.LENGTH_SHORT).show();
+
         } else {
             height = 0;
-            //        Toast.makeText(this,"Resources NOT found",Toast.LENGTH_LONG).show();
+
         }
         StatusHeight =height;
         return StatusHeight;
     }
     public static float getPixelsFromDPs(Context activity, int dps){
-        /*
-            public abstract Resources getResources ()
 
-                Return A Resources instance for your application's package.
-        */
+
+
+
+
         Resources r = activity.getResources();
 
-        /*
-            TypedValue
 
-                Container for A dynamically typed data value. Primarily
-                used with Resources for holding resource values.
-        */
 
-        /*
-            applyDimension(int unit, float value, DisplayMetrics metrics)
 
-                Converts an unpacked complex data value holding
-                A dimension to its final floating pp_point value.
-        */
 
-        /*
-            Density-independent pixel (dp)
 
-                A virtual pixel unit that you should use when defining UI layout,
-                to express layout dimensions or posTop in A density-independent way.
 
-                The density-independent pixel is equivalent to one physical pixel on
-                A 160 dpi screen, which is the baseline density assumed by the system
-                for A "medium" density screen. At runtime, the system transparently handles
-                any scaling of the dp units, as necessary, based on the actual density
-                of the screen in use. The conversion of dp units to screen pixels
-                is simple: px = dp * (dpi / 160). For example, on A 240 dpi screen,
-                1 dp equals 1.5 physical pixels. You should always use dp
-                units when defining your application's UI, to ensure proper
-                display of your UI on screens with different densities.
-        */
 
-        /*
-            public static final int COMPLEX_UNIT_DIP
 
-                TYPE_DIMENSION complex unit: Value is Device Independent Pixels.
-                Constant Value: 1 (0x00000001)
-        */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         return (TypedValue.applyDimension(
                 TypedValue.COMPLEX_UNIT_DIP, dps, r.getDisplayMetrics()));
     }
     public static float getOneDps(Context context)
     {
         if(oneDPs !=-1) return oneDPs;
-        //      oneDPs = context.getResources().getDimensionPixelOffset(R.dimen.oneDP);
+
         oneDPs = getPixelsFromDPs(context,1);
         return oneDPs;
     }
@@ -348,7 +348,7 @@ public class Tool {
     {
         if(!HAD_GOT_SCREEN_SIZE) {
             Point p = new Point();
-            Display d = ((WindowManager) context.getSystemService(Context.WINDOW_SERVICE)).getDefaultDisplay(); // this will get the view of screen
+            Display d = ((WindowManager) context.getSystemService(Context.WINDOW_SERVICE)).getDefaultDisplay();
             d.getRealSize(p);
             int width = p.x;
             int height = p.y;
@@ -417,9 +417,9 @@ public class Tool {
     public static void showToast(Context context,String text, int time)
     {
       final Toast toast;
-      //toast =  Toasty.warning(context,text,time);
+
       toast = Toasty.custom(context,text, R.drawable.emoticon_excited,R.color.library_back_color,time,true,true);
-     // toast.setGravity(Gravity.CENTER_HORIZONTAL|Gravity.CENTER_VERTICAL,0,0);
+
         toast.show();
     }
     private static boolean drawn = false;
@@ -441,7 +441,7 @@ public class Tool {
         Tool.splashGone = splashGone;
     }
     public static String getStringTagForView(View v){
-        //   Log.d("Sticky","getStringTagForView");
+
 
         Object tagObject = v.getTag();
         return String.valueOf(tagObject);

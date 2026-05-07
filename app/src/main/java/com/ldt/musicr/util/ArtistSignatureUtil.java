@@ -8,9 +8,9 @@ import androidx.annotation.NonNull;
 import com.bumptech.glide.signature.ObjectKey;
 import com.ldt.musicr.App;
 
-/**
- * @author Karim Abou Zeid (kabouzeid)
- */
+
+
+
 public class ArtistSignatureUtil {
     private static final String TAG = "ArtistSignatureUtil";
 

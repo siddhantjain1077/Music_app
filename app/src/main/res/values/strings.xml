@@ -180,7 +180,7 @@
 
     <string name="cancel">Cancel</string>
 
-    <!-- Bottom Sheet -->
+
     <string name="bottom_sheet_option_camera">Use Camera</string>
     <string name="bottom_sheet_option_gallery">Upload from Gallery</string>
     <string name="bottom_sheet_option_heading">Add Photo</string>
@@ -214,7 +214,7 @@
     <string name="time_added">Time added</string>
     <string name="title">Title</string>
 
-    <!--- Phonograph String Resources -->
+
     <string name="today">Today</string>
     <string name="this_week">This week</string>
     <string name="past_seven_days">Past 7 days</string>

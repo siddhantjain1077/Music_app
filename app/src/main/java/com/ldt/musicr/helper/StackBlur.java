@@ -7,32 +7,32 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/**
- * Blur using Java code.
- * <p/>
- * This is a compromise between Gaussian Blur and Box blur
- * It creates much better looking blurs than Box Blur, but is
- * 7x faster than my Gaussian Blur implementation.
- * <p/>
- * I called it Stack Blur because this describes best how this
- * filter works internally: it creates a kind of moving stack
- * of colors whilst scanning through the image. Thereby it
- * just has to add one new block of color to the right side
- * of the stack and remove the leftmost color. The remaining
- * colors on the topmost layer of the stack are either added on
- * or reduced by one, depending on if they are on the right or
- * on the left side of the stack.
- *
- * @author Enrique López Mañas <eenriquelopez@gmail.com>
- *         http://www.neo-tech.es
- *         <p/>
- *         Author of the original algorithm: Mario Klingemann <mario.quasimondo.com>
- *         <p/>
- *         Based heavily on http://vitiy.info/Code/stackblur.cpp
- *         See http://vitiy.info/stackblur-algorithm-multi-threaded-blur-for-cpp/
- * @copyright: Enrique López Mañas
- * @license: Apache License 2.0
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public class StackBlur {
 
     static final int EXECUTOR_THREADS = Runtime.getRuntime().availableProcessors();
@@ -135,7 +135,7 @@ public class StackBlur {
                         sum_in_r = sum_in_g = sum_in_b =
                                 sum_out_r = sum_out_g = sum_out_b = 0;
 
-                src_i = w * y; // start of line (0,y)
+                src_i = w * y;
 
                 for (i = 0; i <= radius; i++) {
                     stack_i = i;
@@ -165,8 +165,8 @@ public class StackBlur {
                 sp = radius;
                 xp = radius;
                 if (xp > wm) xp = wm;
-                src_i = xp + y * w; //   img.pix_ptr(xp, y);
-                dst_i = y * w; // img.pix_ptr(0, y);
+                src_i = xp + y * w;
+                dst_i = y * w;
                 for (x = 0; x < w; x++) {
                     src[dst_i] = (int)
                             ((src[dst_i] & 0xff000000) |
@@ -216,7 +216,7 @@ public class StackBlur {
             }
         }
 
-        // step 2
+
         else if (step == 2) {
             int minX = core * w / cores;
             int maxX = (core + 1) * w / cores;
@@ -226,7 +226,7 @@ public class StackBlur {
                         sum_in_r = sum_in_g = sum_in_b =
                                 sum_out_r = sum_out_g = sum_out_b = 0;
 
-                src_i = x; // x,0
+                src_i = x;
                 for (i = 0; i <= radius; i++) {
                     stack_i = i;
                     stack[stack_i] = src[src_i];
@@ -238,7 +238,7 @@ public class StackBlur {
                     sum_out_b += (src[src_i] & 0xff);
                 }
                 for (i = 1; i <= radius; i++) {
-                    if (i <= hm) src_i += w; // +stride
+                    if (i <= hm) src_i += w;
 
                     stack_i = i + radius;
                     stack[stack_i] = src[src_i];
@@ -253,8 +253,8 @@ public class StackBlur {
                 sp = radius;
                 yp = radius;
                 if (yp > hm) yp = hm;
-                src_i = x + yp * w; // img.pix_ptr(x, yp);
-                dst_i = x;               // img.pix_ptr(x, 0);
+                src_i = x + yp * w;
+                dst_i = x;
                 for (y = 0; y < h; y++) {
                     src[dst_i] = (int)
                             ((src[dst_i] & 0xff000000) |
@@ -276,7 +276,7 @@ public class StackBlur {
                     sum_out_b -= (stack[stack_i] & 0xff);
 
                     if (yp < hm) {
-                        src_i += w; // stride
+                        src_i += w;
                         ++yp;
                     }
 

@@ -38,8 +38,8 @@ public abstract class Adapter implements Decorator  {
 
     public final void notifyDataSetChanged() {
         if(mBubblePicker!=null) mBubblePicker.getRenderer().notifyDataSetChanged();
-        // remove all items (play animation)
-        // add new items (play animation)
+
+
     }
 
     public final void notifyAllItemRemoved() {
@@ -47,14 +47,14 @@ public abstract class Adapter implements Decorator  {
     }
 
     public final void notifyItemInserted(int i) {
-        // new item added
+
         if(mBubblePicker!=null) mBubblePicker.getRenderer().notifyItemInserted(i);
     }
 
-    /**
-     *  Call to notify that one item removed
-     * @param i position of new item
-     */
+
+
+
+
     public final void notifyItemRemoved(int i) {
         if(mBubblePicker!=null) mBubblePicker.getRenderer().notifyItemRemoved(i);
     }

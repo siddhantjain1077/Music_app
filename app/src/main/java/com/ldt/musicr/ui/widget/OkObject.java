@@ -1,8 +1,8 @@
 package com.ldt.musicr.ui.widget;
 
-/**
- * Created by trung on 11/10/2017.
- */
+
+
+
 
 import android.content.Context;
 import android.graphics.Canvas;
@@ -37,16 +37,16 @@ public class OkObject extends View {
         super(context, attrs, defStyleAttr);
     }
 
-    /**
-         *  IMPORTANT: Due to the static usage of this class this
-         *  method sets the tint color statically. So it is highly
-         *  recommended to call the clearColorTint method when you
-         *  have finished drawing.
-         *
-         *  Sets the color to use when drawing the SVG. This replaces
-         *  all parts of the drawable which are not completely
-         *  transparent with this color.
-         */
+
+
+
+
+
+
+
+
+
+
         public static void setColorTint(int color){
             cf = new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN);
         }

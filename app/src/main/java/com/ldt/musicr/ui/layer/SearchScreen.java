@@ -13,9 +13,9 @@ import com.ldt.musicr.R;
 import com.ldt.musicr.service.MusicServiceEventListener;
 import com.ldt.musicr.ui.maintab.CardLayerFragment;
 
-/**
- * Search screen allows user to search songs, playlists, artists
- */
+
+
+
 public class SearchScreen extends CardLayerFragment implements MusicServiceEventListener {
     private static final String TAG = "SearchScreen";
 

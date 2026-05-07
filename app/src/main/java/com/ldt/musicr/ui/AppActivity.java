@@ -217,7 +217,7 @@ public class AppActivity extends MusicServiceActivity {
     }
 
     public void setTheme(boolean isWhite) {
-        // Mocking or implementing if needed by NowPlayingLayerFragment
+
     }
 
     public int[] getCurrentSystemInsets() {
@@ -258,7 +258,7 @@ public class AppActivity extends MusicServiceActivity {
         boolean intentProcessed = false;
 
         if (intent.getAction() != null && intent.getAction().equals(MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH)) {
-            // handle search intent
+
         }
 
         if (intent.getData() != null) {

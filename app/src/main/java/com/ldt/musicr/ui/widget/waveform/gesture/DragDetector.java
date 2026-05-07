@@ -1,8 +1,8 @@
 package com.ldt.musicr.ui.widget.waveform.gesture;
 
-/**
- * Created by trung on 9/7/2017.
- */
+
+
+
 
 import android.content.Context;
 import android.graphics.RectF;
@@ -34,7 +34,7 @@ public class DragDetector {
     private float getActiveX(MotionEvent ev) {
         try {
             return ev.getX(mActivePointerIndex);
-            //return MotionEventCompat.getX(ev, mActivePointerIndex);
+
         } catch (Exception e) {
             return ev.getX();
         }
@@ -43,7 +43,7 @@ public class DragDetector {
     private float getActiveY(MotionEvent ev) {
         try {
             return ev.getY(mActivePointerIndex);
-            //return MotionEventCompat.getY(ev, mActivePointerIndex);
+
         } catch (Exception e) {
             return ev.getY();
         }
@@ -51,7 +51,7 @@ public class DragDetector {
 
     public boolean onTouchEvent(MotionEvent ev) {
         final int action = ev.getActionMasked();
-        //final int action = MotionEventCompat.getActionMasked(ev);
+
         onTouchActivePointer(action, ev);
         onTouchDragEvent(action, ev);
         return true;
@@ -67,8 +67,8 @@ public class DragDetector {
                 mActivePointerId = INVALID_POINTER_ID;
                 break;
             case MotionEvent.ACTION_POINTER_UP:
-                //final int pointerIndex = MotionEventCompat.getActionIndex(ev);
-                //final int pointerId = MotionEventCompat.getPointerId(ev, pointerIndex);
+
+
                 final int pointerIndex = ev.getActionIndex();
                 final int pointerId = ev.getPointerId(pointerIndex);
 

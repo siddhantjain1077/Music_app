@@ -16,9 +16,9 @@ import android.widget.FrameLayout;
 import com.ldt.musicr.util.InterpolatorUtil;
 import com.ldt.musicr.R;
 
-/**
- * Created by trung on 9/27/2017.
- */
+
+
+
 
 public class SupportDarkenFrameLayout extends FrameLayout {
     public SupportDarkenFrameLayout(@NonNull Context context) {
@@ -55,8 +55,8 @@ public class SupportDarkenFrameLayout extends FrameLayout {
         drawDarkenPaint = new Paint();
         drawDarkenPaint.setColor(Color.BLACK);
         drawDarkenPaint.setStyle(Paint.Style.FILL);
-    //
-    //      drawDarkenPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP));
+
+
 
     }
     private void addAttr(Context context,AttributeSet attrs)
@@ -70,7 +70,7 @@ public class SupportDarkenFrameLayout extends FrameLayout {
         } finally {
             a.recycle();
         }
-    //    Log.d("How dark ",darken+"");
+
     }
     float color4Black_float=0;
 
@@ -79,11 +79,11 @@ public class SupportDarkenFrameLayout extends FrameLayout {
 
         super.dispatchDraw(canvas);
 
-    //    int color4White = (int)( darken* 255.0f);
-      //  if(color4White>255) color4White = 255; else if(color4White<0) color4White =0;
+
+
 
         int color4Black = (int) (255.0f*darken);
-     //  canvas.drawColor(color4White<<24|0x00ffffff);
+
        if(color4Black>255) color4Black=255;
        else if(color4Black<0) color4Black =0;
       canvas.drawColor(color4Black<<24);

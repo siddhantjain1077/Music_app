@@ -10,14 +10,14 @@
         android:endColor="@color/library_back_color_88" />
 </shape>
     </item>
-    <!--<item >-->
-        <!--<shape>-->
-    <!--<gradient-->
-        <!--android:type="linear"-->
-        <!--android:angle="45"-->
-        <!--android:startColor="#393545"-->
-        <!--android:centerColor="#393545"-->
-        <!--android:endColor="#00000000" />-->
-    <!--</shape>-->
-    <!--</item>-->
+
+
+
+
+
+
+
+
+
+
 </layer-list>

@@ -9,9 +9,9 @@ import androidx.palette.graphics.Palette;
 import java.util.Collections;
 import java.util.Comparator;
 
-/**
- * @author Karim Abou Zeid (kabouzeid)
- */
+
+
+
 public class PhonographColorUtil {
 
     @Nullable
@@ -58,19 +58,19 @@ public class PhonographColorUtil {
         }
     }
 
-  /*  @ColorInt
-    public static int shiftBackgroundColorForLightText(@ColorInt int backgroundColor) {
-        while (ColorUtil.isColorLight(backgroundColor)) {
-            backgroundColor = ColorUtil.darkenColor(backgroundColor);
-        }
-        return backgroundColor;
-    }
 
-    @ColorInt
-    public static int shiftBackgroundColorForDarkText(@ColorInt int backgroundColor) {
-        while (!ColorUtil.isColorLight(backgroundColor)) {
-            backgroundColor = ColorUtil.lightenColor(backgroundColor);
-        }
-        return backgroundColor;
-    }*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

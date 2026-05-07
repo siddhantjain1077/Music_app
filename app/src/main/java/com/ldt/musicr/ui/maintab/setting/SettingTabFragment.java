@@ -185,7 +185,7 @@ public class SettingTabFragment extends MusicServiceNavigationFragment implement
                 alpha_color,
         };
 
-        //  checkBox.setSupportButtonTintList(new ColorStateList(states, thumbColors));
+
         DrawableCompat.setTintList(DrawableCompat.wrap(mUseArtistImgAsBg.getThumbDrawable()), new ColorStateList(states, thumbColors));
         DrawableCompat.setTintList(DrawableCompat.wrap(mUseArtistImgAsBg.getTrackDrawable()), new ColorStateList(states, trackColors));
 
@@ -198,10 +198,10 @@ public class SettingTabFragment extends MusicServiceNavigationFragment implement
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
 
-         /*   ColorStateList colorStateList = new ColorStateList(
-                    new int[][] {new int[] {android.R.attr.state_pressed},new int[] {android.R.attr.state_focused}},
-                    new int[] {color, alpha_color}
-            );*/
+
+
+
+
 
                 ((RippleDrawable) mSwitchToEn.getBackground()).setColor(ColorStateList.valueOf(color));
             ((RippleDrawable) mSwitchToVi.getBackground()).setColor(ColorStateList.valueOf(color));

@@ -3,9 +3,9 @@ package com.ldt.musicr.permission;
 import java.util.ArrayList;
 import java.util.Random;
 
-/**
- * Created by trung on 0005 05 Feb 2018.
- */
+
+
+
 
 public class PermissionRequest {
     private static Random random;

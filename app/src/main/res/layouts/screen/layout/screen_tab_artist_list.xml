@@ -14,10 +14,10 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <!--android.support.v4.widget.SwipeRefreshLayout
-            android:id="@+id/swipe_refresh"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"-->
+
+
+
+
         <com.simplecityapps.recyclerview_fastscroll.views.FastScrollRecyclerView
             android:id="@+id/recycler_view"
             android:layout_width="match_parent"
@@ -37,7 +37,7 @@
             android:overScrollMode="never"
             android:paddingBottom="@dimen/bottom_back_stack_spacing"
             />
-        <!--/android.support.v4.widget.SwipeRefreshLayout-->
+
     </com.ldt.springback.view.SpringBackLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

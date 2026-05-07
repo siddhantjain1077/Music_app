@@ -9,9 +9,9 @@ import androidx.annotation.Nullable;
 import com.ldt.musicr.R;
 import com.ldt.musicr.model.AbsCustomPlaylist;
 
-/**
- * @author Karim Abou Zeid (kabouzeid)
- */
+
+
+
 public abstract class AbsSmartPlaylist extends AbsCustomPlaylist {
     @DrawableRes
     public final int iconRes;

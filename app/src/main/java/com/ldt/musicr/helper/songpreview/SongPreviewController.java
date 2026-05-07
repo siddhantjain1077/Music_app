@@ -259,7 +259,7 @@ public class SongPreviewController implements MusicServiceEventListener, SongPre
         private int[] mFrameGain;
 
         private synchronized void calculateSound(SoundFile soundFile) {
-            // run in the background
+
             mNumFrames = soundFile.getNumFrames();
             mSampleRate = soundFile.getSampleRate();
             mSamplesPerFrame = soundFile.getSamplesPerFrame();
@@ -283,8 +283,8 @@ public class SongPreviewController implements MusicServiceEventListener, SongPre
             }
 
             int frameFromZone = (int) (mNumFrames * timeFromZone / mDuration);
-            //   int frameToZone = (int) (frameFromZone + durationZone*2);
-            //   int frameToZone = (int) (mNumFrames-1);
+
+
             int frameToZone = (int) (frameFromZone + durationZone * mNumFrames / mDuration);
             if (frameToZone > mNumFrames - 1) frameToZone = (int) (mNumFrames - 1);
 
@@ -293,11 +293,11 @@ public class SongPreviewController implements MusicServiceEventListener, SongPre
             int numberFrameGainPlayingZone = frameGainInPlayingZone.length;
 
 
-            // reduce the FrameGain to PenGain
-            // 1 pen gain = 0.5s
+
+
             float penGainSecond_Guessing = 0.5f;
             durationZone = ((frameToZone - frameFromZone) / (mNumFrames + 0f)) * mDuration;
-            int numberPenGain_Guess = (int) (Math.floor(((frameToZone - frameFromZone) / (mNumFrames + 0f)) * (mDuration / penGainSecond_Guessing))); // each 500ms
+            int numberPenGain_Guess = (int) (Math.floor(((frameToZone - frameFromZone) / (mNumFrames + 0f)) * (mDuration / penGainSecond_Guessing)));
             int numberFrameEachPenGain = numberFrameGainPlayingZone / numberPenGain_Guess;
 
             numberPenGain_Guess = (int) Math.ceil((numberFrameGainPlayingZone + 0f) / numberFrameEachPenGain);
@@ -326,17 +326,17 @@ public class SongPreviewController implements MusicServiceEventListener, SongPre
             }
             Log.d(TAG, "calculateSound: duration = " + mDuration);
 
-            // make pen gains smoothly
-            // computeDoublesForAllZoomLevels(numberPenGain_Guess, originalPenGain);
-            double[] SmoothedPenGain = originalPenGain;// new double[numberPenGain_Guess];
-//        for (int i_pen = 0; i_pen < numberPenGain_Guess; i_pen++)
-//            SmoothedPenGain[i_pen] = getHeight(i_pen, numberPenGain_Guess, originalPenGain, scaleFactor, minGain, range);
 
-            // now explore the smoothedPenGain
 
-        /*
-        double maxAverage = findMaxAverage(SmoothedPenGain,15*numberFrameEachPenGain);
-         */
+            double[] SmoothedPenGain = originalPenGain;
+
+
+
+
+
+
+
+
 
             final int staticPenSize = 24;
             final int staticEdge = 22;
@@ -370,15 +370,15 @@ public class SongPreviewController implements MusicServiceEventListener, SongPre
         }
 
 
-        // Returns beginning index of maximum average
-        // subarray of length 'k'
+
+
         static int findMaxAverage(double[] arr, int n, int k) {
 
-            // Check if 'k' is valid
+
             if (k > n)
                 return -1;
 
-            // Compute sum of first 'k' elements
+
             double sum = arr[0];
             for (int i = 1; i < k; i++)
                 sum += arr[i];
@@ -386,7 +386,7 @@ public class SongPreviewController implements MusicServiceEventListener, SongPre
             double max_sum = sum;
             int max_end = k - 1;
 
-            // Compute sum of remaining subarrays
+
             for (int i = k; i < n; i++) {
                 sum = sum + arr[i] - arr[i - k];
                 if (sum > max_sum) {
@@ -395,8 +395,8 @@ public class SongPreviewController implements MusicServiceEventListener, SongPre
                 }
             }
 
-            // Return starting index
-            //return max_end - k + 1;
+
+
             return max_end - k;
         }
 
